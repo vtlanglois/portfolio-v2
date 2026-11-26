@@ -1035,6 +1035,26 @@ h3 svg path[opacity="0.2"],
   opacity: 0.2 !important;
 }
 
+:where(
+    [data-theme="kinetic"],
+    [data-theme="console"],
+    [data-theme="diner"],
+    [data-theme="autumn"]
+  )
+  h3
+  svg
+  path[opacity="0.2"],
+:where(
+    [data-theme="kinetic"],
+    [data-theme="console"],
+    [data-theme="diner"],
+    [data-theme="autumn"]
+  )
+  .colored-icon
+  path[opacity="0.2"] {
+  color: var(--hill-mid);
+}
+
 [data-theme="plain"] svg path[opacity="0.2"] {
   color: var(--hill-near);
 }
