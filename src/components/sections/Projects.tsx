@@ -6,8 +6,9 @@ import Stack from "../ui/Stack";
 import ProjectCard from "../ui/ProjectCard";
 import {
   obsidianMarkdownSpedUpProject,
-  oledMatrixDisplayDemoProject,
+  cssSubgridDemo,
   pybotProject,
+  contrastColorDemo,
 } from "@/data/projects";
 import Link from "next/link";
 
@@ -24,7 +25,7 @@ export default function Projects() {
             <h2 className="text-2xl font-bold leading-none">Projects</h2>
             <KanbanIcon size={30} weight="duotone" />
           </Card>
-          <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
+          <ul className="grid grid-rows-2 lg:grid-cols-2 gap-3 list-none p-0">
             <ProjectCard
               title={pybotProject.name}
               summary={pybotProject.summary}
@@ -34,11 +35,19 @@ export default function Projects() {
               className="row-span-3 grid grid-rows-subgrid"
             />
             <ProjectCard
-              title={oledMatrixDisplayDemoProject.name}
-              summary={oledMatrixDisplayDemoProject.summary}
-              tags={oledMatrixDisplayDemoProject.tags}
-              link={oledMatrixDisplayDemoProject.externalUrl}
-              altText={oledMatrixDisplayDemoProject.linkAltText}
+              title={cssSubgridDemo.name}
+              summary={cssSubgridDemo.summary}
+              tags={cssSubgridDemo.tags}
+              link={cssSubgridDemo.externalUrl}
+              altText={cssSubgridDemo.linkAltText}
+              className="row-span-3 grid grid-rows-subgrid"
+            />
+            <ProjectCard
+              title={contrastColorDemo.name}
+              summary={contrastColorDemo.summary}
+              tags={contrastColorDemo.tags}
+              link={contrastColorDemo.externalUrl}
+              altText={contrastColorDemo.linkAltText}
               className="row-span-3 grid grid-rows-subgrid"
             />
             <ProjectCard
