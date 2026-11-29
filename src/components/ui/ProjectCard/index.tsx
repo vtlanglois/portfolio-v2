@@ -12,7 +12,7 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
 
   return (
     <Card className="row-span-3 grid grid-rows-subgrid" tag="li">
-      <h3 className="text-xl inline-flex lg:flex-col  flex-row items-start justify-between gap-1">
+      <h3 className="text-xl inline-flex flex-col items-start justify-between gap-1">
         <a
           href={externalUrl}
           tabIndex={-1}

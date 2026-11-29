@@ -32,13 +32,13 @@ export default function Footer() {
 
       <div className="bg-(--footer) text-white">
         <Container>
-          <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start pb-4 lg:pb-8">
-            <p className="pb-4 text-center lg:text-start text-sm">
+          <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-4 pb-4 lg:pb-8">
+            <p className="text-center lg:text-start text-sm">
               Made by Vincent Langlois. <br />
               Built with Next.js, React, Tailwind CSS, and more! <br />
               Inspired by Frutiger Aero, nature, and similar 2000s aesthetics.
             </p>
-            <ul className="text-sm underline">
+            <ul className="text-sm underline hidden lg:block">
               <li>
                 <Link
                   href="/"
