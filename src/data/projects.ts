@@ -136,7 +136,8 @@ export const contrastColorDemo: ProjectItem = {
   summary:
     "A demo of the newly available contrast-color() CSS function, added to Baseline in April 2026.",
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
-  externalUrl: "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",
+  externalUrl:
+    "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",
   linkAltText: "Link to Color Interpolation Methods Demo on CodePen",
 };
 

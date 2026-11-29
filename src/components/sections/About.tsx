@@ -57,8 +57,8 @@ export default function About() {
                 As a 2000s kid, I grew up alongside technological innovation,
                 from the early days of online games to the rise of smartphones.
                 I even had a desktop at 3 years-old, which sparked my curiosity
-                about how tech worked behind the scenes. This led me to build
-                my own games and websites. Eventually, this also led me to pursue a
+                about how tech worked behind the scenes. This led me to build my
+                own games and websites. Eventually, this also led me to pursue a
                 career in software engineering.
               </p>
               <p>
@@ -141,8 +141,8 @@ export default function About() {
                   narratives and immersive worlds.
                 </li>
                 <li>
-                  I&apos;ve grown a collection of LEGO sets and comic books throughout
-                  the years.
+                  I&apos;ve grown a collection of LEGO sets and comic books
+                  throughout the years.
                 </li>
                 <li>
                   I have a passion for photography, especially nature, urban,

@@ -22,7 +22,11 @@ export default function ProjectCard({
 }) {
   return (
     <Card className={className} tag="li">
-      <h3 className="text-xl font-semibold text-balance">{title}</h3>
+      <h3 className="text-xl font-semibold text-balance">
+        <a href={link} tabIndex={-1} className="hover:underline">
+          {title}
+        </a>
+      </h3>
       <p className="text-pretty">{summary}</p>
       <div className="flex items-start justify-between text-end">
         <TagList labelledBy="skills-tag-label" tags={tags} />
