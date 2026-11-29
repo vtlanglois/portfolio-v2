@@ -138,7 +138,7 @@ export const contrastColorDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
   externalUrl:
     "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",
-  linkAltText: "Link to Color Interpolation Methods Demo on CodePen",
+  linkAltText: "Link to contrast-color() CSS Demo on CodePen",
 };
 
 export const codePenDemos: Array<ProjectItem> = [
