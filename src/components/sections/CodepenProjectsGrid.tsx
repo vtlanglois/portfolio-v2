@@ -31,6 +31,7 @@ export default function CodepenProjectsGrid() {
                 tags={demo.tags}
                 link={demo.externalUrl}
                 altText={demo.linkAltText}
+                date={demo.date}
                 className="row-span-3 grid grid-rows-subgrid"
               />
             ))}

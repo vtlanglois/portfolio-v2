@@ -8,6 +8,7 @@ export const portfolioProject: ProjectItem = {
   tags: [TAGS.webDevelopment, TAGS.nextjs, TAGS.tailwind],
   externalUrl: "https://github.com/vtlanglois/portfolio-website",
   linkAltText: "",
+  date: "May 2025",
 };
 
 export const atlasM1Project: ProjectItem = {
@@ -18,6 +19,7 @@ export const atlasM1Project: ProjectItem = {
   tags: [TAGS.gameDevelopment, TAGS.gameTesting],
   externalUrl: "https://startcmd.itch.io/atlas-m-1",
   linkAltText: "Link to Atlas M-1 on itch.io",
+  date: "May 2022",
 };
 
 export const youtubeKidControllerProject: ProjectItem = {
@@ -28,6 +30,7 @@ export const youtubeKidControllerProject: ProjectItem = {
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
+  date: "Feb 2023",
 };
 
 export const oledMatrixDisplayDemoProject: ProjectItem = {
@@ -38,6 +41,7 @@ export const oledMatrixDisplayDemoProject: ProjectItem = {
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/OLED-Demo",
   linkAltText: "Link to OLED Matrix Display Demo on GitHub",
+  date: "Apr 2023",
 };
 
 export const rgbLEDDemoProject: ProjectItem = {
@@ -48,6 +52,7 @@ export const rgbLEDDemoProject: ProjectItem = {
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/RGB_LED_Dials",
   linkAltText: "Link to RGB LED Demo on GitHub",
+  date: "Jun 2023",
 };
 
 export const pybotProject: ProjectItem = {
@@ -58,6 +63,7 @@ export const pybotProject: ProjectItem = {
   tags: [TAGS.python, TAGS.genai, TAGS.apiIntegration],
   externalUrl: "https://github.com/vtlanglois/PyBot",
   linkAltText: "Link to PyBot on GitHub",
+  date: "Feb 2023",
 };
 
 export const runGZDoomProject: ProjectItem = {
@@ -68,6 +74,7 @@ export const runGZDoomProject: ProjectItem = {
   tags: [TAGS.bash, TAGS.terminal],
   externalUrl: "https://github.com/vtlanglois/run-gzdoom.sh",
   linkAltText: "Link to Run GZDoom Sh(ell) on GitHub",
+  date: "Apr 2026",
 };
 
 export const obsidianMarkdownSpedUpProject: ProjectItem = {
@@ -78,6 +85,7 @@ export const obsidianMarkdownSpedUpProject: ProjectItem = {
   tags: [TAGS.typescript, TAGS.markdown, TAGS.obsidian],
   externalUrl: "https://github.com/vtlanglois/obsidian-MarkdownSpedUp",
   linkAltText: "Link to Obsidian Markdown Sped Up on GitHub",
+  date: "Nov 2025",
 };
 
 export const cssSubgridDemo: ProjectItem = {
@@ -88,6 +96,7 @@ export const cssSubgridDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/LEVgdqX",
   linkAltText: "Link to CSS Subgrid Demo on CodePen",
+  date: "Jun 2025",
 };
 
 export const hyperLinkHoverHighlightersDemo: ProjectItem = {
@@ -98,6 +107,7 @@ export const hyperLinkHoverHighlightersDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/WbvYpNx",
   linkAltText: "Link to Hyperlink Hover Highlighters on CodePen",
+  date: "Jun 2025",
 };
 
 export const stickyLegendsDemo: ProjectItem = {
@@ -108,6 +118,7 @@ export const stickyLegendsDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/details/YPWJymr",
   linkAltText: "Link to Sticky Fieldset Legends Demo on CodePen",
+  date: "Feb 2026",
 };
 
 export const jitterEffectDemo: ProjectItem = {
@@ -118,6 +129,7 @@ export const jitterEffectDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
   externalUrl: "https://codepen.io/vtlanglois/pen/vEKVjNW",
   linkAltText: "Link to Jitter Effect Demo on CodePen",
+  date: "Feb 2026",
 };
 
 export const colorInterpolationMethodsDemo: ProjectItem = {
@@ -128,6 +140,7 @@ export const colorInterpolationMethodsDemo: ProjectItem = {
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/bNemxrZ",
   linkAltText: "Link to Color Interpolation Methods Demo on CodePen",
+  date: "Feb 2026",
 };
 
 export const contrastColorDemo: ProjectItem = {
@@ -139,6 +152,7 @@ export const contrastColorDemo: ProjectItem = {
   externalUrl:
     "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",
   linkAltText: "Link to contrast-color() CSS Demo on CodePen",
+  date: "May 2026",
 };
 
 export const codePenDemos: Array<ProjectItem> = [

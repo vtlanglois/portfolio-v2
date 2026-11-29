@@ -29,6 +29,7 @@ export default function MiscProjectsGrid() {
                 tags={project.tags}
                 link={project.externalUrl}
                 altText={project.linkAltText}
+                date={project.date}
                 className="row-span-3 grid grid-rows-subgrid"
               />
             ))}

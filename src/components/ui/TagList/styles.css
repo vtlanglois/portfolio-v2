@@ -1,4 +1,4 @@
-.tag-list {
+.tag {
   --bg-alpha: 25%;
   --border-alpha: 80%;
 }
@@ -47,7 +47,8 @@
 }
 
 .tag-list li:nth-child(10n + 5) .tag,
-.tag-list li:nth-child(10n + 7) .tag {
+.tag-list li:nth-child(10n + 7) .tag,
+.tag[data-type="info"] {
   background: color-mix(in srgb, var(--hill-near) var(--bg-alpha), transparent);
   border-color: color-mix(
     in srgb,

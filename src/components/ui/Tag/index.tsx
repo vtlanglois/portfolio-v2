@@ -57,7 +57,17 @@ import { TagItem } from "@/types/tagTypes";
 //   book: BookIcon,
 // };
 
-export default function Tag({ tag }: { tag: TagItem }) {
+export default function Tag({
+  tag,
+  type,
+  className,
+  children,
+}: {
+  tag?: TagItem;
+  type?: "info" | undefined;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   // const selectedIcon = () => {
   //   let IconComponent: Icon;
   //   if (tag.icon && tag.icon in icons) {
@@ -70,12 +80,11 @@ export default function Tag({ tag }: { tag: TagItem }) {
 
   return (
     <span
-      className={
-        "tag rounded-full  px-2 py-0.5 inline-flex items-center gap-1 text-sm"
-      }
+      className={`tag rounded-full  px-2 py-0.5 inline-flex items-center gap-1 text-sm ${className ? className : ""}`}
+      data-type={type ?? undefined}
     >
       {/* {selectedIcon()} */}
-      {tag.text}
+      {tag?.text || children}
     </span>
   );
 }

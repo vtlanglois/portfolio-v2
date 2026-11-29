@@ -32,6 +32,7 @@ export default function Projects() {
               tags={pybotProject.tags}
               link={pybotProject.externalUrl}
               altText={pybotProject.linkAltText}
+              date={pybotProject.date}
               className="row-span-3 grid grid-rows-subgrid"
             />
             <ProjectCard
@@ -40,6 +41,7 @@ export default function Projects() {
               tags={cssSubgridDemo.tags}
               link={cssSubgridDemo.externalUrl}
               altText={cssSubgridDemo.linkAltText}
+              date={cssSubgridDemo.date}
               className="row-span-3 grid grid-rows-subgrid"
             />
             <ProjectCard
@@ -48,6 +50,7 @@ export default function Projects() {
               tags={contrastColorDemo.tags}
               link={contrastColorDemo.externalUrl}
               altText={contrastColorDemo.linkAltText}
+              date={contrastColorDemo.date}
               className="row-span-3 grid grid-rows-subgrid"
             />
             <ProjectCard
@@ -56,6 +59,7 @@ export default function Projects() {
               tags={obsidianMarkdownSpedUpProject.tags}
               link={obsidianMarkdownSpedUpProject.externalUrl}
               altText={obsidianMarkdownSpedUpProject.linkAltText}
+              date={obsidianMarkdownSpedUpProject.date}
               className="row-span-3 grid grid-rows-subgrid"
             />
           </ul>
