@@ -10,7 +10,7 @@ nav {
   padding-block: 0.75rem;
 }
 
-.nav-link[aria-current="true"]::after {
+.nav-link[aria-current="page"]::after {
   position: absolute;
   bottom: 3px;
   left: 50%;

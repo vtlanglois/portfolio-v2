@@ -57,7 +57,7 @@ export default function Nav() {
       <li>
         <Link
           href={href}
-          aria-current={pathname === href}
+          aria-current={pathname === href ? "page" : undefined}
           data-ui-action="nav-link"
           className={`themed-ui-control nav-link font-bold flex w-full md:w-auto items-center justify-center md:justify-start p-2 hover:scale-110 focus-visible:scale-110 transition duration-300 motion-reduce:transition-none motion-reduce:transform-none active:scale-90 ${className ? className : ""}`}
         >
