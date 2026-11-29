@@ -26,42 +26,10 @@ export default function Projects() {
             <KanbanIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-2 lg:grid-cols-2 gap-3 list-none p-0">
-            <ProjectCard
-              title={pybotProject.name}
-              summary={pybotProject.summary}
-              tags={pybotProject.tags}
-              link={pybotProject.externalUrl}
-              altText={pybotProject.linkAltText}
-              date={pybotProject.date}
-              className="row-span-3 grid grid-rows-subgrid"
-            />
-            <ProjectCard
-              title={cssSubgridDemo.name}
-              summary={cssSubgridDemo.summary}
-              tags={cssSubgridDemo.tags}
-              link={cssSubgridDemo.externalUrl}
-              altText={cssSubgridDemo.linkAltText}
-              date={cssSubgridDemo.date}
-              className="row-span-3 grid grid-rows-subgrid"
-            />
-            <ProjectCard
-              title={contrastColorDemo.name}
-              summary={contrastColorDemo.summary}
-              tags={contrastColorDemo.tags}
-              link={contrastColorDemo.externalUrl}
-              altText={contrastColorDemo.linkAltText}
-              date={contrastColorDemo.date}
-              className="row-span-3 grid grid-rows-subgrid"
-            />
-            <ProjectCard
-              title={obsidianMarkdownSpedUpProject.name}
-              summary={obsidianMarkdownSpedUpProject.summary}
-              tags={obsidianMarkdownSpedUpProject.tags}
-              link={obsidianMarkdownSpedUpProject.externalUrl}
-              altText={obsidianMarkdownSpedUpProject.linkAltText}
-              date={obsidianMarkdownSpedUpProject.date}
-              className="row-span-3 grid grid-rows-subgrid"
-            />
+            <ProjectCard project={pybotProject} />
+            <ProjectCard project={cssSubgridDemo} />
+            <ProjectCard project={contrastColorDemo} />
+            <ProjectCard project={obsidianMarkdownSpedUpProject} />
           </ul>
           <Card
             size="small"

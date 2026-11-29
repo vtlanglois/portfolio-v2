@@ -21,16 +21,7 @@ export default function ProjectsGrid() {
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
             {projects.map((project: ProjectItem) => (
-              <ProjectCard
-                key={project.id}
-                title={project.name}
-                summary={project.summary}
-                tags={project.tags}
-                link={project.externalUrl}
-                altText={project.linkAltText}
-                date={project.date}
-                className="row-span-3 grid grid-rows-subgrid"
-              />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </ul>
         </Stack>

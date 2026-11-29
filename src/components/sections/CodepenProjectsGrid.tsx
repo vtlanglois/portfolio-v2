@@ -24,16 +24,7 @@ export default function CodepenProjectsGrid() {
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
             {codePenDemos.map((demo: ProjectItem) => (
-              <ProjectCard
-                key={demo.id}
-                title={demo.name}
-                summary={demo.summary}
-                tags={demo.tags}
-                link={demo.externalUrl}
-                altText={demo.linkAltText}
-                date={demo.date}
-                className="row-span-3 grid grid-rows-subgrid"
-              />
+              <ProjectCard key={demo.id} project={demo} />
             ))}
           </ul>
         </Stack>
