@@ -44,14 +44,16 @@
   transform-origin: bottom center;
   fill: oklch(from var(--hill-far) calc(l + 0.06) calc(c * 0.55) h);
   transition-delay: var(--bgc-delay-hill-far);
-  will-change: transform;
 }
 
 .hill-mid {
   animation: hillMid 9s ease-in-out infinite;
   transform-origin: bottom center;
   transition-delay: var(--bgc-delay-hill-mid);
-  will-change: transform;
+}
+
+.home-hero--offscreen .home-hero__hills svg path {
+  animation-play-state: paused;
 }
 
 .home-hero__content {
@@ -63,10 +65,6 @@
   align-items: center;
   text-align: center;
   padding: 0 1rem;
-}
-
-.hill {
-  will-change: d;
 }
 
 .home-hero__scroll {

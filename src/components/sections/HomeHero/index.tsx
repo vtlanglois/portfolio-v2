@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import "./styles.css";
 import {
   ArrowCircleDownIcon,
@@ -19,6 +19,7 @@ import {
 } from "framer-motion";
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [150, 300], [1, 0]);
   const scale = useTransform(scrollY, [150, 300], [1, 0.8]);
@@ -30,24 +31,68 @@ export default function Hero() {
     ).matches;
     const isMobile = window.innerWidth < 768;
     if (shouldReduceScroll || isMobile) return;
-    const hills = document.querySelectorAll<SVGPathElement>("path.hill");
-    let ticking = false;
+    const hero = heroRef.current;
+    const svg = hero?.querySelector("svg");
+    if (!hero || !svg) return;
 
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const scrollY = window.scrollY;
-        hills.forEach((hill, index) => {
-          const speed = (index + 1) * 0.018;
-          hill.style.transform = `translateY(${scrollY * speed}px)`; // CSS transform, GPU-friendly
-        });
-        ticking = false;
+    const hills = hero.querySelectorAll<SVGPathElement>("path.hill");
+    let animationFrame: number | undefined;
+
+    const updateHillTransforms = () => {
+      animationFrame = undefined;
+      const scrollY = window.scrollY;
+      hills.forEach((hill, index) => {
+        const speed = (index + 1) * 0.018;
+        hill.style.transform = `translateY(${scrollY * speed}px)`;
       });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (animationFrame !== undefined) return;
+      animationFrame = window.requestAnimationFrame(updateHillTransforms);
+    };
+
+    const pauseHero = () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrame !== undefined) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = undefined;
+      }
+      hero.classList.add("home-hero--offscreen");
+      svg.pauseAnimations();
+    };
+
+    const resumeHero = () => {
+      hero.classList.remove("home-hero--offscreen");
+      svg.unpauseAnimations();
+      updateHillTransforms();
+      window.addEventListener("scroll", handleScroll, { passive: true });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          resumeHero();
+        } else {
+          pauseHero();
+        }
+      }, { rootMargin: "100px 0px" });
+      observer.observe(hero);
+
+      return () => {
+        observer.disconnect();
+        pauseHero();
+        hero.classList.remove("home-hero--offscreen");
+        svg.unpauseAnimations();
+      };
+    }
+
+    resumeHero();
+    return () => {
+      pauseHero();
+      hero.classList.remove("home-hero--offscreen");
+      svg.unpauseAnimations();
+    };
   }, []);
   // Remove SMIL <animate> elements on mount for reduced-motion users and on
   // mobile, where the continuous d-attribute repaint competes with scroll input.
@@ -68,7 +113,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="home-hero">
+    <section id="hero" className="home-hero" ref={heroRef}>
       <div className="home-hero__hills">
         <svg
           width="100%"
