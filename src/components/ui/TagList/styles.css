@@ -1,6 +1,6 @@
 .tag {
-  --bg-alpha: 25%;
-  --border-alpha: 80%;
+  --bg-alpha: 40%;
+  --border-alpha: 90%;
 }
 
 .tag-list li:nth-child(10n + 1) .tag {
