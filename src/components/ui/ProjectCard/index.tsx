@@ -8,7 +8,8 @@ import ItchLink from "../ItchLink";
 import { CalendarDotIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
-  const { name, summary, tags, externalUrl, linkAltText, date } = project;
+  const { id, name, summary, tags, externalUrl, linkAltText, date } = project;
+  const tagsLabelId = `${id}-tags-label`;
 
   return (
     <Card className="row-span-3 grid grid-rows-subgrid" tag="li">
@@ -28,7 +29,10 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
       <p className="text-pretty">{summary}</p>
       <div className="flex items-start justify-between text-end">
         <div className="inline-flex items-center gap-3">
-          <TagList labelledBy="skills-tag-label" tags={tags} />
+          <span id={tagsLabelId} className="sr-only">
+            Tags for {name}
+          </span>
+          <TagList labelledBy={tagsLabelId} tags={tags} />
         </div>
         {externalUrl.includes("itch.io") ? (
           <ItchLink href={externalUrl} alt={linkAltText} />
