@@ -34,6 +34,11 @@
   backdrop-filter: blur(10px);
 }
 
+/* Sections have a flat background, so there is nothing to blur behind the card */
+.page-section .glass-card.interface {
+  backdrop-filter: none;
+}
+
 .timeline::after {
   content: "";
   position: absolute;
