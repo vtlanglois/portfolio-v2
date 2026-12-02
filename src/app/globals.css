@@ -984,7 +984,7 @@ body {
   background: var(--sky-top);
   color: var(--foreground);
   font-family:
-    var(--font-roboto) Arial,
+    var(--font-roboto), Arial,
     Helvetica,
     sans-serif;
 }
