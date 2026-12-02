@@ -28,7 +28,7 @@
   outline-offset: var(--ui-control-focus-outline-offset);
 }
 
-.themed-ui-control[data-ui-action="nav-link"][aria-current="true"] {
+.themed-ui-control[data-ui-action="nav-link"][aria-current="page"] {
   color: var(--ui-nav-active-color);
   background: var(--ui-nav-active-background);
 }
