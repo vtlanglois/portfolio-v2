@@ -2,7 +2,8 @@
 import { THEMES } from "@/constants";
 import { useEffect, useState } from "react";
 import Orb from "./Orb";
-import { AnimatePresence, motion, Variants, MotionConfig } from "framer-motion";
+import { AnimatePresence, Variants } from "framer-motion";
+import * as m from "framer-motion/m";
 import {
   ArrowFatRightIcon,
   PlusIcon,
@@ -89,124 +90,122 @@ export default function ThemeSelector() {
 
   return (
     <div className="relative">
-      <MotionConfig reducedMotion="user">
-        <Card
-          size="small"
-          variation="interface"
-          className="absolute fixed top-4 left-4 flex flex-row z-10"
-          aria-expanded={!hidden}
-          aria-label="Theme selector. Click to expand or collapse theme options."
-          aria-description="Allows you to change the website theme. Click the arrows to cycle through themes, or the shuffle icon to select a random theme."
+      <Card
+        size="small"
+        variation="interface"
+        className="absolute fixed top-4 left-4 flex flex-row z-10"
+        aria-expanded={!hidden}
+        aria-label="Theme selector. Click to expand or collapse theme options."
+        aria-description="Allows you to change the website theme. Click the arrows to cycle through themes, or the shuffle icon to select a random theme."
+      >
+        <Orb
+          tag="div"
+          data-ui-action="theme-current"
+          className="themed-ui-control mr-2"
+          title={`Current theme: ${theme}.`}
         >
-          <Orb
-            tag="div"
-            data-ui-action="theme-current"
-            className="themed-ui-control mr-2"
-            title={`Current theme: ${theme}.`}
-          >
-            {mounted ? (
-              <AnimatePresence
-                mode="popLayout"
-                initial={false}
+          {mounted ? (
+            <AnimatePresence
+              mode="popLayout"
+              initial={false}
+              custom={direction}
+            >
+              <m.div
+                key={theme}
                 custom={direction}
-              >
-                <motion.div
-                  key={theme}
-                  custom={direction}
-                  variants={variants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-                >
-                  <span className="sr-only">Current Theme: {theme}</span>
-                  <ThemeIcon theme={theme} />
-                </motion.div>
-              </AnimatePresence>
-            ) : (
-              <div className="w-8 h-8 rounded-full bg-white/20 animate-pulse" />
-            )}
-          </Orb>
-          <AnimatePresence initial={hidden}>
-            {!hidden && (
-              <motion.span
-                initial={{ opacity: 0, scale: 0, width: 0 }}
-                animate={{ opacity: 1, scale: 1, width: "auto" }}
-                exit={{ opacity: 0, scale: 0, width: 0 }}
+                variants={variants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
                 transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-                style={{
-                  transformOrigin: "left center",
-                  overflow: hidden ? "hidden" : "inherit",
-                }}
-                className="flex flex-row gap-1 md:gap-2 "
-                key="box"
               >
-                <Orb
-                  tag="button"
-                  data-ui-action="previous"
-                  className="themed-ui-control active:scale-90"
-                  title="Previous theme"
-                  onClick={previousTheme}
-                >
-                  <span className="sr-only">Previous theme</span>
-                  <ArrowFatRightIcon
-                    size={32}
-                    weight="duotone"
-                    className="rotate-180"
-                  />
-                </Orb>
-                <Orb
-                  tag="button"
-                  data-ui-action="next"
-                  className="themed-ui-control active:scale-90"
-                  title="Next theme"
-                  onClick={nextTheme}
-                >
-                  <span className="sr-only">Next theme</span>
-                  <ArrowFatRightIcon size={32} weight="duotone" />
-                </Orb>
-                <Orb
-                  tag="button"
-                  data-ui-action="random"
-                  className="themed-ui-control active:scale-90"
-                  title="Random theme"
-                  onClick={selectRandomTheme}
-                >
-                  <span className="sr-only">Random theme</span>
-                  <ShuffleIcon size={32} />
-                </Orb>
-              </motion.span>
-            )}
-          </AnimatePresence>
-          <Orb
-            tag="button"
-            data-ui-action="toggle"
-            data-ui-state={hidden ? "closed" : "open"}
-            className="themed-ui-control ml-1 md:ml-2"
-            title={hidden ? "Expand theme selector" : "Collapse Theme Selector"}
-            onClick={toggleHidden}
-          >
-            <span className="sr-only">
-              {hidden ? "Expand theme selector" : "Collapse Theme Selector"}
-            </span>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={hidden ? "plus" : "minus"}
-                initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                transition={{
-                  type: "spring",
-                  duration: 0.4,
-                  bounce: 0,
-                }}
-              >
-                {hidden ? <PlusIcon size={32} /> : <XIcon size={32} />}
-              </motion.div>
+                <span className="sr-only">Current Theme: {theme}</span>
+                <ThemeIcon theme={theme} />
+              </m.div>
             </AnimatePresence>
-          </Orb>
-        </Card>
-      </MotionConfig>
+          ) : (
+            <div className="w-8 h-8 rounded-full bg-white/20 animate-pulse" />
+          )}
+        </Orb>
+        <AnimatePresence initial={hidden}>
+          {!hidden && (
+            <m.span
+              initial={{ opacity: 0, scale: 0, width: 0 }}
+              animate={{ opacity: 1, scale: 1, width: "auto" }}
+              exit={{ opacity: 0, scale: 0, width: 0 }}
+              transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+              style={{
+                transformOrigin: "left center",
+                overflow: hidden ? "hidden" : "inherit",
+              }}
+              className="flex flex-row gap-1 md:gap-2 "
+              key="box"
+            >
+              <Orb
+                tag="button"
+                data-ui-action="previous"
+                className="themed-ui-control active:scale-90"
+                title="Previous theme"
+                onClick={previousTheme}
+              >
+                <span className="sr-only">Previous theme</span>
+                <ArrowFatRightIcon
+                  size={32}
+                  weight="duotone"
+                  className="rotate-180"
+                />
+              </Orb>
+              <Orb
+                tag="button"
+                data-ui-action="next"
+                className="themed-ui-control active:scale-90"
+                title="Next theme"
+                onClick={nextTheme}
+              >
+                <span className="sr-only">Next theme</span>
+                <ArrowFatRightIcon size={32} weight="duotone" />
+              </Orb>
+              <Orb
+                tag="button"
+                data-ui-action="random"
+                className="themed-ui-control active:scale-90"
+                title="Random theme"
+                onClick={selectRandomTheme}
+              >
+                <span className="sr-only">Random theme</span>
+                <ShuffleIcon size={32} />
+              </Orb>
+            </m.span>
+          )}
+        </AnimatePresence>
+        <Orb
+          tag="button"
+          data-ui-action="toggle"
+          data-ui-state={hidden ? "closed" : "open"}
+          className="themed-ui-control ml-1 md:ml-2"
+          title={hidden ? "Expand theme selector" : "Collapse Theme Selector"}
+          onClick={toggleHidden}
+        >
+          <span className="sr-only">
+            {hidden ? "Expand theme selector" : "Collapse Theme Selector"}
+          </span>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.div
+              key={hidden ? "plus" : "minus"}
+              initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              transition={{
+                type: "spring",
+                duration: 0.4,
+                bounce: 0,
+              }}
+            >
+              {hidden ? <PlusIcon size={32} /> : <XIcon size={32} />}
+            </m.div>
+          </AnimatePresence>
+        </Orb>
+      </Card>
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { ReactNode, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import "./styles.css";
 import Orb from "../Orb";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import Card from "../Card";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
@@ -79,91 +80,89 @@ export default function Nav() {
 
   return (
     <nav className="relative">
-      <MotionConfig reducedMotion="user">
-        <Card
-          size="small"
-          variation="interface"
-          className="nav-shell absolute fixed top-4 right-4 flex flex-row z-10"
-        >
-          <AnimatePresence initial={hidden}>
-            {!hidden && !isMobile && (
-              <motion.ul
-                initial={desktopVariants.initial}
-                animate={desktopVariants.animate}
-                exit={desktopVariants.exit}
-                transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-                style={{
-                  transformOrigin: "right center",
-                  overflow: hidden ? "hidden" : "inherit",
-                }}
-                className="flex flex-row gap-2 items-center"
-                id="primary-navigation"
-                key="box"
-              >
-                {navLinks}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-          <Orb
-            tag="button"
-            data-ui-action="nav-toggle"
-            data-ui-state={hidden ? "closed" : "open"}
-            className="themed-ui-control active:scale-90"
-            aria-label={hidden ? "Open navigation" : "Close navigation"}
-            aria-expanded={!hidden}
-            aria-controls={
-              !hidden
-                ? isMobile
-                  ? "mobile-primary-navigation"
-                  : "primary-navigation"
-                : undefined
-            }
-            onClick={toggleHidden}
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={hidden ? "open" : "close"}
-                initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                transition={{
-                  type: "spring",
-                  duration: 0.4,
-                  bounce: 0,
-                }}
-              >
-                {hidden ? <ListIcon size={32} /> : <XIcon size={32} />}
-              </motion.div>
-            </AnimatePresence>
-          </Orb>
-        </Card>
-        <AnimatePresence initial={false}>
-          {isMobile && !hidden && (
-            <motion.div
-              initial={mobileVariants.initial}
-              animate={mobileVariants.animate}
-              exit={mobileVariants.exit}
+      <Card
+        size="small"
+        variation="interface"
+        className="nav-shell absolute fixed top-4 right-4 flex flex-row z-10"
+      >
+        <AnimatePresence initial={hidden}>
+          {!hidden && !isMobile && (
+            <m.ul
+              initial={desktopVariants.initial}
+              animate={desktopVariants.animate}
+              exit={desktopVariants.exit}
               transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-              style={{ transformOrigin: "right top" }}
-              className="fixed top-22 right-4 z-10"
-              key="mobile-navigation"
+              style={{
+                transformOrigin: "right center",
+                overflow: hidden ? "hidden" : "inherit",
+              }}
+              className="flex flex-row gap-2 items-center"
+              id="primary-navigation"
+              key="box"
             >
-              <Card
-                size="small"
-                variation="interface"
-                className="nav-menu-surface"
-              >
-                <ul
-                  className="nav-menu flex flex-col items-stretch gap-2"
-                  id="mobile-primary-navigation"
-                >
-                  {navLinks}
-                </ul>
-              </Card>
-            </motion.div>
+              {navLinks}
+            </m.ul>
           )}
         </AnimatePresence>
-      </MotionConfig>
+        <Orb
+          tag="button"
+          data-ui-action="nav-toggle"
+          data-ui-state={hidden ? "closed" : "open"}
+          className="themed-ui-control active:scale-90"
+          aria-label={hidden ? "Open navigation" : "Close navigation"}
+          aria-expanded={!hidden}
+          aria-controls={
+            !hidden
+              ? isMobile
+                ? "mobile-primary-navigation"
+                : "primary-navigation"
+              : undefined
+          }
+          onClick={toggleHidden}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.div
+              key={hidden ? "open" : "close"}
+              initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              transition={{
+                type: "spring",
+                duration: 0.4,
+                bounce: 0,
+              }}
+            >
+              {hidden ? <ListIcon size={32} /> : <XIcon size={32} />}
+            </m.div>
+          </AnimatePresence>
+        </Orb>
+      </Card>
+      <AnimatePresence initial={false}>
+        {isMobile && !hidden && (
+          <m.div
+            initial={mobileVariants.initial}
+            animate={mobileVariants.animate}
+            exit={mobileVariants.exit}
+            transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+            style={{ transformOrigin: "right top" }}
+            className="fixed top-22 right-4 z-10"
+            key="mobile-navigation"
+          >
+            <Card
+              size="small"
+              variation="interface"
+              className="nav-menu-surface"
+            >
+              <ul
+                className="nav-menu flex flex-col items-stretch gap-2"
+                id="mobile-primary-navigation"
+              >
+                {navLinks}
+              </ul>
+            </Card>
+          </m.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

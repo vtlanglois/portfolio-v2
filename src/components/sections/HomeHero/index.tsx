@@ -11,12 +11,8 @@ import Card from "@/components/ui/Card";
 import Orb from "@/components/ui/Orb";
 import GitHubLink from "@/components/ui/GitHubLink";
 import Stack from "@/components/ui/Stack";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { useReducedMotion, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -45,13 +41,16 @@ export default function Hero() {
     };
 
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          resumeHero();
-        } else {
-          pauseHero();
-        }
-      }, { rootMargin: "100px 0px" });
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            resumeHero();
+          } else {
+            pauseHero();
+          }
+        },
+        { rootMargin: "100px 0px" },
+      );
       observer.observe(hero);
 
       return () => {
@@ -61,7 +60,6 @@ export default function Hero() {
         svg.unpauseAnimations();
       };
     }
-
   }, []);
   // Remove SMIL <animate> elements on mount for reduced-motion users and on
   // mobile, where the continuous d-attribute repaint competes with scroll input.
@@ -178,7 +176,7 @@ export default function Hero() {
             </div>
           </Card>
         </Stack>
-        <motion.div
+        <m.div
           id="scroll-more"
           className="home-hero__scroll flex flex-col items-center"
           style={
@@ -189,7 +187,7 @@ export default function Hero() {
             Scroll to see more
             <ArrowCircleDownIcon size={24} weight="duotone" />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

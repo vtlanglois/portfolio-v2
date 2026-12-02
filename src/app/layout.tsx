@@ -8,6 +8,7 @@ import Skipnav from "@/components/ui/Skipnav";
 import ThemeSelector from "@/components/ui/ThemeSelector";
 import Nav from "@/components/ui/Nav";
 import { THEMES } from "@/constants";
+import MotionProvider from "@/components/providers/MotionProvider";
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
@@ -60,9 +61,11 @@ export default function RootLayout({
           Header
         </header> */}
         <Skipnav />
-        <ThemeSelector />
-        <Nav />
-        <main id="main">{children}</main>
+        <MotionProvider>
+          <ThemeSelector />
+          <Nav />
+          <main id="main">{children}</main>
+        </MotionProvider>
         <Footer />
         <Analytics />
         <SpeedInsights />
