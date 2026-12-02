@@ -1,7 +1,5 @@
-"use client";
 import "./styles.css";
 import {
-  ArrowCircleDownIcon,
   CodepenLogoIcon,
   LinkedinLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -10,15 +8,9 @@ import Card from "@/components/ui/Card";
 import Orb from "@/components/ui/Orb";
 import GitHubLink from "@/components/ui/GitHubLink";
 import Stack from "@/components/ui/Stack";
-import { useReducedMotion, useScroll, useTransform } from "framer-motion";
-import * as m from "framer-motion/m";
+import ScrollCTA from "./ScrollCTA";
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [150, 300], [1, 0]);
-  const scale = useTransform(scrollY, [150, 300], [1, 0.8]);
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section id="hero" className="home-hero">
       <div className="home-hero__hills">
@@ -103,18 +95,7 @@ export default function Hero() {
             </div>
           </Card>
         </Stack>
-        <m.div
-          id="scroll-more"
-          className="home-hero__scroll flex flex-col items-center"
-          style={
-            prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity, scale }
-          }
-        >
-          <div className="home-hero__scroll-callout flex flex-col items-center">
-            Scroll to see more
-            <ArrowCircleDownIcon size={24} weight="duotone" />
-          </div>
-        </m.div>
+        <ScrollCTA />
       </div>
     </section>
   );
