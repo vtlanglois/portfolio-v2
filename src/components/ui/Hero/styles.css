@@ -20,6 +20,10 @@
   bottom: -4px;
   left: 0;
   width: 100%;
+  /* Pauses the hill animations while offscreen. The intrinsic height matches
+     the svg height and margin below, so the page doesn't shift. */
+  content-visibility: auto;
+  contain-intrinsic-height: calc(50svh - 2px);
 }
 
 .hero > * {
@@ -65,6 +69,10 @@
 }
 
 @media (min-width: 768px) {
+  .hero__hills {
+    contain-intrinsic-height: calc(40svh - 2px);
+  }
+
   .hero__hills svg {
     height: 40svh;
   }
@@ -73,6 +81,12 @@
 @media (prefers-color-scheme: dark) {
   .hero__hills svg path {
     filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__hills svg path {
+    animation: none;
   }
 }
 

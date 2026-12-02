@@ -32,21 +32,8 @@ export default function Hero({ children }: { children?: React.ReactNode }) {
             <path
               d="M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z"
               fill="var(--hill-near)"
-              className="hill"
-            >
-              <animate
-                attributeName="d"
-                dur="6s"
-                repeatCount="indefinite"
-                calcMode="spline"
-                keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                values="
-  M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z;
-  M-10 261 Q80 188 180 207 Q260 237 370 231 Q480 218 580 232 Q640 241 690 241 L690 9999 L-10 9999 Z;
-  M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z
-"
-              />
-            </path>
+              className="hill hill-near"
+            />
           </g>
         </svg>
       </div>

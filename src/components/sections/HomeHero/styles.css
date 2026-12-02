@@ -20,6 +20,7 @@
   bottom: 0;
   left: 0;
   width: 100%;
+  content-visibility: auto;
 }
 
 .home-hero > * {
@@ -50,10 +51,6 @@
   animation: hillMid 9s ease-in-out infinite;
   transform-origin: bottom center;
   transition-delay: var(--bgc-delay-hill-mid);
-}
-
-.home-hero--offscreen .home-hero__hills svg path {
-  animation-play-state: paused;
 }
 
 .home-hero__content {

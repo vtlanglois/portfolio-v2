@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useRef } from "react";
 import "./styles.css";
 import {
   ArrowCircleDownIcon,
@@ -15,72 +14,13 @@ import { useReducedMotion, useScroll, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [150, 300], [1, 0]);
   const scale = useTransform(scrollY, [150, 300], [1, 0.8]);
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const shouldReduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (shouldReduceMotion) return;
-    const hero = heroRef.current;
-    const svg = hero?.querySelector("svg");
-    if (!hero || !svg) return;
-
-    const pauseHero = () => {
-      hero.classList.add("home-hero--offscreen");
-      svg.pauseAnimations();
-    };
-
-    const resumeHero = () => {
-      hero.classList.remove("home-hero--offscreen");
-      svg.unpauseAnimations();
-    };
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            resumeHero();
-          } else {
-            pauseHero();
-          }
-        },
-        { rootMargin: "100px 0px" },
-      );
-      observer.observe(hero);
-
-      return () => {
-        observer.disconnect();
-        pauseHero();
-        hero.classList.remove("home-hero--offscreen");
-        svg.unpauseAnimations();
-      };
-    }
-  }, []);
-  // Remove SMIL <animate> elements on mount for reduced-motion users and on
-  // mobile, where the continuous d-attribute repaint competes with scroll input.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const isMobile = window.innerWidth < 768;
-    if (prefersReducedMotion || isMobile) {
-      const svgs = document.querySelectorAll(".home-hero__hills svg");
-      svgs.forEach((svg) => {
-        svg
-          .querySelectorAll("animate, animateTransform")
-          .forEach((el) => el.remove());
-      });
-    }
-  }, []);
-
   return (
-    <section id="hero" className="home-hero" ref={heroRef}>
+    <section id="hero" className="home-hero">
       <div className="home-hero__hills">
         <svg
           width="100%"
@@ -117,21 +57,8 @@ export default function Hero() {
             <path
               d="M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z"
               fill="var(--hill-near)"
-              className="hill"
-            >
-              <animate
-                attributeName="d"
-                dur="9s"
-                repeatCount="indefinite"
-                calcMode="spline"
-                keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                values="
-  M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z;
-  M-10 259 Q80 186 180 211 Q260 241 370 229 Q480 216 580 234 Q640 243 690 239 L690 9999 L-10 9999 Z;
-  M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z
-"
-              />
-            </path>
+              className="hill hill-near"
+            />
           </g>
         </svg>
       </div>

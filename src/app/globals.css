@@ -1011,6 +1011,24 @@ body::after {
   animation: hillBreath 6s ease-in-out infinite;
 }
 
+/* Front hill of both heroes. The base stays still while the ridge swells:
+   inhale, short hold, then a slower exhale. */
+@keyframes hillNearBreathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  40%,
+  50% {
+    transform: scaleY(1.015);
+  }
+}
+
+.hill-near {
+  transform-origin: bottom center;
+  animation: hillNearBreathe 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --bgc-transition-speed: 0s;

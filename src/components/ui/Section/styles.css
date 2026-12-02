@@ -37,9 +37,12 @@
 .section-divider {
   display: block;
   width: 100%;
+  /* Pauses the hill animation while offscreen. The intrinsic height matches
+     the svg height and margin, so the page doesn't shift. */
+  content-visibility: auto;
+  contain-intrinsic-height: calc(10svh - 4px);
   transition: background-color var(--bgc-transition-speed)
     var(--bgc-transition-easing);
-  content-visibility: auto
 }
 
 .section-divider svg path {
