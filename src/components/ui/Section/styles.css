@@ -39,6 +39,7 @@
   width: 100%;
   transition: background-color var(--bgc-transition-speed)
     var(--bgc-transition-easing);
+  content-visibility: auto
 }
 
 .section-divider svg path {

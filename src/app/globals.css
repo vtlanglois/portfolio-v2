@@ -983,10 +983,7 @@
 body {
   background: var(--sky-top);
   color: var(--foreground);
-  font-family:
-    var(--font-roboto), Arial,
-    Helvetica,
-    sans-serif;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
 }
 
 body::after {
