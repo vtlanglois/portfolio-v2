@@ -1,4 +1,3 @@
-"use client";
 import { CODEPEN_URL, GITHUB_URL, LINKEDIN_URL } from "@/constants";
 import Container from "../../ui/Container";
 import {
@@ -7,11 +6,9 @@ import {
   LinkedinLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import "./styles.css";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Sitenav from "./Sitenav";
 
 export default function Footer() {
-  const pathname = usePathname();
   return (
     <footer data-last-section="4">
       <svg
@@ -38,57 +35,7 @@ export default function Footer() {
               Built with Next.js, React, Tailwind CSS, and more! <br />
               Inspired by Frutiger Aero, nature, and similar 2000s aesthetics.
             </p>
-            <ul className="text-sm underline hidden lg:block">
-              <li>
-                <Link
-                  href="/"
-                  className="font-bold"
-                  aria-current={pathname === "/" ? "page" : undefined}
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#about"
-                  className="ps-1"
-                  aria-current={pathname === "/#about" ? "location" : undefined}
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#skills"
-                  className="ps-1"
-                  aria-current={
-                    pathname === "/#skills" ? "location" : undefined
-                  }
-                >
-                  Skills
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#experience"
-                  className="ps-1"
-                  aria-current={
-                    pathname === "/#experience" ? "location" : undefined
-                  }
-                >
-                  Experience
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="font-bold"
-                  aria-current={pathname === "/projects" ? "page" : undefined}
-                >
-                  Projects
-                </Link>
-              </li>
-            </ul>
+            <Sitenav />
             <div className="flex flex-row gap-6 justify-center items-center">
               <a
                 href={GITHUB_URL}
