@@ -1,0 +1,29 @@
+.timeline-connector {
+  display: block;
+  width: 90%;
+  max-width: 900px;
+  height: auto;
+  /* The negative margin offsets the list gap, leaving 4px on both ends */
+  margin: 0.25rem auto -0.5rem;
+  color: #fafafa;
+  /* Scales with the svg, so small screens need a larger value to stay visible */
+  stroke-width: 2.75;
+}
+
+@media (min-width: 48rem) {
+  .timeline-connector {
+    stroke-width: 2;
+  }
+}
+
+.timeline-connector.flipped {
+  transform: scaleX(-1);
+}
+
+/* Some light mode sections are pale yellow, where a white line would vanish.
+   This picks black or white, whichever is readable on the section. */
+@supports (color: contrast-color(var(--section-3))) {
+  .timeline-connector {
+    color: contrast-color(var(--section-color));
+  }
+}

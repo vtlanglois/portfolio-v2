@@ -6,6 +6,7 @@ import Container from "../ui/Container";
 import ExperienceCard from "../ui/ExperienceCard";
 import Section, { SectionDivider } from "../ui/Section";
 import Stack from "../ui/Stack";
+import TimelineConnector from "../ui/TimelineConnector";
 
 const experiences: ExperienceItem[] = [
   {
@@ -108,9 +109,12 @@ export default function Experience() {
             <LaptopIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-cols-1 gap-3 list-none p-0">
-            {experiences.map((experience) => (
+            {experiences.map((experience, index) => (
               <li key={experience.id}>
-                <ExperienceCard key={experience.id} experience={experience} />
+                <ExperienceCard experience={experience} />
+                {experience.isTimelineItem && (
+                  <TimelineConnector flipped={index % 2 === 1} />
+                )}
               </li>
             ))}
           </ul>

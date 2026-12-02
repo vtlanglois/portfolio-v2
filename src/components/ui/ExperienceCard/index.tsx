@@ -14,9 +14,7 @@ export default function ExperienceCard({
 }) {
   const skillsLabelId = `${experience.id}-skills-label`;
   return (
-    <Card
-      className={`flex flex-col gap-2 ${experience.isTimelineItem ? "timeline" : ""}`}
-    >
+    <Card className="flex flex-col gap-2">
       <div className="flex flex-row items-center justify-between gap-1 flex-wrap">
         <h3 className="text-xl font-semibold text-balance">
           {experience.role} at <i>{experience.company}</i>

@@ -39,19 +39,6 @@
   backdrop-filter: none;
 }
 
-.timeline::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  display: block;
-  width: 2px;
-  height: 8px;
-  transform: translateX(-50%) translateY(50%);
-  border-left: 3px solid color-mix(in srgb, var(--card-bg) 70%, transparent);
-  border-style: dotted;
-}
-
 [data-theme="sunset"] .glass-card.heading,
 [data-theme="misty"] .glass-card.heading,
 [data-theme="galaxy"] .glass-card.heading {
@@ -61,12 +48,6 @@
 @media (prefers-color-scheme: dark) {
   .glass-card {
     box-shadow: none;
-  }
-
-  .timeline::after {
-    border-left: 3px solid
-      color-mix(in srgb, var(--color-foreground) 70%, transparent);
-    border-style: dotted;
   }
 
   [data-theme="sunset"] .glass-card.heading,
