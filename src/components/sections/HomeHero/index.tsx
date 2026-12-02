@@ -26,38 +26,15 @@ export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const shouldReduceScroll = window.matchMedia(
+    const shouldReduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const isMobile = window.innerWidth < 768;
-    if (shouldReduceScroll || isMobile) return;
+    if (shouldReduceMotion) return;
     const hero = heroRef.current;
     const svg = hero?.querySelector("svg");
     if (!hero || !svg) return;
 
-    const hills = hero.querySelectorAll<SVGPathElement>("path.hill");
-    let animationFrame: number | undefined;
-
-    const updateHillTransforms = () => {
-      animationFrame = undefined;
-      const scrollY = window.scrollY;
-      hills.forEach((hill, index) => {
-        const speed = (index + 1) * 0.018;
-        hill.style.transform = `translateY(${scrollY * speed}px)`;
-      });
-    };
-
-    const handleScroll = () => {
-      if (animationFrame !== undefined) return;
-      animationFrame = window.requestAnimationFrame(updateHillTransforms);
-    };
-
     const pauseHero = () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (animationFrame !== undefined) {
-        window.cancelAnimationFrame(animationFrame);
-        animationFrame = undefined;
-      }
       hero.classList.add("home-hero--offscreen");
       svg.pauseAnimations();
     };
@@ -65,8 +42,6 @@ export default function Hero() {
     const resumeHero = () => {
       hero.classList.remove("home-hero--offscreen");
       svg.unpauseAnimations();
-      updateHillTransforms();
-      window.addEventListener("scroll", handleScroll, { passive: true });
     };
 
     if ("IntersectionObserver" in window) {
@@ -87,12 +62,6 @@ export default function Hero() {
       };
     }
 
-    resumeHero();
-    return () => {
-      pauseHero();
-      hero.classList.remove("home-hero--offscreen");
-      svg.unpauseAnimations();
-    };
   }, []);
   // Remove SMIL <animate> elements on mount for reduced-motion users and on
   // mobile, where the continuous d-attribute repaint competes with scroll input.
