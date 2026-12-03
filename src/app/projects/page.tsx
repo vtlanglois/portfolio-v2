@@ -18,9 +18,9 @@ export default function ProjectsPage() {
         description="Projects I've worked on, ranging from web development to Arduino!"
       />
       <FeaturedProjectsGrid />
+      <ToolsProjectsGrid />
       <GameProjectsGrid />
       <HardwareProjectsGrid />
-      <ToolsProjectsGrid />
       <ExperimentProjectsGrid />
     </>
   );
