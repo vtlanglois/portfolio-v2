@@ -120,6 +120,17 @@ export const juicyMatch3Project: ProjectItem = {
   date: "Oct 2021 - Nov 2021",
 };
 
+export const forestSoundsProject: ProjectItem = {
+  id: "forest-sounds",
+  name: "Forest Sounds",
+  summary:
+    "A small forest to walk around and listen to, playable in your browser. I made the music and ambience, based on the forest I grew up next to. Listen for the mourning dove!",
+  tags: [TAGS.soundDesign],
+  externalUrl: "https://startcmd.itch.io/forest-sounds",
+  linkAltText: "Link to Forest Sounds on itch.io",
+  date: "Feb 2022 - Mar 2022",
+};
+
 export const oledMatrixDisplayDemoProject: ProjectItem = {
   id: "oled-matrix-display-demo",
   name: "OLED Matrix Display Demo",
