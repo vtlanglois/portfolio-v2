@@ -3,7 +3,6 @@ import {
   oledMatrixDisplayDemoProject,
   rgbLEDDemoProject,
 } from "@/data/projects";
-import { ProjectItem } from "@/types/projectTypes";
 import Card from "../ui/Card";
 import Container from "../ui/Container";
 import ProjectCard from "../ui/ProjectCard";

@@ -4,7 +4,6 @@ import {
   pybotProject,
 } from "@/data/projects";
 
-import { ProjectItem } from "@/types/projectTypes";
 import Container from "../ui/Container";
 import ProjectCard from "../ui/ProjectCard";
 import Section from "../ui/Section";
