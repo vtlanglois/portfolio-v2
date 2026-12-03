@@ -1,7 +1,9 @@
 import { JoystickIcon } from "@phosphor-icons/react/dist/ssr";
 import {
+  counterattackProject,
   flockOfCatsProject,
   fpsMazeProject,
+  juicyMatch3Project,
   towerDefenseProject,
 } from "@/data/projects";
 import Card from "../ui/Card";
@@ -29,6 +31,8 @@ export default function GameProjectsGrid() {
             <ImageProjectCard project={towerDefenseProject} />
           </ul>
           <ul className="grid gap-1 list-none p-0">
+            <CompactProjectCard project={counterattackProject} />
+            <CompactProjectCard project={juicyMatch3Project} />
             <CompactProjectCard project={fpsMazeProject} />
           </ul>
         </Stack>

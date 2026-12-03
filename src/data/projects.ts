@@ -21,7 +21,7 @@ export const atlasM1Project: ProjectItem = {
   name: "Atlas M-1",
   summary:
     "A short game about a doomed submarine operator at the bottom of the ocean. I made the whole thing in Construct 3, with a focus on art and sound.",
-  tags: [TAGS.gameDevelopment, TAGS.gameTesting],
+  tags: [TAGS.soundDesign, TAGS.gameDevelopment, TAGS.gameTesting],
   externalUrl: "https://startcmd.itch.io/atlas-m-1",
   linkAltText: "Link to Atlas M-1 on itch.io",
   date: "Mar 2022 - May 2022",
@@ -96,6 +96,28 @@ export const fpsMazeProject: ProjectItem = {
   externalUrl: "https://github.com/vtlanglois/04-FPS-Maze",
   linkAltText: "Link to FPS Maze on GitHub",
   date: "Nov 2021",
+};
+
+export const counterattackProject: ProjectItem = {
+  id: "counterattack",
+  name: "Counterattack",
+  summary:
+    "A top-down shooter where ammo is scarce and fighting back is how you survive. Destroy enemies to earn shots, or knock their bullets right back at them.",
+  tags: [TAGS.unity, TAGS.csharp, TAGS.gameDevelopment],
+  externalUrl: "https://github.com/vtlanglois/counterattack",
+  linkAltText: "Link to Counterattack on GitHub",
+  date: "Nov 2021 - Dec 2021",
+};
+
+export const juicyMatch3Project: ProjectItem = {
+  id: "juicy-match-3",
+  name: "Juicy Match-3",
+  summary:
+    "A match-3 game I used to practice making games feel good. I started from a basic version, then added particles, animations, and foley sounds I made with LEGO.",
+  tags: [TAGS.godot, TAGS.soundDesign, TAGS.gameDevelopment],
+  externalUrl: "https://github.com/vtlanglois/03-Juicy-Match-3",
+  linkAltText: "Link to Juicy Match-3 on GitHub",
+  date: "Oct 2021 - Nov 2021",
 };
 
 export const oledMatrixDisplayDemoProject: ProjectItem = {

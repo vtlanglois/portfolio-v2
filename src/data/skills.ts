@@ -357,6 +357,11 @@ const topicTags = {
     variant: "topic",
     group: "topic",
   },
+  soundDesign: {
+    text: "Sound Design",
+    variant: "topic",
+    group: "topic",
+  },
   webDevelopment: {
     text: "Web Development",
     variant: "topic",
