@@ -15,6 +15,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vtlanglois.dev"),
   title: {
     template: "%s | Vincent Langlois - Software Engineer",
     default: "Vincent Langlois - Software Engineer",
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
   description:
     "Portfolio website for Vincent Langlois, a senior software engineer specializing in frontend development.",
   creator: "Vincent Langlois",
+  openGraph: {
+    type: "website",
+    siteName: "Vincent Langlois",
+    // Uses the current page's URL. Titles and descriptions come from each page
+    url: "./",
+  },
 };
 
 export default function RootLayout({
