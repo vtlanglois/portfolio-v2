@@ -3,7 +3,7 @@ import Card from "../ui/Card";
 import Container from "../ui/Container";
 import Section, { SectionDivider } from "../ui/Section";
 import Stack from "../ui/Stack";
-import ProjectCard from "../ui/ProjectCard";
+import ImageProjectCard from "../ui/ImageProjectCard";
 import CompactProjectCard from "../ui/CompactProjectCard";
 import {
   contrastColorDemo,
@@ -29,8 +29,8 @@ export default function Projects() {
             <KanbanIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
-            <ProjectCard project={ninetyEightCss} />
-            <ProjectCard project={flockOfCatsProject} />
+            <ImageProjectCard project={ninetyEightCss} />
+            <ImageProjectCard project={flockOfCatsProject} />
           </ul>
           <ul className="grid gap-1 list-none p-0">
             <CompactProjectCard project={pybotProject} />

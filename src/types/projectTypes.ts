@@ -23,4 +23,11 @@ export interface ProjectItem {
    * - Work with gaps of two or more months: `Jan 2024, Apr 2024`
    */
   date?: string;
+  /** Image shown on `ImageProjectCard`. Should be 1600x900, and stored in `public/images` */
+  image?: {
+    /** Path from the `public` folder, such as `/images/atlas.webp` */
+    src: string;
+    /** Describes the image for assistive tech */
+    alt: string;
+  };
 }

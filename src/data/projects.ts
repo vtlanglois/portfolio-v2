@@ -10,6 +10,10 @@ export const portfolioProject: ProjectItem = {
   externalUrl: "https://github.com/vtlanglois/portfolio-v2",
   linkAltText: "Link to Portfolio Website on GitHub",
   date: "Apr 2026 - Present",
+  image: {
+    src: "/images/portfolio.webp",
+    alt: "Home page of this site, with Vincent's name on a card above rolling green hills and a blue sky",
+  },
 };
 
 export const atlasM1Project: ProjectItem = {
@@ -21,6 +25,10 @@ export const atlasM1Project: ProjectItem = {
   externalUrl: "https://startcmd.itch.io/atlas-m-1",
   linkAltText: "Link to Atlas M-1 on itch.io",
   date: "Mar 2022 - May 2022",
+  image: {
+    src: "/images/atlas.webp",
+    alt: "Atlas M-1 gameplay, with a green sonar screen showing a red target next to torpedo controls",
+  },
 };
 
 export const youtubeKidControllerProject: ProjectItem = {
@@ -32,6 +40,10 @@ export const youtubeKidControllerProject: ProjectItem = {
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
   date: "Jan 2023 - Feb 2023",
+  image: {
+    src: "/images/controller.webp",
+    alt: "Controller made of LEGO, with five large round buttons wired to an Arduino on a blue baseplate, next to a small LEGO dog",
+  },
 };
 
 export const medflowProject: ProjectItem = {
@@ -54,6 +66,10 @@ export const flockOfCatsProject: ProjectItem = {
   externalUrl: "https://github.com/vtlanglois/flock-of-cats",
   linkAltText: "Link to Flock of Cats on GitHub",
   date: "Feb 2022 - Apr 2022",
+  image: {
+    src: "/images/cats.webp",
+    alt: "Flock of Cats gameplay, with white, black, yellow, teal, and purple pixel art cats wandering in front of a starry sky",
+  },
 };
 
 export const towerDefenseProject: ProjectItem = {
@@ -65,6 +81,10 @@ export const towerDefenseProject: ProjectItem = {
   externalUrl: "https://startcmd.itch.io/3d-turret-project",
   linkAltText: "Link to 3D Tower Defense on itch.io",
   date: "Apr 2022",
+  image: {
+    src: "/images/tower.webp",
+    alt: "3D Tower Defense gameplay, with green and red turrets firing across a dark field from the player's point of view",
+  },
 };
 
 export const fpsMazeProject: ProjectItem = {
@@ -222,6 +242,10 @@ export const ninetyEightCss: ProjectItem = {
     "https://github.com/jdan/98.css/pulls?q=is%3Apr+author%3Avtlanglois",
   linkAltText: "Link to Vince's 98.css PRs on GitHub",
   date: "Jan 2024, Apr 2024",
+  image: {
+    src: "/images/98css.webp",
+    alt: "Windows 98 style title bars and an OK button made with 98.css",
+  },
 };
 
 export const windows98UIDemosProject: ProjectItem = {

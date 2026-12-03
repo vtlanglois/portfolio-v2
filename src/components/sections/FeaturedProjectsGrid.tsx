@@ -6,11 +6,11 @@ import {
 } from "@/data/projects";
 
 import Container from "../ui/Container";
-import ProjectCard from "../ui/ProjectCard";
 import Section from "../ui/Section";
 import Stack from "../ui/Stack";
 import Card from "../ui/Card";
 import { ShootingStarIcon } from "@phosphor-icons/react/dist/ssr";
+import ImageProjectCard from "../ui/ImageProjectCard";
 
 export default function FeaturedProjectsGrid() {
   return (
@@ -25,10 +25,10 @@ export default function FeaturedProjectsGrid() {
             <ShootingStarIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
-            <ProjectCard project={portfolioProject} />
-            <ProjectCard project={ninetyEightCss} />
-            <ProjectCard project={atlasM1Project} />
-            <ProjectCard project={youtubeKidControllerProject} />
+            <ImageProjectCard project={portfolioProject} priority />
+            <ImageProjectCard project={ninetyEightCss} priority />
+            <ImageProjectCard project={atlasM1Project} />
+            <ImageProjectCard project={youtubeKidControllerProject} />
           </ul>
         </Stack>
       </Container>
