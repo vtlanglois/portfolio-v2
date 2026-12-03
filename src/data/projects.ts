@@ -111,6 +111,18 @@ export const pybotProject: ProjectItem = {
   date: "Feb 2023 - Apr 2023",
 };
 
+export const cordiallProject: ProjectItem = {
+  id: "cordiall-gg",
+  name: "Cordiall.gg",
+  summary:
+    "A prototype for a site that helps disabled gamers find games with the settings they need. I led our team of four on the Figma design and ran interviews and usability tests.",
+  tags: [TAGS.figma, TAGS.ux, TAGS.accessibility, TAGS.prototyping],
+  externalUrl:
+    "https://www.figma.com/proto/uVlfoTeBxFI4tFz5kgeZWA/ID%26C-Prototype?node-id=18%3A17&scaling=scale-down&page-id=0%3A1&starting-point-node-id=18%3A17",
+  linkAltText: "Link to Cordiall.gg prototype on Figma",
+  date: "Feb 2022 - May 2022",
+};
+
 export const runGZDoomProject: ProjectItem = {
   id: "run-gzdoom",
   name: "Run GZDoom S(hell)",

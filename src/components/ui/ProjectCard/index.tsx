@@ -4,6 +4,7 @@ import TagList from "../TagList";
 import Tag from "../Tag";
 import GitHubLink from "../GitHubLink";
 import CodePenLink from "../CodePenLink";
+import FigmaLink from "../FigmaLink";
 import ItchLink from "../ItchLink";
 import { CalendarDotIcon } from "@phosphor-icons/react/dist/ssr";
 
@@ -40,6 +41,8 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
           <ItchLink href={externalUrl} alt={linkAltText} />
         ) : externalUrl.includes("github") ? (
           <GitHubLink href={externalUrl} alt={linkAltText} />
+        ) : externalUrl.includes("figma.com") ? (
+          <FigmaLink href={externalUrl} alt={linkAltText} />
         ) : (
           <CodePenLink href={externalUrl} alt={linkAltText} />
         )}
