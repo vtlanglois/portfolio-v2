@@ -15,7 +15,7 @@ export const atlasM1Project: ProjectItem = {
   id: "atlas-m-1",
   name: "Atlas M-1",
   summary:
-    "A short visual and audio experience about a doomed submarine operator at the bottom of the ocean. Built with Construct 3.",
+    "A short game about a doomed submarine operator at the bottom of the ocean. I made the whole thing in Construct 3, with a focus on art and sound.",
   tags: [TAGS.gameDevelopment, TAGS.gameTesting],
   externalUrl: "https://startcmd.itch.io/atlas-m-1",
   linkAltText: "Link to Atlas M-1 on itch.io",
@@ -26,7 +26,7 @@ export const youtubeKidControllerProject: ProjectItem = {
   id: "youtube-kid-controller",
   name: "YouTube Kid Controller",
   summary:
-    "A YouTube controller designed for kids. Built with Arduino and Legos, works with Windows & Chrome.",
+    "A YouTube controller designed for kids, built with Arduino for a class. I used LEGO because it's a form factor kids already know. Works with Windows & Chrome.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
@@ -48,7 +48,7 @@ export const rgbLEDDemoProject: ProjectItem = {
   id: "rgb-led-demo",
   name: "RGB LED Demo",
   summary:
-    "An interactive educational experience built to demonstrate an Arduino's analog and PWD pins.",
+    "An interactive educational experience built to demonstrate an Arduino's analog and PWM pins.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/RGB_LED_Dials",
   linkAltText: "Link to RGB LED Demo on GitHub",
@@ -59,7 +59,7 @@ export const pybotProject: ProjectItem = {
   id: "pybot",
   name: "PyBot",
   summary:
-    "A Discord chatbot using OpenAI's GPT models. Used to demo LLMs at a youth STEM fair.",
+    "A Discord chatbot using OpenAI's GPT models. It started as a hobby project, then became my LLM demo at a youth STEM fair.",
   tags: [TAGS.python, TAGS.genai, TAGS.apiIntegration],
   externalUrl: "https://github.com/vtlanglois/PyBot",
   linkAltText: "Link to PyBot on GitHub",
@@ -81,7 +81,7 @@ export const obsidianMarkdownSpedUpProject: ProjectItem = {
   id: "obsidian-sped-up",
   name: "Obsidian Markdown Sped Up",
   summary:
-    "A set of custom Markdown snippets for Obsidian to speed up your notetaking.",
+    "A set of custom Markdown snippets for Obsidian to speed up your notetaking. I use Obsidian a lot, so I wanted to try making a plugin for it.",
   tags: [TAGS.typescript, TAGS.markdown, TAGS.obsidian],
   externalUrl: "https://github.com/vtlanglois/obsidian-MarkdownSpedUp",
   linkAltText: "Link to Obsidian Markdown Sped Up on GitHub",
@@ -92,7 +92,7 @@ export const cssSubgridDemo: ProjectItem = {
   id: "css-subgrid-demo",
   name: "CSS Subgrid Demo",
   summary:
-    "A demo of CSS Subgrid using horizontal cards. Used to showcase new styling to my organization.",
+    "A demo of CSS Subgrid using horizontal cards. I made it to show my organization what subgrid can do.",
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/LEVgdqX",
   linkAltText: "Link to CSS Subgrid Demo on CodePen",
@@ -147,7 +147,7 @@ export const contrastColorDemo: ProjectItem = {
   id: "contrast-color",
   name: "contrast-color() Demo",
   summary:
-    "A demo of the newly available contrast-color() CSS function, added to Baseline in April 2026.",
+    "A demo of the newly available contrast-color() CSS function, added to Baseline in April 2026. I wanted to see how well it picks readable text colors.",
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
   externalUrl:
     "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",
