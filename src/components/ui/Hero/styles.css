@@ -1,101 +1,54 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 40svh;
-  background: linear-gradient(
-    to bottom,
-    var(--sky-top) 0%,
-    var(--sky-bottom) 60%,
-    var(--sky-bottom) 100%
-  );
+  /* Top padding clears the fixed nav and theme selector */
+  padding-block: 6rem 1.5rem;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom) 75%);
   overflow: hidden;
-  display: grid;
-  transition: background var(--bgc-transition-speed)
-    var(--bgc-transition-easing);
-  transition-delay: var(--bgc-delay-sky);
 }
 
-.hero__hills {
-  position: relative;
-  bottom: -4px;
+/* The hill stretches to fit, so the full ridge shows on every viewport */
+.hero__hill {
+  position: absolute;
+  bottom: -1px;
   left: 0;
   width: 100%;
-  /* Pauses the hill animations while offscreen. The intrinsic height matches
-     the svg height and margin below, so the page doesn't shift. */
-  content-visibility: auto;
-  contain-intrinsic-height: calc(50svh - 2px);
+  height: clamp(6rem, 14svh, 9rem);
 }
 
-.hero > * {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.hero__hills svg {
-  display: block;
-  width: 100%;
-  height: 50svh;
-  margin-bottom: -2px;
-}
-
-.hero__hills svg path {
+.hero__hill path {
+  /* Matches the first section, so the hill runs straight into it */
+  fill: var(--section-1);
   filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.1));
   transition: fill var(--bgc-transition-speed) var(--bgc-transition-easing);
-}
-
-.hill-far {
-  animation: hillFar 13s ease-in-out infinite;
-  transform-origin: bottom center;
-  transition-delay: var(--bgc-delay-hill-far);
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 0 1rem;
 }
 
-.hero a {
-  box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(250, 250, 250, 0.5),
-    inset 0 -1px 0 rgba(250, 250, 250, 0.1),
-    inset 0 0 26px 13px rgba(250, 250, 250, 0.13);
-}
-
-@media (min-width: 768px) {
-  .hero__hills {
-    contain-intrinsic-height: calc(40svh - 2px);
-  }
-
-  .hero__hills svg {
-    height: 40svh;
-  }
+.hero__card {
+  width: fit-content;
+  max-width: min(100%, 42rem);
 }
 
 @media (prefers-color-scheme: dark) {
-  .hero__hills svg path {
+  .hero__hill path {
     filter: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__hills svg path {
+  .hero__hill path {
     animation: none;
   }
 }
 
-@keyframes hillFar {
-  0%,
-  100% {
-    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-3px) scaleX(1.01) scaleY(1.008) rotate(0.3deg);
+/* Keeps the ridge from showing through the text */
+@media (prefers-reduced-transparency: reduce) or (prefers-contrast: more) {
+  .hero .hero__card {
+    background: linear-gradient(var(--card-bg), var(--card-bg))
+      var(--background);
   }
 }

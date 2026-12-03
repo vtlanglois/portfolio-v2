@@ -1,43 +1,56 @@
 import "./styles.css";
+import Card from "../Card";
+import Container from "../Container";
 
-export default function Hero({ children }: { children?: React.ReactNode }) {
+const ridgePaths = {
+  rolling:
+    "M0 100 L0 58 Q90 20 190 40 Q300 62 400 44 Q520 22 680 50 L680 100 Z",
+  sweeping:
+    "M0 100 L0 34 Q130 14 260 42 Q400 72 520 52 Q610 37 680 40 L680 100 Z",
+} as const;
+
+export type HeroRidge = keyof typeof ridgePaths;
+
+interface HeroProps {
+  /** Page title, rendered as the page's h1 */
+  title: string;
+  /** Short intro shown below the title */
+  description?: React.ReactNode;
+  /** Shape of the hill behind the title card */
+  ridge?: HeroRidge;
+  /** Extra content shown below the description, such as tags, dates, or links */
+  children?: React.ReactNode;
+}
+
+/** Hero for non-home pages. The Home page uses `HomeHero` instead. */
+export default function Hero({
+  title,
+  description,
+  ridge = "rolling",
+  children,
+}: HeroProps) {
   return (
     <section id="hero" className="hero">
-      <div className="hero__hills">
-        <svg
-          width="100%"
-          viewBox="0 0 680 270"
-          preserveAspectRatio="xMidYMax slice"
-          role="img"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <title>Hero section green hills SVG</title>
-          <desc>
-            Two layered rolling green hills for a parallax hero section
-            background
-          </desc>
-          <defs>
-            <clipPath id="hillsClip">
-              <rect x="0" y="0" width="680" height="270" />
-            </clipPath>
-          </defs>
-          <g clipPath="url(#hillsClip)">
-            <path
-              d="M-10 200 Q90 155 200 168 Q300 180 390 142 Q470 108 560 146 Q625 178 690 155 L690 400 L-10 400 Z"
-              fill="var(--hill-far)"
-              opacity="0.55"
-              className="hill hill-far"
-            />
-
-            <path
-              d="M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z"
-              fill="var(--hill-near)"
-              className="hill hill-near"
-            />
-          </g>
-        </svg>
+      <svg
+        className="hero__hill"
+        viewBox="0 0 680 100"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path d={ridgePaths[ridge]} className="hill-near" />
+      </svg>
+      <div className="hero__content">
+        <Container>
+          <Card variation="default" className="hero__card flex flex-col gap-2">
+            <h1 className="text-4xl lg:text-5xl font-bold italic text-balance">
+              {title}
+            </h1>
+            {description && <p className="text-pretty">{description}</p>}
+            {children}
+          </Card>
+        </Container>
       </div>
-      <div className="hero__content">{children}</div>
     </section>
   );
 }
