@@ -1,7 +1,7 @@
 import { experimentProjects } from "@/data/projects";
 import { ProjectItem } from "@/types/projectTypes";
+import CompactProjectCard from "../ui/CompactProjectCard";
 import Container from "../ui/Container";
-import ProjectCard from "../ui/ProjectCard";
 import Section, { SectionDivider } from "../ui/Section";
 import Stack from "../ui/Stack";
 import Card from "../ui/Card";
@@ -22,9 +22,9 @@ export default function ExperimentProjectsGrid() {
             </h2>
             <FlaskIcon size={30} weight="duotone" />
           </Card>
-          <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
+          <ul className="grid gap-1 list-none p-0">
             {experimentProjects.map((demo: ProjectItem) => (
-              <ProjectCard key={demo.id} project={demo} />
+              <CompactProjectCard key={demo.id} project={demo} />
             ))}
           </ul>
         </Stack>
