@@ -11,7 +11,7 @@ import { PencilRulerIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default function ToolsProjectsGrid() {
   return (
-    <Section id="tool-projects" sectionNumber={3}>
+    <Section id="tool-projects" sectionNumber={4}>
       <SectionDivider variant="rolling" />
       <Container>
         <Stack>

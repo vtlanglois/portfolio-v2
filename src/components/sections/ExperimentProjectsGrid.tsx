@@ -9,7 +9,7 @@ import { FlaskIcon } from "@phosphor-icons/react/dist/ssr";
 
 export default function ExperimentProjectsGrid() {
   return (
-    <Section id="experiments" sectionNumber={4}>
+    <Section id="experiments" sectionNumber={5}>
       <SectionDivider />
       <Container>
         <Stack>

@@ -26,11 +26,44 @@ export const youtubeKidControllerProject: ProjectItem = {
   id: "youtube-kid-controller",
   name: "YouTube Kid Controller",
   summary:
-    "A YouTube controller designed for kids, built with Arduino for a class. I used LEGO because it's a form factor kids already know. Works with Windows & Chrome.",
+    "A YouTube controller for kids that my team built with Arduino for a class. We used LEGO because it's a form factor kids already know. Works with Windows & Chrome.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
   date: "Feb 2023",
+};
+
+export const medflowProject: ProjectItem = {
+  id: "medflow",
+  name: "Medflow",
+  summary:
+    "A pill and water dispenser prototype for older adults, built with my team for an Arduino class. It senses your hand or cup, then dispenses what you need. Not for actual medical use!",
+  tags: [TAGS.c, TAGS.arduino, TAGS.prototyping],
+  externalUrl: "https://github.com/vtlanglois/MedicineDispenser",
+  linkAltText: "Link to Medflow on GitHub",
+  date: "Mar 2023",
+};
+
+export const flockOfCatsProject: ProjectItem = {
+  id: "flock-of-cats",
+  name: "Flock of Cats",
+  summary:
+    "An arcade game about wrangling rowdy, color-coded cats, made in Unity with two classmates. I built the accessibility settings and worked with our artist to make it colorblind friendly.",
+  tags: [TAGS.unity, TAGS.csharp, TAGS.accessibility, TAGS.gameDevelopment],
+  externalUrl: "https://github.com/vtlanglois/flock-of-cats",
+  linkAltText: "Link to Flock of Cats on GitHub",
+  date: "Apr 2022",
+};
+
+export const towerDefenseProject: ProjectItem = {
+  id: "3d-tower-defense",
+  name: "3D Tower Defense",
+  summary:
+    "A tower defense demo I made for a game production class. I focused on placing, moving, and firing turrets, plus the player's weapon and enemy spawning.",
+  tags: [TAGS.unity, TAGS.gameDevelopment],
+  externalUrl: "https://startcmd.itch.io/3d-turret-project",
+  linkAltText: "Link to 3D Tower Defense on itch.io",
+  date: "Apr 2022",
 };
 
 export const oledMatrixDisplayDemoProject: ProjectItem = {
@@ -59,7 +92,7 @@ export const pybotProject: ProjectItem = {
   id: "pybot",
   name: "PyBot",
   summary:
-    "A Discord chatbot using OpenAI's GPT models. It started as a hobby project, then became my LLM demo at a youth STEM fair.",
+    "A Discord chatbot using OpenAI's GPT models. It started as a hobby project, then became my LLM demo for families at Indiana Pacers STEM Fest 2023.",
   tags: [TAGS.python, TAGS.genai, TAGS.apiIntegration],
   externalUrl: "https://github.com/vtlanglois/PyBot",
   linkAltText: "Link to PyBot on GitHub",

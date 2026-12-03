@@ -1,5 +1,6 @@
 import { CircuitryIcon } from "@phosphor-icons/react/dist/ssr";
 import {
+  medflowProject,
   oledMatrixDisplayDemoProject,
   rgbLEDDemoProject,
 } from "@/data/projects";
@@ -11,7 +12,7 @@ import Stack from "../ui/Stack";
 
 export default function HardwareProjectsGrid() {
   return (
-    <Section id="hardware-projects" sectionNumber={2}>
+    <Section id="hardware-projects" sectionNumber={3}>
       <SectionDivider variant="wave" />
       <Container>
         <Stack>
@@ -22,7 +23,8 @@ export default function HardwareProjectsGrid() {
             <h2 className="text-2xl font-bold leading-none">Hardware</h2>
             <CircuitryIcon size={30} weight="duotone" />
           </Card>
-          <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+          <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
+            <ProjectCard project={medflowProject} />
             <ProjectCard project={oledMatrixDisplayDemoProject} />
             <ProjectCard project={rgbLEDDemoProject} />
           </ul>

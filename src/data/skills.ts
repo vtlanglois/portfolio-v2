@@ -40,6 +40,11 @@ const languageTags = {
     variant: "tech",
     group: "languages",
   },
+  csharp: {
+    text: "C#",
+    variant: "tech",
+    group: "languages",
+  },
   html: {
     text: "HTML",
     variant: "tech",
@@ -106,6 +111,11 @@ const miscTags = {
   },
   vite: {
     text: "Vite",
+    variant: "tech",
+    group: "misc",
+  },
+  unity: {
+    text: "Unity",
     variant: "tech",
     group: "misc",
   },

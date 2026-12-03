@@ -15,6 +15,6 @@ export interface ProjectItem {
   externalUrl: string;
   /** Alt text for external link, to provide a better description for assistive tech */
   linkAltText: string;
-  /** Date for the project. Typically Month YY */
-  date: string;
+  /** Date for the project, if known. Typically Month YY */
+  date?: string;
 }

@@ -21,10 +21,12 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
         >
           {name}
         </a>
-        <Tag type="info" className="inline-flex items-center gap-1">
-          <CalendarDotIcon />
-          {date}
-        </Tag>
+        {date && (
+          <Tag type="info" className="inline-flex items-center gap-1">
+            <CalendarDotIcon />
+            {date}
+          </Tag>
+        )}
       </h3>
       <p className="text-pretty">{summary}</p>
       <div className="flex items-start justify-between text-end">
