@@ -4,11 +4,12 @@ import { TAGS } from "@/data/skills";
 export const portfolioProject: ProjectItem = {
   id: "portfolio-website",
   name: "Portfolio Website",
-  summary: "My personal portfolio website built with Next.js and Tailwind CSS.",
-  tags: [TAGS.webDevelopment, TAGS.nextjs, TAGS.tailwind],
-  externalUrl: "https://github.com/vtlanglois/portfolio-website",
-  linkAltText: "",
-  date: "May 2025",
+  summary:
+    "The site you're on right now! It's the fourth version of my portfolio, inspired by the Windows XP wallpaper I grew up with. Try out the themes!",
+  tags: [TAGS.nextjs, TAGS.tailwind, TAGS.accessibility],
+  externalUrl: "https://github.com/vtlanglois/portfolio-v2",
+  linkAltText: "Link to Portfolio Website on GitHub",
+  date: "Apr 2026 - Present",
 };
 
 export const atlasM1Project: ProjectItem = {

@@ -1,4 +1,5 @@
 import {
+  pybotProject,
   runGZDoomProject,
   obsidianMarkdownSpedUpProject,
 } from "@/data/projects";
@@ -22,7 +23,8 @@ export default function ToolsProjectsGrid() {
             <h2 className="text-2xl font-bold leading-none">Tools</h2>
             <PencilRulerIcon size={30} weight="duotone" />
           </Card>
-          <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+          <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
+            <ProjectCard project={pybotProject} />
             <ProjectCard project={runGZDoomProject} />
             <ProjectCard project={obsidianMarkdownSpedUpProject} />
           </ul>

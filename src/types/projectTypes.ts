@@ -19,6 +19,7 @@ export interface ProjectItem {
    * When the project was worked on, if known.
    * - One month: `Apr 2022`
    * - Steady work: `Feb 2022 - Apr 2022`
+   * - Ongoing work: `Apr 2026 - Present`
    * - Work with gaps of two or more months: `Jan 2024, Apr 2024`
    */
   date?: string;

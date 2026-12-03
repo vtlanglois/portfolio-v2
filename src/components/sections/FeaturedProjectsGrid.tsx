@@ -1,8 +1,8 @@
 import {
   youtubeKidControllerProject,
   atlasM1Project,
-  pybotProject,
   ninetyEightCss,
+  portfolioProject,
 } from "@/data/projects";
 
 import Container from "../ui/Container";
@@ -25,10 +25,10 @@ export default function FeaturedProjectsGrid() {
             <ShootingStarIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+            <ProjectCard project={portfolioProject} />
             <ProjectCard project={ninetyEightCss} />
             <ProjectCard project={atlasM1Project} />
             <ProjectCard project={youtubeKidControllerProject} />
-            <ProjectCard project={pybotProject} />
           </ul>
         </Stack>
       </Container>
