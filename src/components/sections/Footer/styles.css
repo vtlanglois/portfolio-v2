@@ -18,6 +18,10 @@ body:has(main > section[data-section="4"]:last-child) svg#footer-divider {
   background: var(--section-4);
 }
 
+body:has(main > section[data-section="5"]:last-child) svg#footer-divider {
+  background: var(--section-5);
+}
+
 footer #footer-divider {
   display: block;
   width: 100%;

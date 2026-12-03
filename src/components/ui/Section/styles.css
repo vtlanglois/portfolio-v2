@@ -26,6 +26,14 @@
   background-color: var(--section-3);
 }
 
+[data-section="5"] {
+  --section-color: var(--section-5);
+}
+
+[data-section="5"] .section-divider {
+  background-color: var(--section-4);
+}
+
 .page-section {
   background: var(--section-color);
   position: relative;
