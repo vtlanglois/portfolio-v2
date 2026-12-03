@@ -47,7 +47,7 @@ export default function Hero() {
             />
 
             <path
-              d="M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 9999 L-10 9999 Z"
+              d="M-10 258 Q80 185 180 210 Q260 240 370 228 Q480 215 580 235 Q640 244 690 238 L690 400 L-10 400 Z"
               fill="var(--hill-near)"
               className="hill hill-near"
             />

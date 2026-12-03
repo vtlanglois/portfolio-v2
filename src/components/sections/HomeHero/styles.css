@@ -20,7 +20,11 @@
   bottom: 0;
   left: 0;
   width: 100%;
+  /* Pauses the hill animations while offscreen. Without an intrinsic height
+     this box is 0px tall when skipped, and iOS Safari may never show it.
+     Keep in sync with the svg height and margin below. */
   content-visibility: auto;
+  contain-intrinsic-height: calc(40svh - 2px);
 }
 
 .home-hero > * {
@@ -80,6 +84,11 @@
 }
 
 @media (min-width: 768px) {
+  .home-hero__hills {
+    /* Matches the svg's 680 x 300 viewBox at full width */
+    contain-intrinsic-height: calc(100vw * 300 / 680 - 2px);
+  }
+
   .home-hero__hills svg {
     height: auto;
   }
