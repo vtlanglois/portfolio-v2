@@ -205,7 +205,7 @@ export const ninetyEightCss: ProjectItem = {
   name: "98.css Contributions",
   summary:
     "An open-source design system that recreates the look of Windows 98. I started by fixing bugs, then added new styles like default buttons. Five of my PRs have been merged!",
-  tags: [TAGS.html, TAGS.css, TAGS.designSystems],
+  tags: [TAGS.html, TAGS.css, TAGS.designSystems, TAGS.documentation],
   externalUrl:
     "https://github.com/jdan/98.css/pulls?q=is%3Apr+author%3Avtlanglois",
   linkAltText: "Link to Vince's 98.css PRs on GitHub",
