@@ -1,15 +1,15 @@
-import { PinwheelIcon } from "@phosphor-icons/react/dist/ssr";
-import { miscellaneousProjects } from "@/data/projects";
+import { codePenDemos } from "@/data/projects";
 import { ProjectItem } from "@/types/projectTypes";
-import Card from "../ui/Card";
 import Container from "../ui/Container";
 import ProjectCard from "../ui/ProjectCard";
 import Section, { SectionDivider } from "../ui/Section";
 import Stack from "../ui/Stack";
+import Card from "../ui/Card";
+import { FlaskIcon } from "@phosphor-icons/react/dist/ssr";
 
-export default function MiscProjectsGrid() {
+export default function ExperimentProjectsGrid() {
   return (
-    <Section id="miscellaneous-projects" sectionNumber={3}>
+    <Section id="experiments" sectionNumber={4}>
       <SectionDivider />
       <Container>
         <Stack>
@@ -17,12 +17,14 @@ export default function MiscProjectsGrid() {
             variation="heading"
             className="flex flex-row flex-wrap items-center justify-between"
           >
-            <h2 className="text-2xl font-bold leading-none">Misc. Projects</h2>
-            <PinwheelIcon size={30} weight="duotone" />
+            <h2 className="text-2xl font-bold leading-none">
+              Experiments and Demos
+            </h2>
+            <FlaskIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
-            {miscellaneousProjects.map((project: ProjectItem) => (
-              <ProjectCard key={project.id} project={project} />
+            {codePenDemos.map((demo: ProjectItem) => (
+              <ProjectCard key={demo.id} project={demo} />
             ))}
           </ul>
         </Stack>

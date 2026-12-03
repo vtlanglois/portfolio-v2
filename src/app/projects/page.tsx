@@ -1,7 +1,8 @@
-import ProjectsGrid from "@/components/sections/GitHubProjectsGrid";
+import FeaturedProjectsGrid from "@/components/sections/FeaturedProjectsGrid";
 import Hero from "@/components/ui/Hero";
-import CodepenProjectsGrid from "@/components/sections/CodepenProjectsGrid";
-import MiscProjectsGrid from "@/components/sections/MiscProjectsGrid";
+import ExperimentProjectsGrid from "@/components/sections/ExperimentProjectsGrid";
+import HardwareProjectsGrid from "@/components/sections/HardwareProjectsGrid";
+import ToolsProjectsGrid from "@/components/sections/ToolsProjectsGrid";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,9 +16,10 @@ export default function ProjectsPage() {
         title="Projects"
         description="Projects I've worked on, ranging from web development to Arduino!"
       />
-      <ProjectsGrid />
-      <CodepenProjectsGrid />
-      <MiscProjectsGrid />
+      <FeaturedProjectsGrid />
+      <HardwareProjectsGrid />
+      <ToolsProjectsGrid />
+      <ExperimentProjectsGrid />
     </>
   );
 }
