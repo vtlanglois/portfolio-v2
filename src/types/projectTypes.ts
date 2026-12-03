@@ -15,6 +15,11 @@ export interface ProjectItem {
   externalUrl: string;
   /** Alt text for external link, to provide a better description for assistive tech */
   linkAltText: string;
-  /** Date for the project, if known. Typically Month YY */
+  /**
+   * When the project was worked on, if known.
+   * - One month: `Apr 2022`
+   * - Steady work: `Feb 2022 - Apr 2022`
+   * - Work with gaps of two or more months: `Jan 2024, Apr 2024`
+   */
   date?: string;
 }

@@ -19,7 +19,7 @@ export const atlasM1Project: ProjectItem = {
   tags: [TAGS.gameDevelopment, TAGS.gameTesting],
   externalUrl: "https://startcmd.itch.io/atlas-m-1",
   linkAltText: "Link to Atlas M-1 on itch.io",
-  date: "May 2022",
+  date: "Mar 2022 - May 2022",
 };
 
 export const youtubeKidControllerProject: ProjectItem = {
@@ -30,7 +30,7 @@ export const youtubeKidControllerProject: ProjectItem = {
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
-  date: "Feb 2023",
+  date: "Jan 2023 - Feb 2023",
 };
 
 export const medflowProject: ProjectItem = {
@@ -41,7 +41,7 @@ export const medflowProject: ProjectItem = {
   tags: [TAGS.c, TAGS.arduino, TAGS.prototyping],
   externalUrl: "https://github.com/vtlanglois/MedicineDispenser",
   linkAltText: "Link to Medflow on GitHub",
-  date: "Mar 2023",
+  date: "Feb 2023 - Mar 2023",
 };
 
 export const flockOfCatsProject: ProjectItem = {
@@ -52,7 +52,7 @@ export const flockOfCatsProject: ProjectItem = {
   tags: [TAGS.unity, TAGS.csharp, TAGS.accessibility, TAGS.gameDevelopment],
   externalUrl: "https://github.com/vtlanglois/flock-of-cats",
   linkAltText: "Link to Flock of Cats on GitHub",
-  date: "Apr 2022",
+  date: "Feb 2022 - Apr 2022",
 };
 
 export const towerDefenseProject: ProjectItem = {
@@ -107,7 +107,7 @@ export const pybotProject: ProjectItem = {
   tags: [TAGS.python, TAGS.genai, TAGS.apiIntegration],
   externalUrl: "https://github.com/vtlanglois/PyBot",
   linkAltText: "Link to PyBot on GitHub",
-  date: "Feb 2023",
+  date: "Feb 2023 - Apr 2023",
 };
 
 export const runGZDoomProject: ProjectItem = {
@@ -118,7 +118,7 @@ export const runGZDoomProject: ProjectItem = {
   tags: [TAGS.bash, TAGS.terminal],
   externalUrl: "https://github.com/vtlanglois/run-gzdoom.sh",
   linkAltText: "Link to Run GZDoom Sh(ell) on GitHub",
-  date: "Apr 2026",
+  date: "Apr 2026, Nov 2026",
 };
 
 export const obsidianMarkdownSpedUpProject: ProjectItem = {
@@ -129,7 +129,7 @@ export const obsidianMarkdownSpedUpProject: ProjectItem = {
   tags: [TAGS.typescript, TAGS.markdown, TAGS.obsidian],
   externalUrl: "https://github.com/vtlanglois/obsidian-MarkdownSpedUp",
   linkAltText: "Link to Obsidian Markdown Sped Up on GitHub",
-  date: "Nov 2025",
+  date: "Nov 2025 - Jan 2026",
 };
 
 export const cssSubgridDemo: ProjectItem = {
@@ -208,7 +208,7 @@ export const ninetyEightCss: ProjectItem = {
   externalUrl:
     "https://github.com/jdan/98.css/pulls?q=is%3Apr+author%3Avtlanglois",
   linkAltText: "Link to Vince's 98.css PRs on GitHub",
-  date: "Jan 2024",
+  date: "Jan 2024, Apr 2024",
 };
 
 export const windows98UIDemosProject: ProjectItem = {
@@ -219,7 +219,7 @@ export const windows98UIDemosProject: ProjectItem = {
   tags: [TAGS.nextjs, TAGS.react, TAGS.tailwind],
   externalUrl: "https://github.com/vtlanglois/Windows-98-UI-Demos",
   linkAltText: "Link to Windows 98 UI Demos on GitHub",
-  date: "Jan 2024",
+  date: "Jan 2024 - Feb 2024",
 };
 
 export const experimentProjects: Array<ProjectItem> = [
