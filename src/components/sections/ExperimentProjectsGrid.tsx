@@ -1,4 +1,4 @@
-import { codePenDemos } from "@/data/projects";
+import { experimentProjects } from "@/data/projects";
 import { ProjectItem } from "@/types/projectTypes";
 import Container from "../ui/Container";
 import ProjectCard from "../ui/ProjectCard";
@@ -23,7 +23,7 @@ export default function ExperimentProjectsGrid() {
             <FlaskIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
-            {codePenDemos.map((demo: ProjectItem) => (
+            {experimentProjects.map((demo: ProjectItem) => (
               <ProjectCard key={demo.id} project={demo} />
             ))}
           </ul>

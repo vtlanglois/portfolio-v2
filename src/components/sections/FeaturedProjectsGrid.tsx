@@ -2,6 +2,7 @@ import {
   youtubeKidControllerProject,
   atlasM1Project,
   pybotProject,
+  ninetyEightCss,
 } from "@/data/projects";
 
 import Container from "../ui/Container";
@@ -20,12 +21,11 @@ export default function FeaturedProjectsGrid() {
             variation="heading"
             className="flex flex-row flex-wrap items-center justify-between"
           >
-            <h2 className="text-2xl font-bold leading-none">
-              Featured
-            </h2>
+            <h2 className="text-2xl font-bold leading-none">Featured</h2>
             <ShootingStarIcon size={30} weight="duotone" />
           </Card>
-          <ul className="grid grid-rows-1 lg:grid-cols-3 gap-3 list-none p-0">
+          <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+            <ProjectCard project={ninetyEightCss} />
             <ProjectCard project={atlasM1Project} />
             <ProjectCard project={youtubeKidControllerProject} />
             <ProjectCard project={pybotProject} />

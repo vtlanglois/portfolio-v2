@@ -155,7 +155,31 @@ export const contrastColorDemo: ProjectItem = {
   date: "May 2026",
 };
 
-export const codePenDemos: Array<ProjectItem> = [
+export const ninetyEightCss: ProjectItem = {
+  id: "98css",
+  name: "98.css Contributions",
+  summary:
+    "An open-source design system that recreates the look of Windows 98. I started by fixing bugs, then added new styles like default buttons. Five of my PRs have been merged!",
+  tags: [TAGS.html, TAGS.css, TAGS.designSystems],
+  externalUrl:
+    "https://github.com/jdan/98.css/pulls?q=is%3Apr+author%3Avtlanglois",
+  linkAltText: "Link to Vince's 98.css PRs on GitHub",
+  date: "Jan 2024",
+};
+
+export const windows98UIDemosProject: ProjectItem = {
+  id: "windows-98-ui-demos",
+  name: "Windows 98 UI Demos",
+  summary:
+    "A set of small UI demos built with 98.css. I made it to practice Next.js and Tailwind without worrying about deadlines.",
+  tags: [TAGS.nextjs, TAGS.react, TAGS.tailwind],
+  externalUrl: "https://github.com/vtlanglois/Windows-98-UI-Demos",
+  linkAltText: "Link to Windows 98 UI Demos on GitHub",
+  date: "Jan 2024",
+};
+
+export const experimentProjects: Array<ProjectItem> = [
+  windows98UIDemosProject,
   cssSubgridDemo,
   hyperLinkHoverHighlightersDemo,
   contrastColorDemo,

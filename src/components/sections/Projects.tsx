@@ -6,9 +6,9 @@ import Stack from "../ui/Stack";
 import ProjectCard from "../ui/ProjectCard";
 import {
   obsidianMarkdownSpedUpProject,
-  cssSubgridDemo,
   pybotProject,
   contrastColorDemo,
+  ninetyEightCss,
 } from "@/data/projects";
 import Link from "next/link";
 
@@ -27,7 +27,7 @@ export default function Projects() {
           </Card>
           <ul className="grid grid-rows-2 lg:grid-cols-2 gap-3 list-none p-0">
             <ProjectCard project={pybotProject} />
-            <ProjectCard project={cssSubgridDemo} />
+            <ProjectCard project={ninetyEightCss} />
             <ProjectCard project={contrastColorDemo} />
             <ProjectCard project={obsidianMarkdownSpedUpProject} />
           </ul>
