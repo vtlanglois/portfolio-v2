@@ -119,6 +119,11 @@ const miscTags = {
     variant: "tech",
     group: "misc",
   },
+  godot: {
+    text: "Godot",
+    variant: "tech",
+    group: "misc",
+  },
   motion: {
     text: "Framer Motion",
     variant: "tech",

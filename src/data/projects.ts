@@ -66,6 +66,17 @@ export const towerDefenseProject: ProjectItem = {
   date: "Apr 2022",
 };
 
+export const fpsMazeProject: ProjectItem = {
+  id: "fps-maze",
+  name: "FPS Maze",
+  summary:
+    "A spooky first-person maze game made in Godot for a class. The maze is different every time, and I added the enemies, flashlight, lighting, and sound.",
+  tags: [TAGS.godot, TAGS.gameDevelopment],
+  externalUrl: "https://github.com/vtlanglois/04-FPS-Maze",
+  linkAltText: "Link to FPS Maze on GitHub",
+  date: "Nov 2021",
+};
+
 export const oledMatrixDisplayDemoProject: ProjectItem = {
   id: "oled-matrix-display-demo",
   name: "OLED Matrix Display Demo",
