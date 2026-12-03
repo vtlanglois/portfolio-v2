@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vincent Langlois's Portfolio
 
-## Getting Started
+My personal site, and the fourth version of my portfolio. It's a more casual way to get to know me than LinkedIn.
 
-First, run the development server:
+**Visit it at [vtlanglois.dev](https://www.vtlanglois.dev)**
+
+## The idea
+
+The site is inspired by Frutiger Aero, 2000s tech, and Bliss, the default Windows XP wallpaper. My childhood PC had that exact image!
+
+Each page is a set of rolling hills, and each section is a hill further down. Changing the colors turns the hills into something else, such as waves, sand dunes, lava, or ice cream. There are 23 themes, and each one has a light and dark mode. You can read about them on the [Themes page](https://www.vtlanglois.dev/themes).
+
+## Accessibility
+
+The site follows your device and browser settings for:
+
+- Light and dark mode
+- Reduced motion
+- Reduced transparency
+- Increased contrast
+
+## Built with
+
+- [Next.js](https://nextjs.org) and [React](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) and custom CSS
+- [Motion](https://motion.dev) (Framer Motion)
+- [Phosphor Icons](https://phosphoricons.com)
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000). Add `?theme=ocean` to the URL to start on a specific theme.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | What's in it |
+| --- | --- |
+| `src/app` | Pages, and the theme colors in `globals.css` |
+| `src/components/sections` | Larger parts of a page, such as About and Experience |
+| `src/components/ui` | Reusable components, such as cards and tags |
+| `src/data` | Projects and skills |
 
-## Learn More
+## Contributing
 
-To learn more about Next.js, take a look at the following resources:
+This site is built by one person, so I don't accept pull requests. If you find a bug, you're welcome to open an issue! See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for more.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[`AGENTS.md`](./AGENTS.md) has the design and code guidelines for the site.
