@@ -23,8 +23,8 @@ export default function Contact() {
             className="flex flex-row flex-wrap items-center justify-between gap-2"
           >
             <p className="text-pretty">
-            Want to talk software, accessibility, or LEGO? Feel free to reach
-            out on LinkedIn!
+              Want to talk software, accessibility, or LEGO? Feel free to reach
+              out on LinkedIn!
             </p>
             <Orb
               tag="a"
