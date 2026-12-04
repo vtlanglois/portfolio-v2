@@ -38,7 +38,7 @@ export default function ThemeDemo() {
               <p>
                 I settled on a few challenges I wanted to beat. These included:
               </p>
-              <ol className="list-decimal list-inside">
+              <ol className="list-decimal list-outside ps-6">
                 <li>
                   <b>Themes</b>: Since my first site, I&apos;ve always wanted to
                   add a feature where the user could change the site&apos;s
@@ -69,7 +69,7 @@ export default function ThemeDemo() {
                 white card + black text foreground. This allowed for the
                 following:
               </p>
-              <ul className="list-disc list-inside">
+              <ul className="list-disc list-outside ps-6">
                 <li>
                   Plenty of theme ideas. Hills could be seen as plains, water,
                   deserts, desserts, clouds, snows, and so much more with a
