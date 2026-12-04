@@ -1,0 +1,3 @@
+body .chapter-section:nth-child(2) .section-divider {
+  display: none;
+}

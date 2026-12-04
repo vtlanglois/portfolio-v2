@@ -12,8 +12,14 @@ export type SectionDividerVariant = keyof typeof dividerPaths;
 export function SectionDivider({
   variant = "standard",
 }: {
-  variant?: SectionDividerVariant;
+  /** Shape of the hill. `auto` picks one based on the section's order on the page */
+  variant?: SectionDividerVariant | "auto";
 }) {
+  const shapes =
+    variant === "auto"
+      ? (Object.keys(dividerPaths) as SectionDividerVariant[])
+      : [variant];
+
   return (
     <div className="section-divider">
       <svg
@@ -26,11 +32,15 @@ export function SectionDivider({
         className="mb-[-4px]"
         aria-hidden="true"
       >
-        <path
-          d={dividerPaths[variant]}
-          fill="var(--section-color)"
-          className="section-hill"
-        ></path>
+        {shapes.map((shape) => (
+          <path
+            key={shape}
+            d={dividerPaths[shape]}
+            fill="var(--section-color)"
+            className="section-hill"
+            data-auto-shape={variant === "auto" ? shape : undefined}
+          />
+        ))}
       </svg>
     </div>
   );

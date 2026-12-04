@@ -87,6 +87,19 @@ main section:nth-child(4n + 8) .section-divider {
   transition: fill var(--bgc-transition-speed) var(--bgc-transition-easing);
 }
 
+/* Dividers with the `auto` variant have every shape, and show one based on the
+   section's order. Repeats standard, wave, rolling, starting from the second
+   section, since the first one doesn't have a divider. */
+.section-divider [data-auto-shape] {
+  display: none;
+}
+
+main section:nth-child(3n) [data-auto-shape="standard"],
+main section:nth-child(3n + 1) [data-auto-shape="wave"],
+main section:nth-child(3n + 2) [data-auto-shape="rolling"] {
+  display: inline;
+}
+
 .section-divider svg {
   display: block;
   width: 100%;
