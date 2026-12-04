@@ -38,12 +38,12 @@ Then open [localhost:3000](http://localhost:3000). Add `?theme=ocean` to the URL
 
 ## Where things are
 
-| Folder | What's in it |
-| --- | --- |
-| `src/app` | Pages, and the theme colors in `globals.css` |
+| Folder                    | What's in it                                         |
+| ------------------------- | ---------------------------------------------------- |
+| `src/app`                 | Pages, and the theme colors in `globals.css`         |
 | `src/components/sections` | Larger parts of a page, such as About and Experience |
-| `src/components/ui` | Reusable components, such as cards and tags |
-| `src/data` | Projects and skills |
+| `src/components/ui`       | Reusable components, such as cards and tags          |
+| `src/data`                | Projects and skills                                  |
 
 ## Contributing
 

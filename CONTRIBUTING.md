@@ -22,12 +22,12 @@ Every feature and major bug gets a ticket before work starts. This gets the info
 
 ### When to make a ticket
 
-| Make a ticket | Skip the ticket |
-| --- | --- |
-| New features, pages, sections, or components | Typos and small text changes |
-| Redesigns and large refactors | Small style tweaks |
-| Bugs that affect how people use the site | Formatting and cleanup |
-| Ideas I want to come back to | Dependency patches |
+| Make a ticket                                | Skip the ticket                           |
+| -------------------------------------------- | ----------------------------------------- |
+| New features, pages, sections, or components | Typos and small text changes              |
+| Redesigns and large refactors                | Small style tweaks                        |
+| Bugs that affect how people use the site     | Formatting and cleanup                    |
+| Ideas I want to come back to                 | Dependency patches                        |
 | Work that needs research or a decision first | Minor updates to `AGENTS.md` or this file |
 
 If something needs to be fixed right away, fix it first. Make a ticket after if there's more to do or remember.
@@ -44,10 +44,12 @@ Start the title with a verb, such as "Add", "Fix", "Redesign", or "Review". Then
 What this is and why I want to do it, in a few sentences. Link any related tickets.
 
 ## Approach
+
 1. The main steps, in order
 2. Any options, if I haven't decided yet
 
 ## Considerations
+
 - Things that could go wrong or be forgotten
 - Tickets that need to be done first
 ```
