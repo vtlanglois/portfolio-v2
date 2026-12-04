@@ -28,6 +28,13 @@ export default function Projects() {
             <h2 className="text-2xl font-bold leading-none">Projects</h2>
             <KanbanIcon size={30} weight="duotone" />
           </Card>
+          <Card>
+            <p className="text-pretty">
+              I&apos;ve worked on a few projects over the years, and each has
+              influenced my work in one way or another. Here are some of my
+              favorites!
+            </p>
+          </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
             <ImageProjectCard project={ninetyEightCss} />
             <ImageProjectCard project={flockOfCatsProject} />
@@ -43,7 +50,7 @@ export default function Projects() {
             className="flex flex-row flex-wrap items-center justify-between gap-2"
           >
             <p className="text-pretty">
-              There&apos;s plenty more, from games and gadgets to CSS
+              There&apos;s plenty more, from games and hardware to CSS
               experiments!
             </p>
             <Link

@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <Hero
         title="Projects"
-        description="Projects I've worked on, ranging from web development to Arduino!"
+        description="Games, hardware, and CSS demos might not seem related, but each one taught me something I used later. Making games got me into accessibility and UI/UX, which translated well to web development. Arduino projects taught me how to approach unfamiliar fields, and small demos let me test out new ideas on their own."
       />
       <FeaturedProjectsGrid />
       <ToolsProjectsGrid />
