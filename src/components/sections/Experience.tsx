@@ -97,7 +97,7 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   return (
-    <Section id="experience" sectionNumber={3}>
+    <Section id="experience">
       <SectionDivider variant="wave" />
       <Container>
         <Stack>

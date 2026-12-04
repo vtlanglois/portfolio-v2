@@ -15,7 +15,7 @@ import { hobbyTags, mediaTags, TAGS } from "../../data/skills";
 
 export default function About() {
   return (
-    <Section id="about" sectionNumber={1}>
+    <Section id="about">
       <Container>
         <Stack>
           <div className="grid grid-rows-1">

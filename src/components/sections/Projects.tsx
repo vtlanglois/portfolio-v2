@@ -17,7 +17,7 @@ import Link from "next/link";
 
 export default function Projects() {
   return (
-    <Section id="projects" sectionNumber={4}>
+    <Section id="projects">
       <SectionDivider />
       <Container>
         <Stack>

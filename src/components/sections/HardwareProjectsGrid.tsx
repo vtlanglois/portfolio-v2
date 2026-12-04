@@ -12,7 +12,7 @@ import Stack from "../ui/Stack";
 
 export default function HardwareProjectsGrid() {
   return (
-    <Section id="hardware-projects" sectionNumber={4}>
+    <Section id="hardware-projects">
       <SectionDivider variant="wave" />
       <Container>
         <Stack>

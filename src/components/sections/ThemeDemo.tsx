@@ -13,7 +13,7 @@ import ThemeCard from "../ui/ThemeCard";
 export default function ThemeDemo() {
   return (
     <>
-      <Section id="themes" sectionNumber={1}>
+      <Section id="themes">
         <Container>
           <Stack>
             <Card
@@ -97,7 +97,7 @@ export default function ThemeDemo() {
           </Stack>
         </Container>
       </Section>
-      <Section id="nature-themes" sectionNumber={2}>
+      <Section id="nature-themes">
         <SectionDivider />
         <Container>
           <Stack>
@@ -202,7 +202,7 @@ export default function ThemeDemo() {
           </Stack>
         </Container>
       </Section>
-      <Section id="internet-themes" sectionNumber={3}>
+      <Section id="internet-themes">
         <SectionDivider variant="rolling" />
         <Container>
           <Stack>
@@ -262,7 +262,7 @@ export default function ThemeDemo() {
           </Stack>
         </Container>
       </Section>
-      <Section id="misc-themes" sectionNumber={4}>
+      <Section id="misc-themes">
         <SectionDivider variant="wave" />
         <Container>
           <Stack>

@@ -1,7 +1,9 @@
 .error {
   position: relative;
   width: 100%;
-  height: 100svh;
+  /* Extends behind the footer's hill, like the last section on other pages */
+  height: 110svh;
+  margin-bottom: -10svh;
   background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
   overflow: hidden;
   display: grid;

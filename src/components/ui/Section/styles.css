@@ -1,37 +1,58 @@
-[data-section="1"] {
+/* First non-hero section */
+main section:nth-child(2) {
   --section-color: var(--section-1);
 }
 
-[data-section="2"] {
+/* Second non-hero section */
+main section:nth-child(3) {
   --section-color: var(--section-2);
 }
 
-[data-section="2"] .section-divider {
+main section:nth-child(3) .section-divider {
   background-color: var(--hill-near);
 }
 
-[data-section="3"] {
+/* Third non-hero section */
+
+main section:nth-child(4) {
   --section-color: var(--section-3);
 }
 
-[data-section="3"] .section-divider {
+main section:nth-child(4) .section-divider {
   background-color: var(--section-2);
 }
 
-[data-section="4"] {
+/* Fourth non-hero section and up */
+/* Repeats 4, 5, 6, 5, so pages go 1, 2, 3, 4, 5, 6, 5, 4, 5, 6, 5, 4, .... */
+
+main section:nth-child(4n + 5) {
   --section-color: var(--section-4);
 }
 
-[data-section="4"] .section-divider {
-  background-color: var(--section-3);
-}
-
-[data-section="5"] {
+main section:nth-child(2n + 6) {
   --section-color: var(--section-5);
 }
 
-[data-section="5"] .section-divider {
+main section:nth-child(4n + 7) {
+  --section-color: var(--section-6);
+}
+
+/* Dividers use the previous section's color */
+
+main section:nth-child(5) .section-divider {
+  background-color: var(--section-3);
+}
+
+main section:nth-child(4n + 6) .section-divider {
   background-color: var(--section-4);
+}
+
+main section:nth-child(2n + 7) .section-divider {
+  background-color: var(--section-5);
+}
+
+main section:nth-child(4n + 8) .section-divider {
+  background-color: var(--section-6);
 }
 
 .page-section {
@@ -40,6 +61,14 @@
   width: 100%;
   transition: background-color var(--bgc-transition-speed)
     var(--bgc-transition-easing);
+}
+
+/* Extends behind the footer's hill, so the footer doesn't need to know which
+   section is last. 10svh is the height of that hill, and 1rem is the section's
+   usual bottom padding. */
+.page-section:last-child {
+  padding-bottom: calc(1rem + 10svh);
+  margin-bottom: -10svh;
 }
 
 .section-divider {

@@ -14,7 +14,7 @@ import CompactProjectCard from "../ui/CompactProjectCard";
 
 export default function ToolsProjectsGrid() {
   return (
-    <Section id="tool-projects" sectionNumber={2}>
+    <Section id="tool-projects">
       <SectionDivider variant="rolling" />
       <Container>
         <Stack>

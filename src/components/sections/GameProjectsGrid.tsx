@@ -16,7 +16,7 @@ import Stack from "../ui/Stack";
 
 export default function GameProjectsGrid() {
   return (
-    <Section id="game-projects" sectionNumber={3}>
+    <Section id="game-projects">
       <SectionDivider />
       <Container>
         <Stack>

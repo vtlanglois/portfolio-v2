@@ -14,7 +14,7 @@ import TagList from "../ui/TagList";
 import { TAGS } from "@/data/skills";
 export default function Skills() {
   return (
-    <Section id="skills" sectionNumber={2}>
+    <Section id="skills">
       <SectionDivider />
       <Container>
         <Stack>

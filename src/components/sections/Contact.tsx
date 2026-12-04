@@ -7,7 +7,7 @@ import { LINKEDIN_URL } from "@/constants";
 import Orb from "../ui/Orb";
 export default function Contact() {
   return (
-    <Section id="contact" sectionNumber={5}>
+    <Section id="contact">
       <SectionDivider />
       <Container>
         <Stack>

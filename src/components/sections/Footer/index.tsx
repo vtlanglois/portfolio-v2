@@ -10,7 +10,7 @@ import Sitenav from "./Sitenav";
 
 export default function Footer() {
   return (
-    <footer data-last-section="4">
+    <footer>
       <svg
         id="footer-divider"
         width="100%"

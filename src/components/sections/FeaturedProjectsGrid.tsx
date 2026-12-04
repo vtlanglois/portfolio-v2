@@ -14,7 +14,7 @@ import ImageProjectCard from "../ui/ImageProjectCard";
 
 export default function FeaturedProjectsGrid() {
   return (
-    <Section id="featured-projects" sectionNumber={1}>
+    <Section id="featured-projects">
       <Container>
         <Stack>
           <Card
