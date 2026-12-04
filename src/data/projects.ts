@@ -174,6 +174,10 @@ export const cordiallProject: ProjectItem = {
     "https://www.figma.com/proto/uVlfoTeBxFI4tFz5kgeZWA/ID%26C-Prototype?node-id=18%3A17&scaling=scale-down&page-id=0%3A1&starting-point-node-id=18%3A17",
   linkAltText: "Link to Cordiall.gg prototype on Figma",
   date: "Feb 2022 - May 2022",
+  image: {
+    src: "/images/cordiall.webp",
+    alt: "Cordiall.gg prototype, with game covers that can be filtered by accessibility tags such as voice subtitles and colorblind filters",
+  },
 };
 
 export const runGZDoomProject: ProjectItem = {
