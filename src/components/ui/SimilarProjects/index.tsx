@@ -29,7 +29,8 @@ export default function SimilarProjects({
             <HouseIcon size={24} weight="bold" aria-hidden /> Home
           </Link>
           <Link href="/projects" className={linkClasses}>
-            View all projects <ArrowRightIcon size={24} weight="bold" aria-hidden />
+            View all projects{" "}
+            <ArrowRightIcon size={24} weight="bold" aria-hidden />
           </Link>
         </div>
       </Card>

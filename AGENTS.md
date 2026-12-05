@@ -37,6 +37,8 @@ The site is inspired by Frutiger Aero and similar 2000s internet and tech aesthe
 
 The site is a casual way to get to know me. If a user prefers a professional tone, they can go to my LinkedIn. All content on the site represents things I'm willing to communicate and showcase to a wider audience.
 
+Before writing or editing site content, especially project details pages, read `docs/writing-style.md`. It covers tone, how to split content into cards, line length, and images.
+
 #### Content Constraints
 
 An agent must never invent or implement new experience, projects, or professional claims. An agent may suggest skills based on existing project and experience descriptions, but should not add those skills without evidence.
