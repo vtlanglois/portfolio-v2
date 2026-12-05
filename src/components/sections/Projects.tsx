@@ -29,7 +29,7 @@ export default function Projects() {
             <KanbanIcon size={30} weight="duotone" />
           </Card>
           <Card>
-            <p className="text-pretty">
+            <p className="text-pretty max-w-prose">
               I&apos;ve worked on a few projects over the years, and each has
               influenced my work in one way or another. Here are some of my
               favorites!

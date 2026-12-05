@@ -47,7 +47,7 @@ export default function CompactProjectCard({
           <CaretDownIcon size={20} weight="bold" aria-hidden />
         </summary>
         <div className="compact-project__details">
-          <p className="text-pretty">{summary}</p>
+          <p className="text-pretty max-w-prose">{summary}</p>
           <span id={tagsLabelId} className="sr-only">
             Tags for {name}
           </span>

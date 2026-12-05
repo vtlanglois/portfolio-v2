@@ -53,7 +53,7 @@ export default function ImageProjectCard({
           </Tag>
         )}
       </h3>
-      <p className="text-pretty">{summary}</p>
+      <p className="text-pretty max-w-prose">{summary}</p>
       <div className="flex items-start justify-between text-end">
         <div className="inline-flex items-center gap-3">
           <span id={tagsLabelId} className="sr-only">

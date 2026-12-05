@@ -18,7 +18,7 @@ export default function ThemeCard({
         {title ?? theme}
         <ThemeIcon theme={theme} size={24} />
       </h3>
-      <div className="text-pretty">{children}</div>
+      <div className="text-pretty max-w-prose">{children}</div>
     </Card>
   );
 }

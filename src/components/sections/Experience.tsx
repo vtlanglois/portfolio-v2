@@ -17,16 +17,16 @@ const experiences: ExperienceItem[] = [
     location: "Indianapolis, IN",
     duration: "+3 yrs",
     descriptions: [
-      <p className="text-pretty" key="lilly-current">
+      <p className="text-pretty max-w-prose" key="lilly-current">
         Currently revamping the logged-in experience for Lilly users.
       </p>,
-      <p className="text-pretty" key="lilly-scalable">
+      <p className="text-pretty max-w-prose" key="lilly-scalable">
         Worked on developing scalable web applications and systems to enhance
         the customer experience for Lilly&apos;s online services, focusing on
         accessible user interfaces. Led a full-stack development team to deliver
         high-quality software solutions.
       </p>,
-      <p className="text-pretty" key="lilly-direct">
+      <p className="text-pretty max-w-prose" key="lilly-direct">
         Worked on the initial launch of LillyDirect®. Learned the ropes of
         software development practices and lifecycle in a real-world,
         high-profile project.
@@ -52,7 +52,7 @@ const experiences: ExperienceItem[] = [
     location: "Carmel, IN",
     duration: "3mos",
     descriptions: [
-      <p className="text-pretty" key="bcforward-case-management">
+      <p className="text-pretty max-w-prose" key="bcforward-case-management">
         Worked on developing features for the Indiana Prosecutor Case Management
         System, focused on enhancing user experience and customer support.
         Reduced customer support calls by the hundreds.
@@ -78,7 +78,7 @@ const experiences: ExperienceItem[] = [
     location: "Bloomington, IN",
     duration: "2 yrs 11mos",
     descriptions: [
-      <p className="text-pretty" key="luddy-outreach">
+      <p className="text-pretty max-w-prose" key="luddy-outreach">
         Directed and coordinated community outreach programs, focused on
         promoting STEM education and engaging with local schools to inspire the
         next generation of technologists. Engaged students within the Luddy

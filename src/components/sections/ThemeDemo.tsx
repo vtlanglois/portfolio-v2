@@ -26,7 +26,7 @@ export default function ThemeDemo() {
               <BlueprintIcon size={30} weight="duotone" />
             </Card>
             <Card className="flex flex-col gap-3">
-              <p>
+              <p className="text-pretty max-w-prose">
                 This site is the fourth version of my portfolio website. During
                 each stage of my web dev career, they served to teach me various
                 web tools and practices. However, the sites didn&apos;t really
@@ -35,10 +35,10 @@ export default function ThemeDemo() {
                 to say those are <i>bad</i>, but after doing it for the third
                 time I wanted a change and a <b>challenge</b>.
               </p>
-              <p>
+              <p className="text-pretty max-w-prose">
                 I settled on a few challenges I wanted to beat. These included:
               </p>
-              <ol className="list-decimal list-outside ps-6">
+              <ol className="list-decimal list-outside ps-6 text-pretty max-w-prose">
                 <li>
                   <b>Themes</b>: Since my first site, I&apos;ve always wanted to
                   add a feature where the user could change the site&apos;s
@@ -63,13 +63,13 @@ export default function ThemeDemo() {
                   navigate.
                 </li>
               </ol>
-              <p>
+              <p className="text-pretty max-w-prose">
                 These challenges landed me to decide on a natural / Frutiger
                 Aero themed background with a set of hill SVGs and a standard
                 white card + black text foreground. This allowed for the
                 following:
               </p>
-              <ul className="list-disc list-outside ps-6">
+              <ul className="list-disc list-outside ps-6 text-pretty max-w-prose">
                 <li>
                   Plenty of theme ideas. Hills could be seen as plains, water,
                   deserts, desserts, clouds, snows, and so much more with a
@@ -85,7 +85,7 @@ export default function ThemeDemo() {
                   the squircle look!
                 </li>
               </ul>
-              <p>
+              <p className="text-pretty max-w-prose">
                 I&apos;m quite happy with how this site turned out, so much so I
                 don&apos;t really see myself throwing this out for quite a
                 while. It still has many improvements to make, such as
@@ -246,10 +246,12 @@ export default function ThemeDemo() {
                 </p>
               </ThemeCard>
               <ThemeCard theme="aqua">
+                <p>
                 Aqua started as an attempt at an underwater theme mixing the
                 Ocean and Dunes theme. The colors didn&apos;t really end up
                 working, but the ocean &quot;sky&quot; reminded me a bit of
                 Apple&apos;s Aqua theme.
+                </p>
               </ThemeCard>
               <ThemeCard theme="dorfic">
                 <p>
