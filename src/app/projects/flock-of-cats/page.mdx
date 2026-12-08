@@ -174,19 +174,15 @@ I didn't want our artist to redraw every cat for every palette, so I used a shad
 
 Each palette is a small object with five colors, one for each cat. A shared settings object keeps track of the current palette, and all the cats and lures read from it. Change the palette once, and everything updates.
 
-</div>
-
-<Figure src="/images/flock-of-cats/shader-graph.webp" width={1467} height={742} alt="Unity's shader editor, with connected boxes that turn a sheet of white cats red">The cat shader in Unity, using red as a test color.</Figure>
-
-</Card>
-
-<Card className="flex flex-col gap-3">
-
 ### What went wrong
 
 - **Leftover pixels:** the pixels next to the cats' black outlines kept their old color. I had our artist try different export settings, but none of them worked. It turned out that Unity was smoothing the sprites, which slightly changed the colors my shader was looking for. Switching the sprites to Point filtering fixed it.
 - **Too many shaders:** I thought each sprite needed its own shader, so I ended up with three that were nearly identical. Then I realized the shader only cares about the colors it's replacing, not which sprite it's on. In the end, all five cats shared one.
 - **Custom palettes:** I never finished these. I got as far as a test screen where you could type in hex codes. A good version also needed color sliders, a clear layout, and a way to save your palettes, and I ran out of time.
+
+</div>
+
+<Figure src="/images/flock-of-cats/shader-graph.webp" width={1467} height={742} alt="Unity's shader editor, with connected boxes that turn a sheet of white cats red">The cat shader in Unity, using red as a test color.</Figure>
 
 </Card>
 
