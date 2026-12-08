@@ -8,6 +8,7 @@ import { ProjectItem } from "@/types/projectTypes";
 import Card from "../Card";
 import Tag from "../Tag";
 import TagList from "../TagList";
+import Image from "next/image";
 
 /** Project row for lists of smaller projects. Expands to show its details. */
 export default function CompactProjectCard({
@@ -15,7 +16,7 @@ export default function CompactProjectCard({
 }: {
   project: ProjectItem;
 }) {
-  const { id, name, summary, tags, externalUrl, date } = project;
+  const { id, name, summary, tags, externalUrl, date, image } = project;
   const tagsLabelId = `${id}-tags-label`;
 
   return (
@@ -47,12 +48,25 @@ export default function CompactProjectCard({
           <CaretDownIcon size={20} weight="bold" aria-hidden />
         </summary>
         <div className="compact-project__details">
-          <p className="text-pretty max-w-prose">{summary}</p>
-          <span id={tagsLabelId} className="sr-only">
-            Tags for {name}
-          </span>
+          <div className="flex flex-col gap-3">
+            <p className="text-pretty max-w-prose">{summary}</p>
+            <span id={tagsLabelId} className="sr-only">
+              Tags for {name}
+            </span>
 
-          <TagList labelledBy={tagsLabelId} tags={tags} />
+            <TagList labelledBy={tagsLabelId} tags={tags} />
+          </div>
+
+          {image && (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1536px) 718px, (min-width: 1280px) 590px, (min-width: 1024px) 462px, calc(100vw - 56px)"
+              className="aspect-[2/1] w-full lg:w-1/2 rounded-xl object-cover"
+            />
+          )}
         </div>
       </details>
     </Card>

@@ -247,10 +247,10 @@ export default function ThemeDemo() {
               </ThemeCard>
               <ThemeCard theme="aqua">
                 <p>
-                Aqua started as an attempt at an underwater theme mixing the
-                Ocean and Dunes theme. The colors didn&apos;t really end up
-                working, but the ocean &quot;sky&quot; reminded me a bit of
-                Apple&apos;s Aqua theme.
+                  Aqua started as an attempt at an underwater theme mixing the
+                  Ocean and Dunes theme. The colors didn&apos;t really end up
+                  working, but the ocean &quot;sky&quot; reminded me a bit of
+                  Apple&apos;s Aqua theme.
                 </p>
               </ThemeCard>
               <ThemeCard theme="dorfic">

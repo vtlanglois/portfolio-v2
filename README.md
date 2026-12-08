@@ -49,4 +49,4 @@ Then open [localhost:3000](http://localhost:3000). Add `?theme=ocean` to the URL
 
 This site is built by one person, so I don't accept pull requests. If you find a bug, you're welcome to open an issue! See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for more.
 
-[`AGENTS.md`](./AGENTS.md) has the design and code guidelines for the site.
+[`AGENTS.md`](./AGENTS.md) has the design and code guidelines for the site, and [`docs/writing-style.md`](./docs/writing-style.md) covers how I write its content.

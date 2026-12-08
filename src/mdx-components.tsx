@@ -7,6 +7,7 @@ import Card from "./components/ui/Card";
 import ProjectCard from "./components/ui/ProjectCard";
 import ImageProjectCard from "./components/ui/ImageProjectCard";
 import CompactProjectCard from "./components/ui/CompactProjectCard";
+import Figure from "./components/ui/Figure";
 import SimilarProjects from "./components/ui/SimilarProjects";
 import TagList from "./components/ui/TagList";
 
@@ -20,15 +21,21 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ProjectCard,
     ImageProjectCard,
     CompactProjectCard,
+    Figure,
     SimilarProjects,
     TagList,
     h2: ({ children }) => <h2 className="text-2xl font-bold">{children}</h2>,
-    h3: ({ children }) => <h3 className="text-lg font-bold mb-2">{children}</h3>,
-    p: ({ children }) => <p className="text-pretty">{children}</p>,
-    ol: (props) => (
-      <ol {...props} className="list-decimal list-outside ps-6" />
+    h3: ({ children }) => (
+      <h3 className="text-lg font-bold mb-2">{children}</h3>
     ),
-    ul: (props) => <ul {...props} className="list-disc list-outside ps-6" />,
+    // `max-w-prose` keeps lines short enough to read in full-width cards
+    p: ({ children }) => <p className="max-w-prose text-pretty">{children}</p>,
+    ol: (props) => (
+      <ol {...props} className="max-w-prose list-decimal list-outside ps-6" />
+    ),
+    ul: (props) => (
+      <ul {...props} className="max-w-prose list-disc list-outside ps-6" />
+    ),
     a: ({ href = "", children }) =>
       /^https?:/.test(href) ? (
         <a

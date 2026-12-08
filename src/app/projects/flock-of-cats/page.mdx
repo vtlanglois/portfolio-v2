@@ -1,0 +1,325 @@
+import {
+  CatIcon,
+  CodeIcon,
+  EyeIcon,
+  LightbulbIcon,
+  PaletteIcon,
+  ShapesIcon,
+  InfoIcon,
+  SlidersHorizontalIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import {
+  atlasM1Project,
+  cordiallProject,
+  flockOfCatsProject,
+} from "@/data/projects";
+
+export const metadata = {
+  title: flockOfCatsProject.name,
+  description: flockOfCatsProject.summary,
+};
+
+<Hero
+  title={flockOfCatsProject.name}
+  description="How I helped make a game about color-coded cats work for colorblind players."
+>
+  <span id="flock-of-cats-tags" className="sr-only">
+    Tags for Flock of Cats
+  </span>
+  <TagList labelledBy="flock-of-cats-tags" tags={flockOfCatsProject.tags} />
+</Hero>
+
+<Chapter title="The game" icon={CatIcon}>
+
+<Card tag="aside" className="flex flex-row items-stretch gap-3">
+
+<InfoIcon
+  size={30}
+  weight="duotone"
+  className="colored-icon shrink-0"
+  aria-hidden
+/>
+
+<div className="flex flex-col gap-1">
+
+**None of the art on this page is my own.**
+
+The cats, lures, and other sprites were made by the artist on our team. I'm showing them to explain my part of the game. I only recolored some of them to show how the palettes work.
+
+</div>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+Flock of Cats is an arcade game I made in early 2022 with two classmates, for a game development course at Indiana University. Owners drop off their rowdy cats, and you try to keep as many as you can on screen for as long as possible.
+
+You can grab the cats with your mouse, or use lures to bring them to you. There are five kinds of cats:
+
+- Three that only follow the lure that matches their color: a can of tuna, a ball of yarn, or a toy mouse
+- One that follows every lure
+- One that doesn't care about any of them
+
+You can see the code in the [Flock of Cats repo](https://github.com/vtlanglois/flock-of-cats).
+
+</div>
+
+<Figure
+  src="/images/flock-of-cats/gameplay.webp"
+  width={770}
+  height={428}
+  alt="White, black, yellow, teal, and purple cats wandering in front of a starry sky, with a conveyor belt of lures below them"
+>
+  The game using one of its colorblind-friendly palettes.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="The problem" icon={EyeIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+You can't play this game without telling the cats apart. Our first plan was to make them red, blue, green, black, and white, and to use the same sprites for all of them. To a colorblind player, some of those cats could look nearly identical.
+
+I did my research on [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/), and followed four of its ideas from [their article on color use in games](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/):
+
+- Don't use color alone to share important information
+- Let players choose their colors
+- Use colorblind-friendly palettes
+- Avoid filters that change the whole screen
+
+From there, I had three goals:
+
+1. Make each cat and lure look different, even without color
+2. Add a set of colorblind-friendly palettes to pick from
+3. Let players make their own palettes
+
+</div>
+
+<Figure
+  src="/images/flock-of-cats/early-cats.webp"
+  width={684}
+  height={322}
+  alt="A blue, a pink, and a yellow cat with the same body shape, above a blue tuna can, a pink ball of yarn, and a plain yellow circle"
+>
+  An early version from March 2022. The only difference between the cats is
+  their color.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="More than color" icon={ShapesIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+The lures already had their own shapes, so I talked with our artist about the cats. We landed on three regular cats:
+
+- A plain one
+- A spotted one
+- One with different colored legs, ears, and tail
+
+They all share the same base sprites. That made them faster to draw, and it hints that they work the same way: each one has a matching lure.
+
+The two special cats got their own sprites, so they'd stand out from the rest. The fluffy one follows every lure, and the weird one with the huge eyes ignores them all.
+
+</div>
+
+<Figure
+  src="/images/flock-of-cats/sprites-greyscale.webp"
+  width={1600}
+  height={550}
+  alt="Five light grey cats: one spotted, one plain, one with darker legs, ears, and tail, one fluffy, and one small with huge eyes. Below them are a tuna can, a ball of yarn, and a toy mouse"
+>
+  The cats and lures before they get their palette colors. Recreated from the
+  game's sprites.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Picking the palettes" icon={PaletteIcon}>
+
+<Card className="flex flex-col gap-3">
+
+I found David Nichols's [Coloring for Colorblindness](https://davidmathlogic.com/colorblind/), which shows off palettes from IBM, Bang Wong, and Paul Tol. I made five palettes from them: one from IBM, two from Wong, and two from Tol. Each one colors the three regular cats and their lures.
+
+The special cats were meant to be black and white in every palette. Years later, I noticed that both are black in the IBM and Wong palettes. It looks like I missed those two when I swapped the colors around. Luckily, you can still tell the cats apart by their shapes!
+
+<div className="grid lg:grid-cols-2 gap-4">
+
+<Figure
+  src="/images/flock-of-cats/palette-sources.webp"
+  width={1105}
+  height={452}
+  alt="Rows of color swatches: five for IBM, eight for Wong, and eight for Tol"
+>
+  The original palettes, from Coloring for Colorblindness. The site has since
+  renamed Bang Wong's palette to Okabe & Ito, but the colors are the same.
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/palette-ibm.webp"
+  width={1600}
+  height={550}
+  alt="The cats in light blue, pink, and yellow-orange, with two black special cats and matching lures"
+>
+  **IBM**, from IBM's palette.
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/palette-bang.webp"
+  width={1600}
+  height={550}
+  alt="The cats in dark blue, burnt orange, and light pink, with a white and a black special cat and matching lures"
+>
+  **Bang**, from Bang Wong's palette.
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/palette-wong.webp"
+  width={1600}
+  height={550}
+  alt="The cats in orange, green, and sky blue, with two black special cats and matching lures"
+>
+  **Wong**, also from Bang Wong's palette.
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/palette-paul.webp"
+  width={1600}
+  height={550}
+  alt="The cats in dark green, pale blue, and rose, with a white and a black special cat and matching lures"
+>
+  **Paul**, from Paul Tol's palette.
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/palette-tol.webp"
+  width={1600}
+  height={550}
+  alt="The cats in teal, sand, and purple, with a white and a black special cat and matching lures"
+>
+  **Tol**, also from Paul Tol's palette.
+</Figure>
+
+</div>
+
+</Card>
+
+<Card className="flex flex-col gap-3">
+
+My team also made some palettes just for fun. They weren't made with color blindness in mind, but they show how easy it was to add new ones. I recreated these and the five above using the game's sprites, colors, and shader math.
+
+<div className="grid md:grid-cols-3 gap-4">
+
+<Figure
+  src="/images/flock-of-cats/team-palette-metro.webp"
+  width={1600}
+  height={550}
+  alt="The cats in red, green, blue, orange, and yellow, with matching lures"
+>
+  **Metro**
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/team-palette-cmyk.webp"
+  width={1600}
+  height={550}
+  alt="The cats in cyan, magenta, yellow, black, and white, with matching lures"
+>
+  **CMYK**
+</Figure>
+
+<Figure
+  src="/images/flock-of-cats/team-palette-lava-lamp.webp"
+  width={1600}
+  height={550}
+  alt="The cats in orange, red, and three shades of purple, with matching lures"
+>
+  **Lava Lamp**
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Making it work" icon={CodeIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+I didn't want our artist to redraw every cat for every palette, so I used a shader to swap the colors while the game runs. Our artist drew the cats in two shades of grey. The shader replaces the first shade with the cat's color, then uses that color to work out the second one.
+
+Each palette is a small object with five colors, one for each cat. A shared settings object keeps track of the current palette, and all the cats and lures read from it. Change the palette once, and everything updates.
+
+### What went wrong
+
+- **Leftover pixels:** the pixels next to the cats' black outlines kept their old color. I had our artist try different export settings, but none of them worked. It turned out that Unity was smoothing the sprites, which slightly changed the colors my shader was looking for. Switching the sprites to Point filtering fixed it.
+- **Too many shaders:** I thought each sprite needed its own shader, so I ended up with three that were nearly identical. Then I realized the shader only cares about the colors it's replacing, not which sprite it's on. In the end, all five cats shared one.
+- **Custom palettes:** I never finished these. I got as far as a test screen where you could type in hex codes. A good version also needed color sliders, a clear layout, and a way to save your palettes, and I ran out of time.
+
+</div>
+
+<Figure
+  src="/images/flock-of-cats/shader-graph.webp"
+  width={1467}
+  height={742}
+  alt="Unity's shader editor, with connected boxes that turn a sheet of white cats red"
+>
+  The cat shader in Unity, using red as a test color.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Beyond color" icon={SlidersHorizontalIcon}>
+
+<Card className="flex flex-col gap-3">
+
+Color wasn't the only thing that could keep someone from playing. While I worked on the palettes, I also added two other settings to the pause menu:
+
+- **Game speed:** not everyone has the reaction speed the game asks for, so you can slow it down. You can also speed it up if you want more of a challenge.
+- **Drag and drop:** by default, you hold the mouse button down to carry a cat or lure. If you can't hold it down, or just don't want to, you can turn this off. Then you click once to pick something up, and again to let go.
+
+</Card>
+
+</Chapter>
+
+<Chapter title="What I learned" icon={LightbulbIcon}>
+
+<Card>
+
+- **Plan for accessibility from the start.** We knew early on that the game had to be colorblind friendly, so the sprites were drawn in grey from the beginning. Adding that later could have meant redoing all of them.
+- **Try an idea before committing to it.** I tested the shader on its own first, so I knew it would work before we relied on it.
+- **Small features can be big.** Custom palettes sounded like an easy addition, but they turned out to be more complex than everything else I'd done combined.
+- **Tell people what you need early.** Our artist knew what the shader needed before drawing the sprites. If I'd waited, they would have had to redo their work because of me.
+
+</Card>
+
+</Chapter>
+
+{/* TODO (Vince): how this maps to my work now. Add it as a Chapter here */}
+
+<SimilarProjects>
+
+<ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+  <ImageProjectCard project={atlasM1Project} />
+  <ImageProjectCard project={cordiallProject} />
+</ul>
+
+</SimilarProjects>

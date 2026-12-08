@@ -29,7 +29,7 @@ export default function About() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-4 lg:grid-rows-2 gap-3">
             <Card className="row-span-2 col-span-2 flex flex-col justify-between gap-3 text-pretty">
-              <p >
+              <p>
                 I&apos;m a passionate software engineer with a focus on web
                 development, UI / UX, and accessibility. I graduated from
                 Indiana University Bloomington in 2023 with a Bachelor&apos;s of
