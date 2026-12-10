@@ -35,7 +35,7 @@ export const youtubeKidControllerProject: ProjectItem = {
   id: "youtube-kid-controller",
   name: "YouTube Kid Controller",
   summary:
-    "A YouTube controller for kids that my team built with Arduino for a class. We used LEGO because it's a form factor kids already know. Works with Windows & Chrome.",
+    "A YouTube controller for kids that my team built with Arduino for a class. We used LEGO because it worked well for prototyping. Works with Windows & Chrome.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/ArduinoKidController-I341",
   linkAltText: "Link to YouTube Kid Controller on GitHub",
@@ -135,7 +135,7 @@ export const oledMatrixDisplayDemoProject: ProjectItem = {
   id: "oled-matrix-display-demo",
   name: "OLED Matrix Display Demo",
   summary:
-    "A showcase of the capabilities of an OLED Screen for Arduino devices. Includes complex animation demos.",
+    "A showcase of the capabilities of an OLED Screen for Arduino devices. Includes complex animation demos. Used to try out how to display visuals from a device to users.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/OLED-Demo",
   linkAltText: "Link to OLED Matrix Display Demo on GitHub",
@@ -146,7 +146,7 @@ export const rgbLEDDemoProject: ProjectItem = {
   id: "rgb-led-demo",
   name: "RGB LED Demo",
   summary:
-    "An interactive educational experience built to demonstrate an Arduino's analog and PWM pins.",
+    "An interactive educational experience built to demonstrate an Arduino's analog and PWM pins. I made it in between finishing college and starting work.",
   tags: [TAGS.c, TAGS.arduino, TAGS.educationTech],
   externalUrl: "https://github.com/vtlanglois/RGB_LED_Dials",
   linkAltText: "Link to RGB LED Demo on GitHub",
@@ -184,7 +184,7 @@ export const runGZDoomProject: ProjectItem = {
   id: "run-gzdoom",
   name: "Run GZDoom S(hell)",
   summary:
-    "A very simple GZDoom file manager for the terminal. Built as an experiment in writing BASH scripts.",
+    "A very simple GZDoom file manager for the terminal. Built as an experiment in writing Bash scripts.",
   tags: [TAGS.bash, TAGS.terminal],
   externalUrl: "https://github.com/vtlanglois/run-gzdoom.sh",
   linkAltText: "Link to Run GZDoom Sh(ell) on GitHub",
@@ -217,7 +217,7 @@ export const hyperLinkHoverHighlightersDemo: ProjectItem = {
   id: "hyperlink-highlighter",
   name: "Hyperlink Hover Highlighters",
   summary:
-    "A set of hover transitions meant to mimic a highlighter. Includes monochrome and rainbow versions.",
+    "A set of hover transitions meant to mimic a highlighter. Includes monochrome and rainbow versions. I wanted to see how well I could replicate a real-world effect using CSS.",
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/WbvYpNx",
   linkAltText: "Link to Hyperlink Hover Highlighters on CodePen",
@@ -228,7 +228,7 @@ export const stickyLegendsDemo: ProjectItem = {
   id: "sticky-legends",
   name: "Sticky Fieldset Legend",
   summary:
-    "A demo of sticky fieldset legends. Used to demo a possible UI for a component on a project.",
+    "A demo of sticky fieldset legends. I made it to try out a possible UI for a component on a project.",
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/details/YPWJymr",
   linkAltText: "Link to Sticky Fieldset Legends Demo on CodePen",
@@ -239,7 +239,7 @@ export const jitterEffectDemo: ProjectItem = {
   id: "jitter-effect",
   name: "Jitter Effect Demo",
   summary:
-    "A demo of a jitter effect on letters, words, sentences, and containers. Inspired by enclose.horse.",
+    "A demo of a jitter effect on letters, words, sentences, and containers. Inspired by enclose.horse. I just thought it was neat.",
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
   externalUrl: "https://codepen.io/vtlanglois/pen/vEKVjNW",
   linkAltText: "Link to Jitter Effect Demo on CodePen",
@@ -250,7 +250,7 @@ export const colorInterpolationMethodsDemo: ProjectItem = {
   id: "color-interpolation",
   name: "Color Interpolation Methods",
   summary:
-    "Demo of how different color interpolation methods change the final computed gradient.",
+    "Demo of how different color interpolation methods change the final computed gradient. I wanted to learn more about this.",
   tags: [TAGS.html, TAGS.css],
   externalUrl: "https://codepen.io/vtlanglois/pen/bNemxrZ",
   linkAltText: "Link to Color Interpolation Methods Demo on CodePen",
@@ -289,7 +289,7 @@ export const windows98UIDemosProject: ProjectItem = {
   id: "windows-98-ui-demos",
   name: "Windows 98 UI Demos",
   summary:
-    "A set of small UI demos built with 98.css. I made it to practice Next.js and Tailwind without worrying about deadlines.",
+    "A set of small UI demos built with 98.css. I made it to practice Next.js and Tailwind for my job.",
   tags: [TAGS.nextjs, TAGS.react, TAGS.tailwind],
   externalUrl: "https://github.com/vtlanglois/Windows-98-UI-Demos",
   linkAltText: "Link to Windows 98 UI Demos on GitHub",
