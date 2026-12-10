@@ -29,18 +29,29 @@ export default function About() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-4 lg:grid-rows-2 gap-3">
             <Card className="row-span-2 col-span-2 flex flex-col justify-between gap-3 text-pretty">
-              <p>
-                I&apos;m a passionate software engineer with a focus on web
-                development, UI / UX, and accessibility. I graduated from
-                Indiana University Bloomington in 2023 with a Bachelor&apos;s of
-                Science in Computer Science and a minor in Game Design. I have a
-                strong foundation in software development and have a keen
-                interest in making digital experiences worth using by everyone
-                and anyone.
+              <p className="max-w-prose">
+                Born in Indiana in the 2000s, I&apos;ve always been interested
+                in user-facing technology. Building things was fun, but watching people use them is what really got me. Understanding how computers and websites worked felt like learning about magic. But what was really magical was that someone,
+                somewhere, decided to allow users to set a background photo. And somehow, a single default wallpaper,{" "}
+                <a
+                  href="https://en.wikipedia.org/wiki/Bliss_(photograph)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline inline-flex items-center-safe"
+                >
+                  Bliss
+                  <ArrowSquareOutIcon aria-hidden />
+                  <span className="sr-only">(opens in new tab)</span>
+                </a>
+                , became one of the
+                most viewed images in the world. It stuck with me long enough to inspire the theme for this site!
               </p>
-              <p>
-                I currently work at Eli Lilly. My work includes the initial
-                release of LillyDirect®, which you can see on{" "}
+              <p className="max-w-prose">
+                At Indiana University, I studied Computer Science with a minor
+                in Game Design. I learned about software engineering, game
+                development, accessibility, storytelling, prototyping, and more. After completing my degree,
+                I put my studies to the test at Eli Lilly during the initial
+              launch and release cycles of LillyDirect®, which you can see on{" "}
                 <a
                   href="https://www.nbcnews.com/now/video/eli-lilly-launches-new-website-to-help-patients-get-weight-loss-drugs-201386053731"
                   target="_blank"
@@ -48,24 +59,21 @@ export default function About() {
                   className="underline inline-flex items-center-safe"
                 >
                   NBC News
-                  <ArrowSquareOutIcon />
+                  <ArrowSquareOutIcon aria-hidden />
                   <span className="sr-only">(opens in new tab)</span>
                 </a>
-                , and various micro-frontends for Lilly websites.
+                . Working
+                on a high-visibility project taught me how to write and review code, work with other engineers, build around
+                limitations, and work across teams to get the best possible site for users. I also championed
+                accessibility on all of my projects. I now work
+                on improving the logged-in experience for all users across
+                Lilly&apos;s ecosystem.
               </p>
-              <p>
-                As a 2000s kid, I grew up alongside technological innovation,
-                from the early days of online games to the rise of smartphones.
-                I even had a desktop at 3 years-old, which sparked my curiosity
-                about how tech worked behind the scenes. This led me to build my
-                own games and websites. Eventually, this also led me to pursue a
-                career in software engineering.
-              </p>
-              <p>
-                I&apos;m also a big fan of building and making things, including
-                LEGO sets, Minecraft worlds, video games, furniture, paintings,
-                meals, and more! Give me something I can build, and I&apos;ll be
-                happy.
+              <p className="max-w-prose">
+                Outside of work, I still build things. LEGO sets, furniture,
+                paintings, meals, and so much more! Give me something I can build,
+                and I&apos;ll be happy. Give me something to build and share with
+                others, and I&apos;ll be happier.
               </p>
             </Card>
             <Card className="row-span-1 col-span-2">
@@ -134,24 +142,25 @@ export default function About() {
                 Fun Facts
                 <HandPointingIcon size={20} weight="duotone" aria-hidden />
               </h3>
-              <ul className="list-disc list-inside">
-                <li>I love to cook and experiment with new recipes.</li>
-                <li>
+              <ul className="list-disc list-outside ps-6 ">
+                <li className="max-w-prose text-pretty">I love to cook and experiment with new recipes. My favorite cuisines are Mexican and Italian.</li>
+                <li className="max-w-prose text-pretty">
                   I enjoy playing video games, especially those with rich
-                  narratives and immersive worlds.
+                  narratives and immersive worlds. An FPS never gets old though!
                 </li>
-                <li>
+                <li className="max-w-prose text-pretty">
                   I&apos;ve grown a collection of LEGO sets and comic books
                   throughout the years.
                 </li>
-                <li>
-                  I have a passion for photography, especially nature, urban,
+                <li className="max-w-prose text-pretty">
+                  I love taking photos, especially of nature, urban,
                   and liminal spaces.
                 </li>
-                <li>
+                <li className="max-w-prose text-pretty">
                   I enjoy writing stories and worlds, especially sci-fi and
                   modern settings.
                 </li>
+                <li className="max-w-prose text-pretty">My favorite songs are &ldquo;Mr. Blue Sky&rdquo; by ELO, &ldquo;Starless&rdquo; by King Crimson, and &ldquo;Live & Learn&rdquo; by Crush 40.</li>
               </ul>
             </Card>
           </div>

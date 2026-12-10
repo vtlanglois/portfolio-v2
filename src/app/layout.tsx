@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: "Vincent Langlois - Software Engineer",
   },
   description:
-    "Portfolio website for Vincent Langlois, a senior software engineer specializing in frontend development.",
+    "Portfolio website for Vincent Langlois, a senior software engineer focused on web development, UI / UX, and accessibility.",
   creator: "Vincent Langlois",
   openGraph: {
     type: "website",

@@ -60,12 +60,12 @@ export default function Hero() {
             <div>
               <p>Hello! I am</p>
               <h1 className="text-4xl lg:text-6xl font-bold italic text-balance">
-                Vincent Langlois
+                Vincent Langlois.
               </h1>
             </div>
             <p className="text-pretty">
-              Engineer by trade, tinkerer by nature. <br />
-              Building things, breaking things, learning everything.
+              A senior software engineer focused on web development, UI / UX, and accessibility. <br /> 
+              Engineer by trade, tinkerer by nature. 
             </p>
             <div className="flex flex-row gap-6 lg:gap-12 justify-center items-center flex-wrap">
               <GitHubLink
