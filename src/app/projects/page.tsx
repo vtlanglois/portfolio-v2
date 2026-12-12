@@ -8,7 +8,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects made by Vincent Langlois. Includes games, hardware, tools, and CSS demos.",
+  description:
+    "Projects made by Vincent Langlois. Includes games, hardware, tools, and CSS demos.",
 };
 
 export default function ProjectsPage() {
