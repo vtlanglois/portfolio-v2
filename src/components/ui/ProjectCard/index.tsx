@@ -7,9 +7,11 @@ import CodePenLink from "../CodePenLink";
 import FigmaLink from "../FigmaLink";
 import ItchLink from "../ItchLink";
 import { CalendarDotIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
-  const { id, name, summary, tags, externalUrl, linkAltText, date } = project;
+  const { id, name, slug, summary, tags, externalUrl, linkAltText, date } =
+    project;
   const tagsLabelId = `${id}-tags-label`;
 
   return (
@@ -30,22 +32,33 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
         )}
       </h3>
       <p className="text-pretty max-w-prose">{summary}</p>
-      <div className="flex items-start justify-between text-end">
+      <div className="flex flex-col lg:flex-row items-start justify-between text-end">
         <div className="inline-flex items-center gap-3">
           <span id={tagsLabelId} className="sr-only">
             Tags for {name}
           </span>
           <TagList labelledBy={tagsLabelId} tags={tags} />
         </div>
-        {externalUrl.includes("itch.io") ? (
-          <ItchLink href={externalUrl} alt={linkAltText} />
-        ) : externalUrl.includes("github") ? (
-          <GitHubLink href={externalUrl} alt={linkAltText} />
-        ) : externalUrl.includes("figma.com") ? (
-          <FigmaLink href={externalUrl} alt={linkAltText} />
-        ) : (
-          <CodePenLink href={externalUrl} alt={linkAltText} />
-        )}
+        <div className="inline-flex items-center gap-3">
+          {slug && (
+            <Link
+              href={`/projects/${slug}`}
+              className="themed-ui-control inline-flex items-center gap-2 rounded-full p-2 font-bold opacity-80 transition duration-300 motion-reduce:transition-none motion-reduce:transform-none"
+            >
+              Read more
+              <span className="sr-only">about {name}</span>
+            </Link>
+          )}
+          {externalUrl.includes("itch.io") ? (
+            <ItchLink href={externalUrl} alt={linkAltText} />
+          ) : externalUrl.includes("github") ? (
+            <GitHubLink href={externalUrl} alt={linkAltText} />
+          ) : externalUrl.includes("figma.com") ? (
+            <FigmaLink href={externalUrl} alt={linkAltText} />
+          ) : (
+            <CodePenLink href={externalUrl} alt={linkAltText} />
+          )}
+        </div>
       </div>
     </Card>
   );

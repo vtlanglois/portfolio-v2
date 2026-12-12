@@ -60,6 +60,7 @@ export const medflowProject: ProjectItem = {
 export const flockOfCatsProject: ProjectItem = {
   id: "flock-of-cats",
   name: "Flock of Cats",
+  slug: "flock-of-cats",
   summary:
     "An arcade game about wrangling rowdy, color-coded cats, made in Unity with two classmates. I built the accessibility settings and worked with our artist to make it colorblind friendly.",
   tags: [TAGS.unity, TAGS.csharp, TAGS.accessibility, TAGS.gameDevelopment],

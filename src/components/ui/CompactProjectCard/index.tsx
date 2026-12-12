@@ -9,6 +9,11 @@ import Card from "../Card";
 import Tag from "../Tag";
 import TagList from "../TagList";
 import Image from "next/image";
+import GitHubLink from "../GitHubLink";
+import FigmaLink from "../FigmaLink";
+import CodePenLink from "../CodePenLink";
+import ItchLink from "../ItchLink";
+import Link from "next/link";
 
 /** Project row for lists of smaller projects. Expands to show its details. */
 export default function CompactProjectCard({
@@ -16,7 +21,17 @@ export default function CompactProjectCard({
 }: {
   project: ProjectItem;
 }) {
-  const { id, name, summary, tags, externalUrl, date, image } = project;
+  const {
+    id,
+    name,
+    slug,
+    summary,
+    tags,
+    externalUrl,
+    linkAltText,
+    date,
+    image,
+  } = project;
   const tagsLabelId = `${id}-tags-label`;
 
   return (
@@ -55,6 +70,26 @@ export default function CompactProjectCard({
             </span>
 
             <TagList labelledBy={tagsLabelId} tags={tags} />
+            <div className="inline-flex items-center gap-3">
+              {slug && (
+                <Link
+                  href={`/projects/${slug}`}
+                  className="themed-ui-control inline-flex items-center gap-2 rounded-full p-2 font-bold opacity-80 transition duration-300 motion-reduce:transition-none motion-reduce:transform-none"
+                >
+                  Read more
+                  <span className="sr-only">about {name}</span>
+                </Link>
+              )}
+              {externalUrl.includes("itch.io") ? (
+                <ItchLink href={externalUrl} alt={linkAltText} />
+              ) : externalUrl.includes("github") ? (
+                <GitHubLink href={externalUrl} alt={linkAltText} />
+              ) : externalUrl.includes("figma.com") ? (
+                <FigmaLink href={externalUrl} alt={linkAltText} />
+              ) : (
+                <CodePenLink href={externalUrl} alt={linkAltText} />
+              )}
+            </div>
           </div>
 
           {image && (
