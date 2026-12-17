@@ -1,4 +1,4 @@
-import { GameControllerIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import Orb from "./Orb";
 
 export default function ItchLink({ href, alt }: { href: string; alt: string }) {
@@ -11,7 +11,7 @@ export default function ItchLink({ href, alt }: { href: string; alt: string }) {
       className="themed-ui-control"
       title={alt}
     >
-      <GameControllerIcon size={32} weight="duotone" />
+      <PlayIcon size={32} weight="duotone" />
     </Orb>
   );
 }
