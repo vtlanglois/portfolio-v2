@@ -94,11 +94,11 @@ export default function Skills() {
                   TAGS.codeReview,
                   TAGS.debugging,
                   TAGS.prototyping,
+                  TAGS.usabilityTesting,
                   TAGS.techDemos,
                   TAGS.documentation,
                   TAGS.aiAssistedDevelopment,
                   TAGS.productMindset,
-                  TAGS.userCentricApproach,
                 ]}
               />
             </Card>

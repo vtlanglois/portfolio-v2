@@ -272,8 +272,8 @@ const interpersonalTags = {
     variant: "topic",
     group: "interpersonal",
   },
-  userCentricApproach: {
-    text: "User-Centric Approach",
+  usabilityTesting: {
+    text: "Usability Testing",
     variant: "topic",
     group: "interpersonal",
   },
