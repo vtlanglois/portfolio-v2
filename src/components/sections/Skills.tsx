@@ -39,11 +39,11 @@ export default function Skills() {
               <TagList
                 labelledBy="skills-web-dev"
                 tags={[
+                  TAGS.accessibility,
+                  TAGS.wcag,
                   TAGS.react,
                   TAGS.nextjs,
                   TAGS.rrv7,
-                  TAGS.accessibility,
-                  TAGS.wcag,
                   TAGS.nodejs,
                   TAGS.apiIntegration,
                   TAGS.tailwind,

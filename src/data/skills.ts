@@ -125,7 +125,7 @@ const miscTags = {
     group: "misc",
   },
   motion: {
-    text: "Framer Motion",
+    text: "Motion",
     variant: "tech",
     group: "misc",
   },
@@ -149,7 +149,7 @@ const toolTags = {
     group: "tool",
   },
   jest: { text: "Jest", variant: "tool", group: "tool" },
-  jira: { text: "JIRA", variant: "tool", group: "tool" },
+  jira: { text: "Jira", variant: "tool", group: "tool" },
   confluence: {
     text: "Confluence",
     variant: "tool",
