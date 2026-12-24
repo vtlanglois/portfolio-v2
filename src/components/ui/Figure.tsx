@@ -27,7 +27,7 @@ export default function Figure({
         width={width}
         height={height}
         sizes={sizes}
-        className="h-auto w-full rounded-xl"
+        className="h-auto w-full rounded-xl shadow-md dark:shadow-none contrast-more:shadow-none"
       />
       {children && (
         <figcaption className="text-sm text-pretty">{children}</figcaption>

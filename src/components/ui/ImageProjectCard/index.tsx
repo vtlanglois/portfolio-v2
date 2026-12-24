@@ -45,7 +45,7 @@ export default function ImageProjectCard({
           height={900}
           sizes="(min-width: 1536px) 718px, (min-width: 1280px) 590px, (min-width: 1024px) 462px, calc(100vw - 56px)"
           priority={priority}
-          className="aspect-[2/1] w-full rounded-xl object-cover"
+          className="aspect-[2/1] w-full rounded-xl object-cover shadow-md dark:shadow-none contrast-more:shadow-none"
         />
       )}
       <h3 className="text-xl inline-flex flex-col items-start justify-between gap-1">

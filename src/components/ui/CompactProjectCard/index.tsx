@@ -99,7 +99,7 @@ export default function CompactProjectCard({
               width={1600}
               height={900}
               sizes="(min-width: 1536px) 718px, (min-width: 1280px) 590px, (min-width: 1024px) 462px, calc(100vw - 56px)"
-              className="aspect-[2/1] w-full lg:w-1/2 rounded-xl object-cover"
+              className="aspect-[2/1] w-full lg:w-1/2 rounded-xl object-cover shadow-md dark:shadow-none contrast-more:shadow-none"
             />
           )}
         </div>
