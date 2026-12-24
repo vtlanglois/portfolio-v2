@@ -64,7 +64,7 @@ export default function Hero() {
               </h1>
             </div>
             <p className="text-pretty">
-              A senior software engineer focused on web development, UI / UX,
+              A software engineer focused on web development, UI / UX,
               and accessibility. <br />
               Engineer by trade, tinkerer by nature.
             </p>
@@ -94,6 +94,9 @@ export default function Hero() {
                 <LinkedinLogoIcon size={32} weight="duotone" />
               </Orb>
             </div>
+          </Card>
+          <Card>
+            Happy holiday!
           </Card>
         </Stack>
         <ScrollCTA />
