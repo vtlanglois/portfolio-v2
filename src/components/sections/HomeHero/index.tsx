@@ -95,9 +95,6 @@ export default function Hero() {
               </Orb>
             </div>
           </Card>
-          <Card>
-            Happy holiday!
-          </Card>
         </Stack>
         <ScrollCTA />
       </div>
