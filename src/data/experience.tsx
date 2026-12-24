@@ -34,7 +34,7 @@ export const experiences: ExperienceItem[] = [
       caption: (
         <>
           The Lilly Corporate Center, taken from Lilly LIFE Center in
-          Indianapolis, Indiana.
+          Indianapolis, Indiana. Photo by myself.
         </>
       ),
     },
@@ -120,7 +120,7 @@ export const experiences: ExperienceItem[] = [
       caption: (
         <>
           Luddy Hall, taken from the Mind, Brain, Machine Quadrangle in
-          Bloomington, Indiana.
+          Bloomington, Indiana. Photo by myself.
         </>
       ),
     },
