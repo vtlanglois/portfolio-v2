@@ -4,17 +4,26 @@
  Global Variables
 */
 :root {
+  color-scheme: light dark;
   --bgc-transition-speed: 0.45s;
   --bgc-transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --contrast-border-color: grey;
   --contrast-border-color-dark: #fafafa;
   --border-radius: 20px;
   --interface-border-radius: 9999px;
-  --ui-control-background: linear-gradient(145deg, #ffffff, #dceaf2);
-  --ui-control-hover-background: linear-gradient(145deg, #f3fbff, #c3dfef);
-  --ui-control-active-background: #a9cce0;
-  --ui-control-color: #173451;
-  --ui-control-focus-outline: 3px solid #2778c8;
+  --ui-control-background: linear-gradient(
+    145deg,
+    light-dark(#ffffff, #284764),
+    light-dark(#dceaf2, #162e49)
+  );
+  --ui-control-hover-background: linear-gradient(
+    145deg,
+    light-dark(#f3fbff, #355c7d),
+    light-dark(#c3dfef, #1d3d60)
+  );
+  --ui-control-active-background: light-dark(#a9cce0, #3970a2);
+  --ui-control-color: light-dark(#173451, #f3f8ff);
+  --ui-control-focus-outline: 3px solid light-dark(#2778c8, #75b9ff);
   --ui-control-focus-outline-offset: 2px;
   --ui-control-shadow:
     0 2px 6px rgba(28, 67, 99, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -47,21 +56,21 @@
 
 :root,
 [data-theme="bliss"] {
-  --background: #ededed;
-  --foreground: #0a0a0a;
-  --sky-top: #60c8f0;
-  --sky-bottom: #b8e8f8;
-  --hill-far: #93bfa8;
-  --hill-mid: #5dab6e;
-  --hill-near: #3ea032;
-  --footer: #5c3d1e;
-  --card-bg: rgba(250, 250, 250, 0.8);
+  --background: light-dark(#ededed, #0a0a0a);
+  --foreground: light-dark(#0a0a0a, #ededed);
+  --sky-top: light-dark(#60c8f0, #0d1b2a);
+  --sky-bottom: light-dark(#b8e8f8, #1a3048);
+  --hill-far: light-dark(#93bfa8, #162e1a);
+  --hill-mid: light-dark(#5dab6e, #1a4a20);
+  --hill-near: light-dark(#3ea032, #1e5e22);
+  --footer: light-dark(#5c3d1e, #2a1a0a);
+  --card-bg: light-dark(rgba(250, 250, 250, 0.8), rgba(13, 27, 42, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #2d7a24;
-  --section-3: #1e5e1a;
-  --section-4: #154d12;
-  --section-5: #0e3d0a;
-  --section-6: #092808;
+  --section-2: light-dark(#2d7a24, #184d1c);
+  --section-3: light-dark(#1e5e1a, #123c14);
+  --section-4: light-dark(#154d12, #0e2e10);
+  --section-5: light-dark(#0e3d0a, #0a2408);
+  --section-6: light-dark(#092808, #071a06);
 }
 
 /* ============================================
@@ -69,19 +78,19 @@
    ============================================ */
 
 [data-theme="autumn"] {
-  --sky-top: #eaa66c;
-  --sky-bottom: #f4d29a;
-  --hill-far: #d3a85e;
-  --hill-mid: #b85b32;
-  --hill-near: #8d3529;
-  --footer: #382018;
-  --card-bg: rgba(255, 248, 235, 0.8);
+  --sky-top: light-dark(#eaa66c, #1b100d);
+  --sky-bottom: light-dark(#f4d29a, #2b1910);
+  --hill-far: light-dark(#d3a85e, #382818);
+  --hill-mid: light-dark(#b85b32, #562719);
+  --hill-near: light-dark(#8d3529, #713020);
+  --footer: light-dark(#382018, #100907);
+  --card-bg: light-dark(rgba(255, 248, 235, 0.8), rgba(24, 13, 9, 0.55));
   --section-1: var(--hill-near);
-  --section-2: #a4492b;
-  --section-3: #7b3524;
-  --section-4: #60291d;
-  --section-5: #482018;
-  --section-6: #301611;
+  --section-2: light-dark(#a4492b, #5a281a);
+  --section-3: light-dark(#7b3524, #432015);
+  --section-4: light-dark(#60291d, #321911);
+  --section-5: light-dark(#482018, #24120d);
+  --section-6: light-dark(#301611, #180c09);
 }
 
 /* ============================================
@@ -89,39 +98,39 @@
    ============================================ */
 
 [data-theme="ocean"] {
-  --sky-top: #60c8f0;
-  --sky-bottom: #a8dff5;
-  --hill-far: #c8dde8;
-  --hill-mid: #2e86b5;
-  --hill-near: #1a6898;
-  --footer: #8a7050;
-  --card-bg: rgba(250, 250, 250, 0.8);
+  --sky-top: light-dark(#60c8f0, #050d14);
+  --sky-bottom: light-dark(#a8dff5, #0a1a28);
+  --hill-far: light-dark(#c8dde8, #061520);
+  --hill-mid: light-dark(#2e86b5, #0a2535);
+  --hill-near: light-dark(#1a6898, #0e3a52);
+  --footer: light-dark(#8a7050, #2a1e0a);
+  --card-bg: light-dark(rgba(250, 250, 250, 0.8), rgba(5, 13, 20, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #0f4a6e;
-  --section-3: #0a3050;
-  --section-4: #061a30;
-  --section-5: #040f20;
-  --section-6: #020810;
+  --section-2: light-dark(#0f4a6e, #0a2a3e);
+  --section-3: light-dark(#0a3050, #061a2a);
+  --section-4: light-dark(#061a30, #040e18);
+  --section-5: light-dark(#040f20, #02080e);
+  --section-6: light-dark(#020810, #010508);
 }
 
 /* ============================================
-  TROPICAL
+   TROPICAL
    ============================================ */
 
 [data-theme="tropical"] {
-  --sky-top: #f19b86;
-  --sky-bottom: #f9d1ad;
-  --hill-far: #efd49a;
-  --hill-mid: #4eaaa0;
-  --hill-near: #167c79;
-  --footer: #174b55;
-  --card-bg: rgba(255, 249, 238, 0.82);
+  --sky-top: light-dark(#f19b86, #1d100f);
+  --sky-bottom: light-dark(#f9d1ad, #321917);
+  --hill-far: light-dark(#efd49a, #42301c);
+  --hill-mid: light-dark(#4eaaa0, #174e4b);
+  --hill-near: light-dark(#167c79, #12615f);
+  --footer: light-dark(#174b55, #0b1718);
+  --card-bg: light-dark(rgba(255, 249, 238, 0.82), rgba(18, 23, 23, 0.6));
   --section-1: var(--hill-near);
-  --section-2: #176a6d;
-  --section-3: #20565e;
-  --section-4: #284552;
-  --section-5: #243845;
-  --section-6: #1a2c38;
+  --section-2: light-dark(#176a6d, #104e4e);
+  --section-3: light-dark(#20565e, #103c40);
+  --section-4: light-dark(#284552, #0c2e34);
+  --section-5: light-dark(#243845, #09232a);
+  --section-6: light-dark(#1a2c38, #06171d);
 }
 
 /* ============================================
@@ -129,19 +138,19 @@
    ============================================ */
 
 [data-theme="dunes"] {
-  --sky-top: #60c8f0;
-  --sky-bottom: #a8dff5;
-  --hill-far: #c8dde8;
-  --hill-mid: #e8b84a;
-  --hill-near: #d4942a;
-  --footer: #6e6e6e;
-  --card-bg: rgba(250, 250, 250, 0.8);
+  --sky-top: light-dark(#60c8f0, #080400);
+  --sky-bottom: light-dark(#a8dff5, #1a1005);
+  --hill-far: light-dark(#c8dde8, #3a2010);
+  --hill-mid: light-dark(#e8b84a, #6a3a18);
+  --hill-near: light-dark(#d4942a, #8a4e20);
+  --footer: light-dark(#6e6e6e, #1e1e1e);
+  --card-bg: light-dark(rgba(250, 250, 250, 0.8), rgba(8, 4, 0, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #b07840;
-  --section-3: #8a5e2a;
-  --section-4: #6a4418;
-  --section-5: #4e3010;
-  --section-6: #3a2208;
+  --section-2: light-dark(#b07840, #6a3a18);
+  --section-3: light-dark(#8a5e2a, #4e2a10);
+  --section-4: light-dark(#6a4418, #3a1e08);
+  --section-5: light-dark(#4e3010, #2a1808);
+  --section-6: light-dark(#3a2208, #1a1005);
 }
 
 /* ============================================
@@ -149,19 +158,19 @@
    ============================================ */
 
 [data-theme="lava"] {
-  --sky-top: #6aaed6;
-  --sky-bottom: #b8d8f0;
-  --hill-far: #c8a850;
-  --hill-mid: #c86420;
-  --hill-near: #a82010;
-  --footer: #2a2a2a;
-  --card-bg: rgba(250, 245, 235, 0.8);
+  --sky-top: light-dark(#6aaed6, #100804);
+  --sky-bottom: light-dark(#b8d8f0, #1e1008);
+  --hill-far: light-dark(#c8a850, #2e1e08);
+  --hill-mid: light-dark(#c86420, #4e2010);
+  --hill-near: light-dark(#a82010, #6a1a0c);
+  --footer: light-dark(#2a2a2a, #0a0a0a);
+  --card-bg: light-dark(rgba(250, 245, 235, 0.8), rgba(16, 8, 4, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #c86420;
-  --section-3: #d4922a;
-  --section-4: #c8a830;
-  --section-5: #8a6e1a;
-  --section-6: #5a4010;
+  --section-2: light-dark(#c86420, #7a3210);
+  --section-3: light-dark(#d4922a, #8a4e18);
+  --section-4: light-dark(#c8a830, #6a4210);
+  --section-5: light-dark(#8a6e1a, #4a2e0a);
+  --section-6: light-dark(#5a4010, #2e1e06);
 }
 
 /* ============================================
@@ -169,19 +178,21 @@
    ============================================ */
 
 [data-theme="spring"] {
-  --sky-top: #90d8f0;
-  --sky-bottom: #c8eef8;
-  --hill-far: #c8e0f0;
-  --hill-mid: #f0d040;
-  --hill-near: #d44888;
-  --footer: #5a3a6a;
-  --card-bg: rgba(255, 245, 250, 0.8);
+  --sky-top: light-dark(#90d8f0, #14080e);
+  --sky-bottom: light-dark(#c8eef8, #221018);
+  --hill-far: light-dark(#c8e0f0, #1e1a2a);
+  --hill-mid: light-dark(#f0d040, #4a3e08);
+  --hill-near: light-dark(#d44888, #8a2258);
+  --footer: light-dark(#5a3a6a, #1a0a22);
+  --card-bg: light-dark(rgba(255, 245, 250, 0.8), rgba(20, 8, 14, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #7a4aaa;
-  --section-3: #f0d040;
-  --section-4: #e87820;
-  --section-5: #5a8a2a;
-  --section-6: #3a6a1a;
+  --section-2: light-dark(#7a4aaa, #4a2268);
+  --section-3: light-dark(#f0d040, #6a5808);
+  --section-4: light-dark(#e87820, #7a3a10);
+  --section-5: light-dark(#5a8a2a, #2a4210);
+  --section-6: light-dark(#3a6a1a, #1a2e0a);
+  --background: light-dark(#ededed, #14080e);
+  --foreground: light-dark(#0a0a0a, #f8e0ee);
 }
 
 /* ============================================
@@ -189,92 +200,99 @@
    ============================================ */
 
 [data-theme="winter"] {
-  --sky-top: #a8c8e8;
-  --sky-bottom: #d8ecf8;
-  --hill-far: #e8f0f8;
-  --hill-mid: #d0e4f0;
-  --hill-near: #b8d4e8;
-  --footer: #4a5a6a;
-  --card-bg: rgba(245, 250, 255, 0.8);
+  --sky-top: light-dark(#a8c8e8, #080e14);
+  --sky-bottom: light-dark(#d8ecf8, #101820);
+  --hill-far: light-dark(#e8f0f8, #141e2a);
+  --hill-mid: light-dark(#d0e4f0, #1e2e3e);
+  --hill-near: light-dark(#b8d4e8, #2a3e50);
+  --footer: light-dark(#4a5a6a, #2a3a4a);
+  --card-bg: light-dark(rgba(245, 250, 255, 0.8), rgba(8, 14, 20, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #8aa4b8;
-  --section-3: #6a8a9a;
-  --section-4: #4a6a7a;
-  --section-5: #3a5a6a;
-  --section-6: #2a4858;
+  --section-2: light-dark(#8aa4b8, #1e3040);
+  --section-3: light-dark(#6a8a9a, #162430);
+  --section-4: light-dark(#4a6a7a, #101820);
+  --section-5: light-dark(#3a5a6a, #0c1418);
+  --section-6: light-dark(#2a4858, #080e14);
 }
 
 /* ============================================
    MISTY
    ============================================ */
+
 [data-theme="misty"] {
-  --sky-top: #0a4a8a;
-  --sky-bottom: #58c8f0;
-  --hill-far: #2a8a70;
-  --hill-mid: #1e6a50;
-  --hill-near: #184e3a;
-  --footer: #3a3a3a;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --sky-top: light-dark(#0a4a8a, #0d1b2a);
+  --sky-bottom: light-dark(#58c8f0, #040e1a);
+  --hill-far: light-dark(#2a8a70, #0a1a14);
+  --hill-mid: light-dark(#1e6a50, #0e2218);
+  --hill-near: light-dark(#184e3a, #122a1e);
+  --footer: light-dark(#3a3a3a, #010508);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(2, 8, 16, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #143828;
-  --section-3: #102a1e;
-  --section-4: #0c1e16;
-  --section-5: #08140e;
-  --section-6: #050e08;
+  --section-2: light-dark(#143828, #0e2018);
+  --section-3: light-dark(#102a1e, #0a1810);
+  --section-4: light-dark(#0c1e16, #08120c);
+  --section-5: light-dark(#08140e, #060e08);
+  --section-6: light-dark(#050e08, #040a06);
 }
+
 /* ============================================
    PLAIN
    ============================================ */
+
 [data-theme="plain"] {
-  --sky-top: #ffffff;
-  --sky-bottom: #ffffff;
-  --hill-far: #d0d0d0;
-  --hill-mid: #b0b0b0;
-  --hill-near: #888888;
-  --footer: #1a1a1a;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --sky-top: light-dark(#ffffff, #1a1a1a);
+  --sky-bottom: light-dark(#ffffff, #242424);
+  --hill-far: light-dark(#d0d0d0, #2a2a2a);
+  --hill-mid: light-dark(#b0b0b0, #323232);
+  --hill-near: light-dark(#888888, #3a3a3a);
+  --footer: light-dark(#1a1a1a, #0a0a0a);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(20, 20, 20, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #666666;
-  --section-3: #4a4a4a;
-  --section-4: #333333;
+  --section-2: light-dark(#666666, #343434);
+  --section-3: light-dark(#4a4a4a, #2e2e2e);
+  --section-4: light-dark(#333333, #282828);
   --section-5: #222222;
-  --section-6: #1a1a1a;
+  --section-6: light-dark(#1a1a1a, #1c1c1c);
 }
+
 /* ============================================
    NEOPOLITAN
    ============================================ */
+
 [data-theme="neopolitan"] {
-  --sky-top: #f8e0e8;
-  --sky-bottom: #fce8f0;
-  --hill-far: #f8e0a0;
-  --hill-mid: #f0a0b8;
-  --hill-near: #c85a78;
-  --footer: #6a2a3a;
-  --card-bg: rgba(255, 245, 250, 0.8);
+  --sky-top: light-dark(#f8e0e8, #1a0810);
+  --sky-bottom: light-dark(#fce8f0, #2a1018);
+  --hill-far: light-dark(#f8e0a0, #3a2a08);
+  --hill-mid: light-dark(#f0a0b8, #4a1828);
+  --hill-near: light-dark(#c85a78, #6a1830);
+  --footer: light-dark(#6a2a3a, #0a0408);
+  --card-bg: light-dark(rgba(255, 245, 250, 0.8), rgba(26, 8, 16, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #d47890;
-  --section-3: #e8c870;
-  --section-4: #f8f0d0;
-  --section-5: #e8a8b8;
-  --section-6: #8a3a50;
+  --section-2: light-dark(#d47890, #581428);
+  --section-3: light-dark(#e8c870, #483010);
+  --section-4: light-dark(#f8f0d0, #5a4a10);
+  --section-5: light-dark(#e8a8b8, #3a1020);
+  --section-6: light-dark(#8a3a50, #280810);
 }
+
 /* ============================================
    BLOCKS
    ============================================ */
+
 [data-theme="blocks"] {
-  --sky-top: #006cb7;
-  --sky-bottom: #006cb7;
-  --hill-far: #00a650;
-  --hill-mid: #f5c400;
-  --hill-near: #e3000b;
-  --footer: #1a1a1a;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --sky-top: light-dark(#006cb7, #002b4a);
+  --sky-bottom: light-dark(#006cb7, #002b4a);
+  --hill-far: light-dark(#00a650, #005c2c);
+  --hill-mid: light-dark(#f5c400, #987500);
+  --hill-near: light-dark(#e3000b, #850006);
+  --footer: light-dark(#1a1a1a, #000000);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #f5c400;
-  --section-3: #00a650;
-  --section-4: #006cb7;
-  --section-5: #e3000b;
-  --section-6: #1a1a1a;
+  --section-2: light-dark(#f5c400, #987500);
+  --section-3: light-dark(#00a650, #005c2c);
+  --section-4: light-dark(#006cb7, #002b4a);
+  --section-5: light-dark(#e3000b, #850006);
+  --section-6: light-dark(#1a1a1a, #0a0a0a);
   --border-radius: 0px;
   --interface-border-radius: 0px;
 }
@@ -282,142 +300,161 @@
 /* ============================================
    RETRO DINER
    ============================================ */
+
 [data-theme="diner"] {
-  --sky-top: #f1e4cb;
-  --sky-bottom: #faf3e2;
-  --hill-far: #a8c9b3;
-  --hill-mid: #d4564d;
-  --hill-near: #9a3c43;
-  --footer: #442930;
-  --card-bg: rgba(255, 249, 236, 0.85);
+  --sky-top: light-dark(#f1e4cb, #1b1416);
+  --sky-bottom: light-dark(#faf3e2, #2b1d1b);
+  --hill-far: light-dark(#a8c9b3, #334b3f);
+  --hill-mid: light-dark(#d4564d, #783e3c);
+  --hill-near: light-dark(#9a3c43, #63303a);
+  --footer: light-dark(#442930, #10090c);
+  --card-bg: light-dark(rgba(255, 249, 236, 0.85), rgba(20, 12, 14, 0.62));
   --section-1: var(--hill-near);
-  --section-2: #a94849;
-  --section-3: #80504c;
-  --section-4: #64766a;
-  --section-5: #486459;
-  --section-6: #2d4d49;
+  --section-2: light-dark(#a94849, #75363a);
+  --section-3: light-dark(#80504c, #65403d);
+  --section-4: light-dark(#64766a, #4a5549);
+  --section-5: light-dark(#486459, #344a42);
+  --section-6: light-dark(#2d4d49, #22372f);
 }
 
 /* ============================================
    SUNSET
    ============================================ */
+
 [data-theme="sunset"] {
-  --sky-top: #ff6b35;
-  --sky-bottom: #ffd166;
-  --hill-far: #c8607a;
-  --hill-mid: #a03060;
-  --hill-near: #782050;
-  --footer: #2a0a18;
-  --card-bg: rgba(255, 245, 235, 0.8);
+  --sky-top: light-dark(#ff6b35, #1a0808);
+  --sky-bottom: light-dark(#ffd166, #2e1008);
+  --hill-far: light-dark(#c8607a, #4a1828);
+  --hill-mid: light-dark(#a03060, #6a2040);
+  --hill-near: light-dark(#782050, #8a2850);
+  --footer: light-dark(#2a0a18, #0a0408);
+  --card-bg: light-dark(rgba(255, 245, 235, 0.8), rgba(26, 8, 8, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #601840;
-  --section-3: #481028;
-  --section-4: #300818;
-  --section-5: #20050f;
-  --section-6: #140308;
+  --section-2: light-dark(#601840, #6a2040);
+  --section-3: light-dark(#481028, #4a1830);
+  --section-4: light-dark(#300818, #301020);
+  --section-5: light-dark(#20050f, #200a18);
+  --section-6: light-dark(#140308, #140510);
 }
 
 /* ============================================
    GALAXY
    ============================================ */
+
 [data-theme="galaxy"] {
-  --sky-top: #0a0520;
-  --sky-bottom: #180a38;
-  --hill-far: #3a1a6a;
-  --hill-mid: #6a1a8a;
-  --hill-near: #9a20a0;
-  --footer: #050210;
-  --card-bg: rgba(250, 250, 250, 0.8);
+  --sky-top: light-dark(#0a0520, #050210);
+  --sky-bottom: light-dark(#180a38, #0e0520);
+  --hill-far: light-dark(#3a1a6a, #1e0e38);
+  --hill-mid: light-dark(#6a1a8a, #380e48);
+  --hill-near: light-dark(#9a20a0, #4e1058);
+  --footer: light-dark(#050210, #020108);
+  --card-bg: light-dark(rgba(250, 250, 250, 0.8), rgba(5, 2, 16, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #6a1a8a;
-  --section-3: #3a1a6a;
-  --section-4: #1a0a48;
-  --section-5: #100530;
-  --section-6: #080318;
+  --section-2: light-dark(#6a1a8a, #380e48);
+  --section-3: light-dark(#3a1a6a, #1e0e38);
+  --section-4: light-dark(#1a0a48, #100528);
+  --section-5: light-dark(#100530, #080318);
+  --section-6: light-dark(#080318, #040110);
 }
+
 /* ============================================
    CLOUDY
    ============================================ */
+
 [data-theme="cloudy"] {
-  --sky-top: #f0c8a0;
-  --sky-bottom: #f8e8c8;
-  --hill-far: #f0f0f0;
-  --hill-mid: #d8d8d8;
-  --hill-near: #b8b8c8;
-  --footer: #8a8a9a;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --sky-top: light-dark(#f0c8a0, #0a0c10);
+  --sky-bottom: light-dark(#f8e8c8, #141820);
+  --hill-far: light-dark(#f0f0f0, #1e2028);
+  --hill-mid: light-dark(#d8d8d8, #282a38);
+  --hill-near: light-dark(#b8b8c8, #323448);
+  --footer: light-dark(#8a8a9a, #080a0e);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(10, 12, 16, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #9a9aaa;
-  --section-3: #7a7a8a;
-  --section-4: #5a5a6a;
-  --section-5: #3a3a4a;
-  --section-6: #2a2a38;
+  --section-2: light-dark(#9a9aaa, #282a3a);
+  --section-3: light-dark(#7a7a8a, #1e2030);
+  --section-4: light-dark(#5a5a6a, #141828);
+  --section-5: light-dark(#3a3a4a, #0e1020);
+  --section-6: light-dark(#2a2a38, #080c18);
 }
+
 /* ============================================
    ARCTIC
    ============================================ */
+
 [data-theme="arctic"] {
-  --sky-top: #a8d8f8;
-  --sky-bottom: #d8f0f8;
-  --hill-far: #e8f4fc;
-  --hill-mid: #c8e8f8;
-  --hill-near: #a0d0f0;
-  --footer: #4a7a9a;
-  --card-bg: rgba(240, 250, 255, 0.8);
+  --sky-top: light-dark(#a8d8f8, #020814);
+  --sky-bottom: light-dark(#d8f0f8, #0a3028);
+  --hill-far: light-dark(#e8f4fc, #0e2040);
+  --hill-mid: light-dark(#c8e8f8, #142848);
+  --hill-near: light-dark(#a0d0f0, #1a3058);
+  --footer: light-dark(#4a7a9a, #030a18);
+  --card-bg: light-dark(rgba(240, 250, 255, 0.8), rgba(5, 14, 40, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #78aad0;
-  --section-3: #5a8ab0;
-  --section-4: #3a6a90;
-  --section-5: #284e70;
-  --section-6: #1a3850;
+  --section-2: light-dark(#78aad0, #142848);
+  --section-3: light-dark(#5a8ab0, #102040);
+  --section-4: light-dark(#3a6a90, #0c1838);
+  --section-5: light-dark(#284e70, #081028);
+  --section-6: light-dark(#1a3850, #050c1e);
 }
 
+/* ============================================
+   METRO
+   ============================================ */
+
 [data-theme="metro"] {
-  --sky-top: #0a8ab8;
-  --sky-bottom: #40c8e8;
-  --hill-far: #f0e840;
-  --hill-mid: #78c800;
-  --hill-near: #0a5a78;
+  --sky-top: light-dark(#0a8ab8, #041420);
+  --sky-bottom: light-dark(#40c8e8, #082030);
+  --hill-far: light-dark(#f0e840, #485e00);
+  --hill-mid: light-dark(#78c800, #2a4800);
+  --hill-near: light-dark(#0a5a78, #042038);
   --footer: #000000;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(4, 20, 32, 0.8));
   --section-1: var(--hill-near);
-  --section-2: #78c800;
-  --section-3: #f0e840;
-  --section-4: #0a8ab8;
-  --section-5: #1a1a1a;
+  --section-2: light-dark(#78c800, #031828);
+  --section-3: light-dark(#f0e840, #2a4800);
+  --section-4: light-dark(#0a8ab8, #485e00);
+  --section-5: light-dark(#1a1a1a, #041828);
   --section-6: #000000;
 }
 
+/* ============================================
+   DORFIC
+   ============================================ */
+
 [data-theme="dorfic"] {
-  --sky-top: #f0a030;
-  --sky-bottom: #f8d080;
-  --hill-far: #f0c060;
-  --hill-mid: #e88020;
-  --hill-near: #c85e10;
-  --footer: #7a3008;
-  --card-bg: rgba(255, 255, 255, 0.9);
+  --sky-top: light-dark(#f0a030, #180800);
+  --sky-bottom: light-dark(#f8d080, #281200);
+  --hill-far: light-dark(#f0c060, #3a1800);
+  --hill-mid: light-dark(#e88020, #582000);
+  --hill-near: light-dark(#c85e10, #782a00);
+  --footer: light-dark(#7a3008, #0a0400);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.9), rgba(24, 8, 0, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #a84808;
-  --section-3: #883805;
-  --section-4: #682803;
-  --section-5: #481a02;
-  --section-6: #301001;
+  --section-2: light-dark(#a84808, #582000);
+  --section-3: light-dark(#883805, #3a1800);
+  --section-4: light-dark(#682803, #281000);
+  --section-5: light-dark(#481a02, #180800);
+  --section-6: light-dark(#301001, #0a0400);
 }
 
+/* ============================================
+   AQUA
+   ============================================ */
+
 [data-theme="aqua"] {
-  --sky-top: #00a8d4;
-  --sky-bottom: #80d8f0;
-  --hill-far: #a0e8f8;
-  --hill-mid: #40c0e8;
-  --hill-near: #0088b8;
-  --footer: #004870;
-  --card-bg: rgba(255, 255, 255, 0.8);
+  --sky-top: light-dark(#00a8d4, #001828);
+  --sky-bottom: light-dark(#80d8f0, #002838);
+  --hill-far: light-dark(#a0e8f8, #003848);
+  --hill-mid: light-dark(#40c0e8, #004858);
+  --hill-near: light-dark(#0088b8, #005870);
+  --footer: light-dark(#004870, #000c18);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(0, 24, 40, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #006890;
-  --section-3: #004870;
-  --section-4: #003050;
-  --section-5: #001e38;
-  --section-6: #001028;
+  --section-2: light-dark(#006890, #004058);
+  --section-3: light-dark(#004870, #003048);
+  --section-4: light-dark(#003050, #002038);
+  --section-5: light-dark(#001e38, #001428);
+  --section-6: light-dark(#001028, #000c18);
 }
 
 /* ============================================
@@ -425,551 +462,146 @@
    ============================================ */
 
 [data-theme="vaporwave"] {
-  --sky-top: #c060d0;
-  --sky-bottom: #e098e0;
-  --hill-far: #80c0f0;
-  --hill-mid: #a060d0;
-  --hill-near: #e03880;
-  --footer: #280838;
-  --card-bg: rgba(255, 240, 255, 0.8);
+  --sky-top: light-dark(#c060d0, #100820);
+  --sky-bottom: light-dark(#e098e0, #180e30);
+  --hill-far: light-dark(#80c0f0, #182850);
+  --hill-mid: light-dark(#a060d0, #381868);
+  --hill-near: light-dark(#e03880, #680840);
+  --footer: light-dark(#280838, #080410);
+  --card-bg: light-dark(rgba(255, 240, 255, 0.8), rgba(16, 8, 32, 0.5));
   --section-1: var(--hill-near);
-  --section-2: #a030a0;
-  --section-3: #6020c0;
-  --section-4: #2040c0;
-  --section-5: #102080;
-  --section-6: #080838;
+  --section-2: light-dark(#a030a0, #481058);
+  --section-3: light-dark(#6020c0, #280878);
+  --section-4: light-dark(#2040c0, #081848);
+  --section-5: light-dark(#102080, #041030);
+  --section-6: light-dark(#080838, #020818);
 }
 
 /* ============================================
-  CONSOLE
+   CONSOLE
    ============================================ */
 
 [data-theme="console"] {
-  --sky-top: #c6e8f4;
-  --sky-bottom: #f5fbfd;
-  --hill-far: #dde7ea;
-  --hill-mid: #9bbad2;
-  --hill-near: #376fc0;
-  --footer: #122c54;
-  --card-bg: rgba(250, 253, 255, 0.84);
+  --sky-top: light-dark(#c6e8f4, #061323);
+  --sky-bottom: light-dark(#f5fbfd, #102844);
+  --hill-far: light-dark(#dde7ea, #1a3654);
+  --hill-mid: light-dark(#9bbad2, #244b80);
+  --hill-near: light-dark(#376fc0, #397ae0);
+  --footer: light-dark(#122c54, #040d1a);
+  --card-bg: light-dark(rgba(250, 253, 255, 0.84), rgba(8, 19, 35, 0.6));
   --section-1: var(--hill-near);
-  --section-2: #2d5da2;
-  --section-3: #244b83;
-  --section-4: #1b3c68;
-  --section-5: #152f52;
-  --section-6: #0c203c;
-  --ui-control-background: linear-gradient(145deg, #ffffff, #dceaf2);
-  --ui-control-hover-background: linear-gradient(145deg, #f3fbff, #c3dfef);
-  --ui-control-active-background: #a9cce0;
-  --ui-control-color: #173451;
-  --ui-control-focus-outline: 3px solid #2778c8;
+  --section-2: light-dark(#2d5da2, #2e62b4);
+  --section-3: light-dark(#244b83, #234e8f);
+  --section-4: light-dark(#1b3c68, #193b70);
+  --section-5: light-dark(#152f52, #122c55);
+  --section-6: light-dark(#0c203c, #0a1c38);
+  --ui-control-background: linear-gradient(
+    145deg,
+    light-dark(#ffffff, #284764),
+    light-dark(#dceaf2, #162e49)
+  );
+  --ui-control-hover-background: linear-gradient(
+    145deg,
+    light-dark(#f3fbff, #355c7d),
+    light-dark(#c3dfef, #1d3d60)
+  );
+  --ui-control-active-background: light-dark(#a9cce0, #3970a2);
+  --ui-control-color: light-dark(#173451, #f3f8ff);
+  --ui-control-focus-outline: 3px solid light-dark(#2778c8, #75b9ff);
   --ui-orb-opacity: 1;
   --ui-control-shadow:
     0 2px 6px rgba(28, 67, 99, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   --ui-orb-shadow: var(--ui-control-shadow);
-  --ui-nav-active-background: #b5daf2;
-  --ui-nav-active-color: #173451;
-  --ui-nav-active-indicator: #2778c8;
+  --ui-nav-active-background: light-dark(#b5daf2, #28558a);
+  --ui-nav-active-color: light-dark(#173451, #f3f8ff);
+  --ui-nav-active-indicator: light-dark(#2778c8, #75b9ff);
   --ui-selector-background: var(--ui-control-background);
   --ui-selector-hover-background: var(--ui-control-hover-background);
   --ui-action-previous-background: var(--ui-control-background);
   --ui-action-previous-hover-background: var(--ui-control-hover-background);
-  --ui-action-close-background: #2778c8;
+  --ui-action-close-background: light-dark(#2778c8, #397ae0);
   --ui-action-close-color: #fff;
-  --ui-action-close-hover-background: #1f5da0;
+  --ui-action-close-hover-background: light-dark(#1f5da0, #2e62b4);
   --ui-action-next-background: var(--ui-control-background);
   --ui-action-next-hover-background: var(--ui-control-hover-background);
-  --ui-action-previous-color: #2778c8;
+  --ui-action-previous-color: light-dark(#2778c8, #75b9ff);
   --ui-action-random-background: var(--ui-control-background);
   --ui-action-random-hover-background: var(--ui-control-hover-background);
-  --ui-action-next-color: #d94355;
-  --ui-action-random-color: #347347;
+  --ui-action-next-color: light-dark(#d94355, #ff8290);
+  --ui-action-random-color: light-dark(#347347, #8bdaa0);
 }
 
 /* ============================================
-  Kinetic
+   KINETIC
    ============================================ */
 
 [data-theme="kinetic"] {
-  --sky-top: #c5d2d7;
-  --sky-bottom: #eef2ef;
-  --hill-far: #7f9097;
-  --hill-mid: #376ba5;
-  --hill-near: #a8c94b;
-  --footer: #192d43;
-  --card-bg: rgba(248, 250, 247, 0.82);
+  --sky-top: light-dark(#c5d2d7, #11171b);
+  --sky-bottom: light-dark(#eef2ef, #222b30);
+  --hill-far: light-dark(#7f9097, #3b464b);
+  --hill-mid: light-dark(#376ba5, #244b7d);
+  --hill-near: light-dark(#a8c94b, #60763d);
+  --footer: light-dark(#192d43, #080d11);
+  --card-bg: light-dark(rgba(248, 250, 247, 0.82), rgba(7, 12, 16, 0.6));
   --section-1: var(--hill-near);
-  --section-2: #718d43;
-  --section-3: #4a6d55;
-  --section-4: #365b70;
-  --section-5: #294861;
-  --section-6: #1b334d;
-  --ui-control-background: linear-gradient(145deg, #ffffff, #b9c9d1);
-  --ui-control-hover-background: linear-gradient(145deg, #eaf3f7, #9fb3be);
-  --ui-control-active-background: #849ba8;
-  --ui-control-color: #122a3a;
-  --ui-control-focus-outline: 3px solid #147cc1;
+  --section-2: light-dark(#718d43, #4d6237);
+  --section-3: light-dark(#4a6d55, #3d5140);
+  --section-4: light-dark(#365b70, #2d4356);
+  --section-5: light-dark(#294861, #21344b);
+  --section-6: light-dark(#1b334d, #152536);
+  --ui-control-background: linear-gradient(
+    145deg,
+    light-dark(#ffffff, #53616a),
+    light-dark(#b9c9d1, #28343c)
+  );
+  --ui-control-hover-background: linear-gradient(
+    145deg,
+    light-dark(#eaf3f7, #697983),
+    light-dark(#9fb3be, #35464f)
+  );
+  --ui-control-active-background: light-dark(#849ba8, #445b68);
+  --ui-control-color: light-dark(#122a3a, #f8fbfc);
+  --ui-control-focus-outline: 3px solid light-dark(#147cc1, #55b8ff);
   --ui-orb-opacity: 1;
   --ui-control-shadow:
     0 2px 6px rgba(16, 40, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   --ui-orb-shadow: var(--ui-control-shadow);
-  --ui-nav-active-background: #cfe86b;
-  --ui-nav-active-color: #122a3a;
-  --ui-nav-active-indicator: #278332;
+  --ui-nav-active-background: light-dark(#cfe86b, #3d652f);
+  --ui-nav-active-color: light-dark(#122a3a, #f8fbfc);
+  --ui-nav-active-indicator: light-dark(#278332, #70dc5f);
   --ui-selector-background: var(--ui-control-background);
   --ui-selector-hover-background: var(--ui-control-hover-background);
-  --ui-action-close-background: #d93832;
+  --ui-action-close-background: light-dark(#d93832, #cf302c);
   --ui-action-close-color: #fff;
-  --ui-action-close-hover-background: #ad2824;
-  --ui-action-previous-background: #147cc1;
-  --ui-action-previous-hover-background: #0c65a0;
+  --ui-action-close-hover-background: light-dark(#ad2824, #a82724);
+  --ui-action-previous-background: light-dark(#147cc1, #0876b7);
+  --ui-action-previous-hover-background: light-dark(#0c65a0, #075f93);
   --ui-action-previous-color: #fff;
-  --ui-action-next-background: #278332;
-  --ui-action-next-hover-background: #1f7028;
+  --ui-action-next-background: light-dark(#278332, #25842c);
+  --ui-action-next-hover-background: light-dark(#1f7028, #1c6c23);
   --ui-action-next-color: #fff;
-  --ui-action-random-background: #f0c526;
-  --ui-action-random-hover-background: #d6ac20;
+  --ui-action-random-background: light-dark(#f0c526, #edc32b);
+  --ui-action-random-hover-background: light-dark(#d6ac20, #d4ad20);
   --ui-action-random-color: #17232a;
 }
 
 /* ============================================
    DARK MODE
+   Colors use light-dark() above. These values
+   can't, such as shadows that turn off.
    ============================================ */
 
 @media (prefers-color-scheme: dark) {
-  :root,
-  [data-theme="bliss"] {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --sky-top: #0d1b2a;
-    --sky-bottom: #1a3048;
-    --hill-far: #162e1a;
-    --hill-mid: #1a4a20;
-    --hill-near: #1e5e22;
-    --footer: #2a1a0a;
-    --card-bg: rgba(13, 27, 42, 0.5);
-    --section-1: #1e5e22;
-    --section-2: #184d1c;
-    --section-3: #123c14;
-    --section-4: #0e2e10;
-    --section-5: #0a2408;
-    --section-6: #071a06;
-    --ui-control-background: linear-gradient(145deg, #284764, #162e49);
-    --ui-control-hover-background: linear-gradient(145deg, #355c7d, #1d3d60);
-    --ui-control-active-background: #3970a2;
-    --ui-control-color: #f3f8ff;
-    --ui-control-focus-outline: 3px solid #75b9ff;
+  :root {
     --ui-control-shadow: none;
-    --ui-control-shadow: none;
-    --ui-orb-shadow: none;
-    --ui-selector-background: var(--ui-control-background);
-    --ui-selector-hover-background: var(--ui-control-hover-background);
-    --ui-nav-active-background: var(--ui-control-hover-background);
-    --ui-nav-active-color: #f3f8ff;
-    --ui-nav-active-indicator: #f3f8ff;
-  }
-
-  [data-theme="autumn"] {
-    --sky-top: #1b100d;
-    --sky-bottom: #2b1910;
-    --hill-far: #382818;
-    --hill-mid: #562719;
-    --hill-near: #713020;
-    --footer: #100907;
-    --card-bg: rgba(24, 13, 9, 0.55);
-    --section-1: #713020;
-    --section-2: #5a281a;
-    --section-3: #432015;
-    --section-4: #321911;
-    --section-5: #24120d;
-    --section-6: #180c09;
-  }
-
-  [data-theme="tropical"] {
-    --sky-top: #1d100f;
-    --sky-bottom: #321917;
-    --hill-far: #42301c;
-    --hill-mid: #174e4b;
-    --hill-near: #12615f;
-    --footer: #0b1718;
-    --card-bg: rgba(18, 23, 23, 0.6);
-    --section-1: #12615f;
-    --section-2: #104e4e;
-    --section-3: #103c40;
-    --section-4: #0c2e34;
-    --section-5: #09232a;
-    --section-6: #06171d;
-  }
-
-  [data-theme="ocean"] {
-    --sky-top: #050d14;
-    --sky-bottom: #0a1a28;
-    --hill-far: #061520;
-    --hill-mid: #0a2535;
-    --hill-near: #0e3a52;
-    --footer: #2a1e0a;
-    --card-bg: rgba(5, 13, 20, 0.5);
-    --section-1: #0e3a52;
-    --section-2: #0a2a3e;
-    --section-3: #061a2a;
-    --section-4: #040e18;
-    --section-5: #02080e;
-    --section-6: #010508;
-  }
-
-  [data-theme="dunes"] {
-    --sky-top: #080400;
-    --sky-bottom: #1a1005;
-    --hill-far: #3a2010;
-    --hill-mid: #6a3a18;
-    --hill-near: #8a4e20;
-    --footer: #1e1e1e;
-    --card-bg: rgba(8, 4, 0, 0.5);
-    --section-1: #8a4e20;
-    --section-2: #6a3a18;
-    --section-3: #4e2a10;
-    --section-4: #3a1e08;
-    --section-5: #2a1808;
-    --section-6: #1a1005;
-  }
-
-  [data-theme="lava"] {
-    --sky-top: #100804;
-    --sky-bottom: #1e1008;
-    --hill-far: #2e1e08;
-    --hill-mid: #4e2010;
-    --hill-near: #6a1a0c;
-    --footer: #0a0a0a;
-    --card-bg: rgba(16, 8, 4, 0.5);
-    --section-1: #6a1a0c;
-    --section-2: #7a3210;
-    --section-3: #8a4e18;
-    --section-4: #6a4210;
-    --section-5: #4a2e0a;
-    --section-6: #2e1e06;
-  }
-
-  [data-theme="spring"] {
-    --background: #14080e;
-    --foreground: #f8e0ee;
-    --sky-top: #14080e;
-    --sky-bottom: #221018;
-    --hill-far: #1e1a2a;
-    --hill-mid: #4a3e08;
-    --hill-near: #8a2258;
-    --footer: #1a0a22;
-    --card-bg: rgba(20, 8, 14, 0.5);
-    --section-1: #8a2258;
-    --section-2: #4a2268;
-    --section-3: #6a5808;
-    --section-4: #7a3a10;
-    --section-5: #2a4210;
-    --section-6: #1a2e0a;
-  }
-
-  [data-theme="winter"] {
-    --sky-top: #080e14;
-    --sky-bottom: #101820;
-    --hill-far: #141e2a;
-    --hill-mid: #1e2e3e;
-    --hill-near: #2a3e50;
-    --footer: #2a3a4a;
-    --card-bg: rgba(8, 14, 20, 0.5);
-    --section-1: #2a3e50;
-    --section-2: #1e3040;
-    --section-3: #162430;
-    --section-4: #101820;
-    --section-5: #0c1418;
-    --section-6: #080e14;
-  }
-
-  [data-theme="misty"] {
-    --sky-bottom: #040e1a;
-    --hill-far: #0a1a14;
-    --hill-mid: #0e2218;
-    --hill-near: #122a1e;
-    --footer: #010508;
-    --card-bg: rgba(2, 8, 16, 0.5);
-    --section-1: #122a1e;
-    --section-2: #0e2018;
-    --section-3: #0a1810;
-    --section-4: #08120c;
-    --section-5: #060e08;
-    --section-6: #040a06;
-  }
-
-  [data-theme="blocks"] {
-    --sky-top: #002b4a;
-    --sky-bottom: #002b4a;
-    --hill-far: #005c2c;
-    --hill-mid: #987500;
-    --hill-near: #850006;
-    --footer: #000000;
-    --card-bg: rgba(0, 0, 0, 0.5);
-    --section-1: #850006;
-    --section-2: #987500;
-    --section-3: #005c2c;
-    --section-4: #002b4a;
-    --section-5: #850006;
-    --section-6: #0a0a0a;
-  }
-
-  [data-theme="diner"] {
-    --sky-top: #1b1416;
-    --sky-bottom: #2b1d1b;
-    --hill-far: #334b3f;
-    --hill-mid: #783e3c;
-    --hill-near: #63303a;
-    --footer: #10090c;
-    --card-bg: rgba(20, 12, 14, 0.62);
-    --section-1: #63303a;
-    --section-2: #75363a;
-    --section-3: #65403d;
-    --section-4: #4a5549;
-    --section-5: #344a42;
-    --section-6: #22372f;
-  }
-
-  [data-theme="neopolitan"] {
-    --sky-top: #1a0810;
-    --sky-bottom: #2a1018;
-    --hill-far: #3a2a08;
-    --hill-mid: #4a1828;
-    --hill-near: #6a1830;
-    --footer: #0a0408;
-    --card-bg: rgba(26, 8, 16, 0.5);
-    --section-1: #6a1830;
-    --section-2: #581428;
-    --section-3: #483010;
-    --section-4: #5a4a10;
-    --section-5: #3a1020;
-    --section-6: #280810;
-  }
-
-  [data-theme="plain"] {
-    --sky-top: #1a1a1a;
-    --sky-bottom: #242424;
-    --hill-far: #2a2a2a;
-    --hill-mid: #323232;
-    --hill-near: #3a3a3a;
-    --footer: #0a0a0a;
-    --card-bg: rgba(20, 20, 20, 0.5);
-    --section-1: #3a3a3a;
-    --section-2: #343434;
-    --section-3: #2e2e2e;
-    --section-4: #282828;
-    --section-5: #222222;
-    --section-6: #1c1c1c;
-  }
-
-  [data-theme="sunset"] {
-    --sky-top: #1a0808;
-    --sky-bottom: #2e1008;
-    --hill-far: #4a1828;
-    --hill-mid: #6a2040;
-    --hill-near: #8a2850;
-    --footer: #0a0408;
-    --card-bg: rgba(26, 8, 8, 0.5);
-    --section-1: #8a2850;
-    --section-2: #6a2040;
-    --section-3: #4a1830;
-    --section-4: #301020;
-    --section-5: #200a18;
-    --section-6: #140510;
-  }
-
-  [data-theme="galaxy"] {
-    --sky-top: #050210;
-    --sky-bottom: #0e0520;
-    --hill-far: #1e0e38;
-    --hill-mid: #380e48;
-    --hill-near: #4e1058;
-    --footer: #020108;
-    --card-bg: rgba(5, 2, 16, 0.5);
-    --section-1: #4e1058;
-    --section-2: #380e48;
-    --section-3: #1e0e38;
-    --section-4: #100528;
-    --section-5: #080318;
-    --section-6: #040110;
-  }
-
-  [data-theme="cloudy"] {
-    --sky-top: #0a0c10;
-    --sky-bottom: #141820;
-    --hill-far: #1e2028;
-    --hill-mid: #282a38;
-    --hill-near: #323448;
-    --footer: #080a0e;
-    --card-bg: rgba(10, 12, 16, 0.5);
-    --section-1: #323448;
-    --section-2: #282a3a;
-    --section-3: #1e2030;
-    --section-4: #141828;
-    --section-5: #0e1020;
-    --section-6: #080c18;
-  }
-
-  [data-theme="arctic"] {
-    --sky-top: #020814;
-    --sky-bottom: #0a3028;
-    --hill-far: #0e2040;
-    --hill-mid: #142848;
-    --hill-near: #1a3058;
-    --footer: #030a18;
-    --card-bg: rgba(5, 14, 40, 0.5);
-    --section-1: #1a3058;
-    --section-2: #142848;
-    --section-3: #102040;
-    --section-4: #0c1838;
-    --section-5: #081028;
-    --section-6: #050c1e;
-  }
-
-  [data-theme="metro"] {
-    --sky-top: #041420;
-    --sky-bottom: #082030;
-    --hill-far: #485e00;
-    --hill-mid: #2a4800;
-    --hill-near: #042038;
-    --footer: #000000;
-    --card-bg: rgba(4, 20, 32, 0.8);
-    --section-1: #042038;
-    --section-2: #031828;
-    --section-3: #2a4800;
-    --section-4: #485e00;
-    --section-5: #041828;
-    --section-6: #000000;
-  }
-
-  [data-theme="dorfic"] {
-    --sky-top: #180800;
-    --sky-bottom: #281200;
-    --hill-far: #3a1800;
-    --hill-mid: #582000;
-    --hill-near: #782a00;
-    --footer: #0a0400;
-    --card-bg: rgba(24, 8, 0, 0.5);
-    --section-1: #782a00;
-    --section-2: #582000;
-    --section-3: #3a1800;
-    --section-4: #281000;
-    --section-5: #180800;
-    --section-6: #0a0400;
-  }
-
-  [data-theme="aqua"] {
-    --sky-top: #001828;
-    --sky-bottom: #002838;
-    --hill-far: #003848;
-    --hill-mid: #004858;
-    --hill-near: #005870;
-    --footer: #000c18;
-    --card-bg: rgba(0, 24, 40, 0.5);
-    --section-1: #005870;
-    --section-2: #004058;
-    --section-3: #003048;
-    --section-4: #002038;
-    --section-5: #001428;
-    --section-6: #000c18;
-  }
-
-  [data-theme="vaporwave"] {
-    --sky-top: #100820;
-    --sky-bottom: #180e30;
-    --hill-far: #182850;
-    --hill-mid: #381868;
-    --hill-near: #680840;
-    --footer: #080410;
-    --card-bg: rgba(16, 8, 32, 0.5);
-    --section-1: #680840;
-    --section-2: #481058;
-    --section-3: #280878;
-    --section-4: #081848;
-    --section-5: #041030;
-    --section-6: #020818;
   }
 
   [data-theme="console"] {
-    --sky-top: #061323;
-    --sky-bottom: #102844;
-    --hill-far: #1a3654;
-    --hill-mid: #244b80;
-    --hill-near: #397ae0;
-    --footer: #040d1a;
-    --card-bg: rgba(8, 19, 35, 0.6);
-    --section-1: #397ae0;
-    --section-2: #2e62b4;
-    --section-3: #234e8f;
-    --section-4: #193b70;
-    --section-5: #122c55;
-    --section-6: #0a1c38;
-    --ui-control-background: linear-gradient(145deg, #284764, #162e49);
-    --ui-control-hover-background: linear-gradient(145deg, #355c7d, #1d3d60);
-    --ui-control-active-background: #3970a2;
-    --ui-control-color: #f3f8ff;
-    --ui-control-focus-outline: 3px solid #75b9ff;
     --ui-control-shadow: none;
-    --ui-orb-shadow: none;
-    --ui-orb-opacity: 1;
-    --ui-selector-background: var(--ui-control-background);
-    --ui-selector-hover-background: var(--ui-control-hover-background);
-    --ui-nav-active-background: #28558a;
-    --ui-nav-active-color: #f3f8ff;
-    --ui-nav-active-indicator: #75b9ff;
-    --ui-action-close-background: #397ae0;
-    --ui-action-close-color: #fff;
-    --ui-action-close-hover-background: #2e62b4;
-    --ui-action-previous-background: var(--ui-control-background);
-    --ui-action-previous-hover-background: var(--ui-control-hover-background);
-    --ui-action-previous-color: #75b9ff;
-    --ui-action-next-background: var(--ui-control-background);
-    --ui-action-next-hover-background: var(--ui-control-hover-background);
-    --ui-action-next-color: #ff8290;
-    --ui-action-random-background: var(--ui-control-background);
-    --ui-action-random-hover-background: var(--ui-control-hover-background);
-    --ui-action-random-color: #8bdaa0;
   }
 
   [data-theme="kinetic"] {
-    --sky-top: #11171b;
-    --sky-bottom: #222b30;
-    --hill-far: #3b464b;
-    --hill-mid: #244b7d;
-    --hill-near: #60763d;
-    --footer: #080d11;
-    --card-bg: rgba(7, 12, 16, 0.6);
-    --section-1: #60763d;
-    --section-2: #4d6237;
-    --section-3: #3d5140;
-    --section-4: #2d4356;
-    --section-5: #21344b;
-    --section-6: #152536;
-    --ui-control-background: linear-gradient(145deg, #53616a, #28343c);
-    --ui-control-hover-background: linear-gradient(145deg, #697983, #35464f);
-    --ui-control-active-background: #445b68;
-    --ui-control-color: #f8fbfc;
-    --ui-control-focus-outline: 3px solid #55b8ff;
     --ui-control-shadow: none;
-    --ui-orb-shadow: none;
-    --ui-orb-opacity: 1;
-    --ui-selector-background: var(--ui-control-background);
-    --ui-selector-hover-background: var(--ui-control-hover-background);
-    --ui-nav-active-background: #3d652f;
-    --ui-nav-active-color: #f8fbfc;
-    --ui-nav-active-indicator: #70dc5f;
-    --ui-action-close-background: #cf302c;
-    --ui-action-close-color: #fff;
-    --ui-action-close-hover-background: #a82724;
-    --ui-action-previous-background: #0876b7;
-    --ui-action-previous-hover-background: #075f93;
-    --ui-action-previous-color: #fff;
-    --ui-action-next-background: #25842c;
-    --ui-action-next-hover-background: #1c6c23;
-    --ui-action-next-color: #fff;
-    --ui-action-random-background: #edc32b;
-    --ui-action-random-hover-background: #d4ad20;
-    --ui-action-random-color: #17232a;
   }
 }
 
