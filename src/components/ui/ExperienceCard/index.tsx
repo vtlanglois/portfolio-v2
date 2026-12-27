@@ -86,7 +86,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItem }) {
       <span id={skillsLabelId} className="sr-only">
         Skills for {experience.role} at {experience.company}
       </span>
-      <TagList labelledBy={skillsLabelId} tags={experience.tags} />
+      <TagList className="max-w-prose" labelledBy={skillsLabelId} tags={experience.tags} />
     </div>
   );
 }
