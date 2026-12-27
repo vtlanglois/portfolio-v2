@@ -1,7 +1,7 @@
 import "./styles.css";
 import {
   ArrowSquareOutIcon,
-  CalendarDotIcon,
+  CalendarDotsIcon,
   CaretDownIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { ProjectItem } from "@/types/projectTypes";
@@ -51,7 +51,7 @@ export default function CompactProjectCard({
         </h3>
         {date && (
           <Tag type="info">
-            <CalendarDotIcon aria-hidden />
+            <CalendarDotsIcon aria-hidden />
             {date}
           </Tag>
         )}

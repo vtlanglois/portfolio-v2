@@ -6,7 +6,7 @@ import GitHubLink from "../GitHubLink";
 import CodePenLink from "../CodePenLink";
 import FigmaLink from "../FigmaLink";
 import ItchLink from "../ItchLink";
-import { CalendarDotIcon } from "@phosphor-icons/react/dist/ssr";
+import { CalendarDotsIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -58,7 +58,7 @@ export default function ImageProjectCard({
         </a>
         {date && (
           <Tag type="info" className="inline-flex items-center gap-1">
-            <CalendarDotIcon />
+            <CalendarDotsIcon />
             {date}
           </Tag>
         )}
