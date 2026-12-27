@@ -1,4 +1,4 @@
-import { LaptopIcon } from "@phosphor-icons/react/dist/ssr";
+import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr";
 import { experiences } from "@/data/experience";
 import Card from "../ui/Card";
 import Container from "../ui/Container";
@@ -18,7 +18,7 @@ export default function Experience() {
             className="flex flex-row flex-wrap items-center justify-between"
           >
             <h2 className="text-2xl font-bold leading-none">Experience</h2>
-            <LaptopIcon size={30} weight="duotone" />
+            <BriefcaseIcon size={30} weight="duotone" />
           </Card>
           <ul className="grid grid-cols-1 gap-3 list-none p-0">
             {experiences.map((experience, index) => (
