@@ -73,9 +73,9 @@ Additionally, I was just 6 months into my first real software engineering job. A
 
 It made learning the App Router really fun! However, as I was reading the docs, I came across a bug: the `legend` element was using the wrong `font-family`. I did some digging and found that `<legend>` depended on the `.window` selector to get the appropriate font applied to it.
 
-Usually when I find a bug in someone else's product, I can guess what's wrong but can't check. This time the code was open, and I knew the tools. With that, I decided to raise [a PR to fix this issue](https://github.com/jdan/98.css/pull/188) myself.
+Usually when I find a bug in someone else's product, I can guess what's wrong but can't check. This time the code was open, and I knew the tools. With that, I decided to raise [a PR to fix this issue](https://github.com/jdan/98.css/pull/188) (#188) myself.
 
-To my surprise, the maintainer approved it the very same day! He told me my PR "looks fantastic" and thanked me for the write-up. He then gave me commit access, so I could merge my own PRs.
+To my surprise, the maintainer approved it the very same day! He [told me my PR "looks fantastic"](https://github.com/jdan/98.css/pull/188#pullrequestreview-1834753900) and thanked me for the write-up. He then gave me commit access, so I could merge my own PRs.
 
 </div>
 
@@ -106,12 +106,12 @@ To my surprise, the maintainer approved it the very same day! He told me my PR "
 
 After raising my first PR, I kept going. I wanted to fix some open issues and add new features. Four more PRs were approved and merged:
 
-- [Add `class` alts for `aria-labels`](https://github.com/jdan/98.css/pull/189), fixing [issue #91](https://github.com/jdan/98.css/issues/91)
-- [Add `disabled` styling for Maximize title bar buttons](https://github.com/jdan/98.css/pull/190)
-- [Removed `--checkmark-top` to fix multiline checkboxes](https://github.com/jdan/98.css/pull/191), fixing [issue #142](https://github.com/jdan/98.css/issues/142)
-- [Add `default` button outline styling](https://github.com/jdan/98.css/pull/192)
+- #189: [Add `class` alts for `aria-labels`](https://github.com/jdan/98.css/pull/189), fixing [issue #91](https://github.com/jdan/98.css/issues/91)
+- #190: [Add `disabled` styling for Maximize title bar buttons](https://github.com/jdan/98.css/pull/190)
+- #191: [Removed `--checkmark-top` to fix multiline checkboxes](https://github.com/jdan/98.css/pull/191), fixing [issue #142](https://github.com/jdan/98.css/issues/142). The fix was first found by [@psyklon-project](https://github.com/jdan/98.css/issues/142#issuecomment-1280738458)
+- #192: [Add `default` button outline styling](https://github.com/jdan/98.css/pull/192)
 
-I took on the accessibility fix and the bug fix because they were similar to issues on LillyDirect. At that point, I was getting pretty good at finding CSS issues, so I wanted to use and practice those skills outside of work. Fixing them went pretty well, and I even got a thanks from a maintainer!
+I took on the accessibility fix and the bug fix because they were similar to issues on LillyDirect. At that point, I was getting pretty good at finding CSS issues, so I wanted to use and practice those skills outside of work. Fixing them went pretty well, and I even got [a thanks from a maintainer](https://github.com/jdan/98.css/pull/191#issuecomment-1910207741)!
 
 For the new features, I saw gaps in the design system that I could fill. Having a `default` button would help mirror how Windows 98 built its UI, and the `disabled` styling would allow for recreating windows that can't be maximized, like Media Player.
 
@@ -138,8 +138,8 @@ For the new features, I saw gaps in the design system that I could fill. Having 
 
 I also have two open PRs:
 
-- [Add mixed-value state styling to checkboxes](https://github.com/jdan/98.css/pull/196)
-- [Added optional `::selection` styling for `.window-body` children](https://github.com/jdan/98.css/pull/197)
+- #196: [Add mixed-value state styling to checkboxes](https://github.com/jdan/98.css/pull/196)
+- #197: [Added optional `::selection` styling for `.window-body` children](https://github.com/jdan/98.css/pull/197)
 
 Like the merged PRs above, these add new features to the design system. I learned about mixed-value states and `::selection` styling outside of 98.css, and figured they'd be good additions. It helped that [Microsoft's 1995 guidelines](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=128) had a mixed-value state too!
 
@@ -178,21 +178,19 @@ They have been open since April 2024 without a review. This is part of how open 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
 {/*
-  Ideas not used yet:
-  - The SVG file names in #196 also came from the 1995 guidelines
-  - Credit @psyklon-project, who first found the multiline checkbox fix
-    (#191), if the bug fix comes up anywhere on the page
+  Idea not used yet: the SVG file names in #196 also came from the 1995
+  guidelines
 */}
 
 <div className="flex flex-col gap-3">
 
 98.css closely follows Windows 98's UI. I didn't want to invent anything that didn't exist in the OS. To help with this, I pulled from the following sources: 
 
-- **Screenshots**: I referenced screenshots of Windows 98 on [guidebookgallery.org](https://guidebookgallery.org/screenshots/win98/). I got the `<legend>` fix and the disabled Maximize button from here.
+- **Screenshots**: I referenced screenshots of Windows 98 on [guidebookgallery.org](https://guidebookgallery.org/screenshots/win98/). They showed me how `<legend>` labels and disabled Maximize buttons should look.
 - **Official guidelines**: I found an online copy of [the 1995 Windows Interface Guidelines](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf). The [mixed-value state for checkboxes](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=128) and the [highlight colors and name](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=306) were sampled from here. Windows 98 carried plenty of interface elements from Windows 95, so it worked out as a reference.
-- **Discussions about 98.css**: I looked for conversations about the library, to see if users had put suggestions there. This is where I found a [Hacker News thread about 98.css](https://news.ycombinator.com/item?id=33310554) mention the `default` button. Seeing user interest led me to include this button variation.
+- **Discussions about 98.css**: I looked for conversations about the library, to see if users had put suggestions there. This is where I found a [Hacker News thread about 98.css](https://news.ycombinator.com/item?id=33310554) mentioning the `default` button. Seeing user interest led me to include this button variation.
 
-Concrete evidence of a feature in Windows 98 drove how far the feature went. For example, I couldn't find evidence of disabled title bar buttons other than Maximize, so only Maximize got `disabled` support. Also, I couldn't find a multiline checkbox in the OS, so I couldn't confirm how they fix should look.
+Concrete evidence of a feature in Windows 98 drove how far the feature went. For example, I couldn't find evidence of disabled title bar buttons other than Maximize, so only Maximize got `disabled` support. Also, I couldn't find a multiline checkbox in the OS, so I couldn't confirm how the fix should look.
 
 I could have spun up a virtual machine to check, but I didn't have the time or technical understanding to do so. Instead, I asked in the PR if anyone knew.
 
@@ -283,7 +281,7 @@ For most PRs, I included screenshots of the feature. For bug fixes, before and a
 
 - **The benefits of open source.** It was cool to see how something worked internally and fix issues myself. It was cooler to contribute my own ideas!
 - **How to research for new features.** I sought out references and proof of features, which then inspired additional features. I also learned that checking user feedback from GitHub issues and outside discussions, like Hacker News, help prioritize what needs to be addressed and what users want out of a product.
-- **How to document features for users and maintainers.** You can build a neat feature, but if no one knows how to use it or that it _exists_ then they won't use it. Providing simple but effective docs with examples helps with this. Including information to maintainers helps with their decision making and can serve as proof of quality. I even got a thank you for my write-ups!
+- **How to document features for users and maintainers.** You can build a neat feature, but if no one knows how to use it or that it _exists_ then they won't use it. Providing simple but effective docs with examples helps with this. Including information to maintainers helps with their decision making and can serve as proof of quality. I even got [a thank you for my write-ups](https://github.com/jdan/98.css/pull/188#pullrequestreview-1834753900)!
 - **Keep PRs small.** Each PR had one fix or one feature, so reviews stayed focused and one PR never held up another. In my first PR, I noticed a similar problem with `.field-row`, but left it out to keep the PR focused.
 
 I've carried these lessons into my job. When I build features, I include interactive demos and examples for users to reference. I check new UIs for accessibility issues, and work with designers to fix them. I also keep my PRs small and focused, so other developers rarely have to review a thousand-line PR.
