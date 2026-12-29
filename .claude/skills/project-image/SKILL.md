@@ -7,10 +7,10 @@ description: Turn a screenshot or photo into a WebP image for the site, and writ
 
 ## Two kinds of images
 
-| Kind | Size | Where it goes | Used by |
-| --- | --- | --- | --- |
-| **Card** | Exactly 1600x900 | `public/images/<name>.webp` | The `image` field in `src/data/projects.ts` |
-| **Figure** | Up to 1600 wide, any shape | `public/images/<slug>/<name>.webp` | `<Figure>` on a details page |
+| Kind       | Size                       | Where it goes                      | Used by                                     |
+| ---------- | -------------------------- | ---------------------------------- | ------------------------------------------- |
+| **Card**   | Exactly 1600x900           | `public/images/<name>.webp`        | The `image` field in `src/data/projects.ts` |
+| **Figure** | Up to 1600 wide, any shape | `public/images/<slug>/<name>.webp` | `<Figure>` on a details page                |
 
 Cards crop their image to fit, so keep the important part near the middle.
 
@@ -19,6 +19,7 @@ Cards crop their image to fit, so keep the important part near the middle.
 1. **Check that it can be shared.** Ask Vince if you're unsure. Leave out screenshots of work that isn't public, and anything showing private info. If the art isn't his, the page needs to credit it.
 2. **Keep the original outside the repo.** Only the WebP goes in `public/images`.
 3. **Convert it** from the repo root:
+
    ```bash
    # Card: crops to 1600x900
    node .claude/skills/project-image/scripts/convert.mjs <input> public/images/<name>.webp --card
@@ -29,9 +30,11 @@ Cards crop their image to fit, so keep the important part near the middle.
    # Figure: keeps its shape
    node .claude/skills/project-image/scripts/convert.mjs <input> public/images/<slug>/<name>.webp
    ```
+
    The script prints the final size, and warns if a card image had to be stretched. Use a bigger original if you can.
 
    Use the final size for the `width` and `height` props on `Figure`.
+
 4. **Look at the result** with the Read tool. Check that nothing important was cropped, and that any text that matters is readable.
 5. **Write the alt text and caption.**
    - Alt text describes what's in the image, such as "Five grey cats above a tuna can, a ball of yarn, and a toy mouse".

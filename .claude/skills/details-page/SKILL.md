@@ -56,7 +56,14 @@ What the project is.
 
 </div>
 
-<Figure src="/images/example/screenshot.webp" width={1600} height={900} alt="What's in the image">What the image shows, or where it came from.</Figure>
+<Figure
+  src="/images/example/screenshot.webp"
+  width={1600}
+  height={900}
+  alt="What's in the image"
+>
+  What the image shows, or where it came from.
+</Figure>
 
 </Card>
 

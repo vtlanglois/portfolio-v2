@@ -64,8 +64,8 @@ export default function Hero() {
               </h1>
             </div>
             <p className="text-pretty">
-              A software engineer focused on web development, UI / UX,
-              and accessibility. <br />
+              A software engineer focused on web development, UI / UX, and
+              accessibility. <br />
               Engineer by trade, tinkerer by nature.
             </p>
             <div className="flex flex-row gap-6 lg:gap-12 justify-center items-center flex-wrap">

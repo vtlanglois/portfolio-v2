@@ -74,7 +74,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItem }) {
           weight="duotone"
           aria-hidden
         />
-        {experience.location}, 
+        {experience.location},
         <TimerIcon className="colored-icon" weight="duotone" aria-hidden />
         {experience.duration}
       </p>
@@ -86,7 +86,11 @@ function ExperienceDetails({ experience }: { experience: ExperienceItem }) {
       <span id={skillsLabelId} className="sr-only">
         Skills for {experience.role} at {experience.company}
       </span>
-      <TagList className="max-w-prose" labelledBy={skillsLabelId} tags={experience.tags} />
+      <TagList
+        className="max-w-prose"
+        labelledBy={skillsLabelId}
+        tags={experience.tags}
+      />
     </div>
   );
 }
