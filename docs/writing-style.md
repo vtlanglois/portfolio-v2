@@ -56,6 +56,9 @@ Don't remove the cap or add filler images to hide the space. If an image helps e
 ## Images
 
 - Use `Figure` inside a `Card`. On large screens, put it next to the text it explains.
+- Most cards use two columns: text in the first, images in the second. If a card has more than one image, stack them in the second column. Change the layout when the content needs it, such as a row of palettes under the text.
+- Keep images in the same card about the same size. Crop or pad them to similar shapes, so one big image doesn't sit next to a small one. If an image is tall, cap its width instead of letting it fill the column.
+- When an image shows a change, put the before and after in one image, labeled and stacked in a column.
 - Write alt text that describes what's in the image. Use the caption for what it means or where it came from, so they don't repeat each other.
 - Make sure any text in an image that matters is readable at the size it's shown.
 

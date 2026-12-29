@@ -1,0 +1,305 @@
+import {
+  DesktopTowerIcon,
+  NumberCircleOneIcon,
+  GitMergeIcon,
+  GitPullRequestIcon,
+  LightbulbIcon,
+  MagnifyingGlassIcon,
+  NotebookIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import {
+  portfolioProject,
+  cordiallProject,
+  ninetyEightCss,
+} from "@/data/projects";
+
+export const metadata = {
+  title: ninetyEightCss.name,
+  description: ninetyEightCss.summary,
+};
+
+<Hero
+  title={ninetyEightCss.name}
+  description="How I contributed to an open-source design system based on Windows 98."
+>
+  <span id="98-css-tags" className="sr-only">
+    Tags for 98.css
+  </span>
+  <TagList labelledBy="98-css-tags" tags={ninetyEightCss.tags} />
+</Hero>
+
+<Chapter title="The project" icon={DesktopTowerIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+98.css is a design system for building interfaces that look like Windows 98. It was created by [Jordan "jdan" Scales](https://github.com/jdan) and frequently references [the 1999 <i>Microsoft Windows User Experience</i> book](https://archive.org/details/microsoftwindows00micr_0). I've had five PRs merged, and I have commit access.
+
+The system relies on just semantic HTML and CSS, without any JavaScript. It includes common elements from Windows 98, such as:
+- Buttons
+- Checkboxes and radio buttons
+- Windows (with title and status bars)
+- Tree and table views
+- and more!
+
+You can see more about 98.css [on GitHub](https://github.com/jdan/98.css) and [its documentation page](https://jdan.github.io/98.css/). You can view [my contributions here](https://github.com/jdan/98.css/pulls?q=is%3Apr+author%3Avtlanglois).
+
+</div>
+
+<Figure
+  src="/images/98css/cover-window.webp"
+  width={1156}
+  height={508}
+  alt="A Windows 98 style dialog titled My First VB4 Program that says Hello, world!, with OK and Cancel buttons"
+>
+  The example window from the 98.css README, made by Jordan Scales.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="My first PR" icon={NumberCircleOneIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+I found 98.css while looking through GitHub for interesting CSS projects. I've always been fascinated by the UIs from my childhood, so knowing there was a recreation of Windows 98 with just CSS was neat!
+
+Additionally, I was just 6 months into my first real software engineering job. At the time, we were discussing moving from Next.js's Pages Router to the App Router. I had no experience with the App Router, so I decided to make [a small web project](https://github.com/vtlanglois/Windows-98-UI-Demos) to try it out before having to use it professionally. I also wanted to have some fun with it, so I decided to pull 98.css into the project.
+
+It made learning the App Router really fun! However, as I was reading the docs, I came across a bug: the `legend` element was using the wrong `font-family`. I did some digging and found that `<legend>` depended on the `.window` selector to get the appropriate font applied to it.
+
+Usually when I find a bug in someone else's product, I can guess what's wrong but can't check. This time the code was open, and I knew the tools. With that, I decided to raise [a PR to fix this issue](https://github.com/jdan/98.css/pull/188) myself.
+
+To my surprise, the maintainer approved it the very same day! He told me my PR "looks fantastic" and thanked me for the write-up. He then gave me commit access, so I could merge my own PRs.
+
+</div>
+
+{/* This image is tall, so it's capped to about the height of the text next to it */}
+<div className="w-full max-w-60 mx-auto">
+
+<Figure
+  src="/images/98css/legend-fix.webp"
+  width={426}
+  height={752}
+  sizes="240px"
+  alt="Two copies of a group box labeled Today's mood with four radio buttons. Labeled Before, the label is in a smooth modern font. Labeled After, it's in the same pixel font as the radio buttons"
+>
+  The `legend` in the docs, before and after my fix. From [my first PR](https://github.com/jdan/98.css/pull/188).
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="My merged contributions" icon={GitMergeIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+After raising my first PR, I kept going. I wanted to fix some open issues and add new features. Four more PRs were approved and merged:
+
+- [Add `class` alts for `aria-labels`](https://github.com/jdan/98.css/pull/189), fixing [issue #91](https://github.com/jdan/98.css/issues/91)
+- [Add `disabled` styling for Maximize title bar buttons](https://github.com/jdan/98.css/pull/190)
+- [Removed `--checkmark-top` to fix multiline checkboxes](https://github.com/jdan/98.css/pull/191), fixing [issue #142](https://github.com/jdan/98.css/issues/142)
+- [Add `default` button outline styling](https://github.com/jdan/98.css/pull/192)
+
+I took on the accessibility fix and the bug fix because they were similar to issues on LillyDirect. At that point, I was getting pretty good at finding CSS issues, so I wanted to use and practice those skills outside of work. Fixing them went pretty well, and I even got a thanks from a maintainer!
+
+For the new features, I saw gaps in the design system that I could fill. Having a `default` button would help mirror how Windows 98 built its UI, and the `disabled` styling would allow for recreating windows that can't be maximized, like Media Player.
+
+</div>
+
+<div className="flex flex-col gap-4">
+
+<Figure
+  src={ninetyEightCss.image.src}
+  width={1600}
+  height={900}
+  alt={ninetyEightCss.image.alt}
+>
+  A collage of my merged contributions to 98.css. Includes title bar buttons (#189), disabled Maximize (#190), and the default button (#192).
+</Figure>
+
+<Figure
+  src="/images/98css/checkbox-before-after.webp"
+  width={1558}
+  height={744}
+  alt="Labeled Before, a checkbox with a two-line label, where the checkmark sits above the box instead of inside it. Labeled The fix, checkboxes next to browser dev tools with the top: 3px rule turned off"
+>
+  A multiline checkbox from [issue #142](https://github.com/jdan/98.css/issues/142), and the rule I removed to fix it. Screenshot of the bug by @metropolis-nostalgia.
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="My open PRs" icon={GitPullRequestIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+I also have two open PRs:
+
+- [Add mixed-value state styling to checkboxes](https://github.com/jdan/98.css/pull/196)
+- [Added optional `::selection` styling for `.window-body` children](https://github.com/jdan/98.css/pull/197)
+
+Like the merged PRs above, these add new features to the design system. I learned about mixed-value states and `::selection` styling outside of 98.css, and figured they'd be good additions. It helped that [Microsoft's 1995 guidelines](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=128) had a mixed-value state too!
+
+They have been open since April 2024 without a review. This is part of how open source works, so I don't mind. Even with commit access, I haven't merged them myself. They're new features, so I want a review first.
+
+</div>
+
+<div className="flex flex-col gap-4">
+
+<Figure
+  src="/images/98css/mixed-checkbox.webp"
+  width={906}
+  height={208}
+  alt="Two checkboxes filled with a checkerboard pattern. The first is labeled This is a mixed-value / indeterminate checkbox, and the second is a greyed out disabled version"
+>
+  Mixed-value checkboxes, from [my open PR](https://github.com/jdan/98.css/pull/196).
+</Figure>
+
+<Figure
+  src="/images/98css/selection-highlight.webp"
+  width={716}
+  height={320}
+  alt="A Windows 98 style window with two lines of text. One is highlighted in dark navy, and the other in the browser's default light blue"
+>
+  Windows 98 text highlighting next to the browser default, from [my open PR](https://github.com/jdan/98.css/pull/197).
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="How I researched" icon={MagnifyingGlassIcon}>
+
+<Card>
+
+Subsection about how I researched my additions and fixes.
+
+{/*
+  Ideas from my PRs. Pick what fits, and write it in your own words.
+
+  Where I looked:
+  - Screenshots of Windows 98 on guidebookgallery.org (#188 for group boxes,
+    #190 for the disabled Maximize button in media apps)
+  - The 1995 Windows guidelines: page 143 for mixed-value checkboxes (#196),
+    and chapter 13 for the highlight colors and the class name (#197). The
+    SVG file names in #196 came from it too
+  - A Hacker News thread about 98.css, for the `default` class name (#192).
+    I used the name people already expected
+
+  Stopping where the evidence stopped:
+  - #190: I couldn't find disabled versions of the other title bar buttons,
+    so I only added Maximize
+  - #191: I couldn't find a multiline checkbox in Windows 98, or get a VM
+    running, so I asked in the PR instead of guessing
+
+  Checking accessibility before adding a style (#197):
+  - MDN warns that custom ::selection styles can hurt accessibility, so I
+    made it an opt-in class instead of the default
+  - Checked the contrast on WebAIM: 18.07:1, which passes AA and AAA
+
+  Finding the cause, not just the symptom:
+  - #188: the legend only got the pixel font inside .window, and fell back
+    to Arial from body everywhere else
+  - #191: turned rules off in dev tools until I found that top: 3px pushed
+    the checkmark out of place. Credit @psyklon-project, who spotted it first
+
+  Learning from review (#189):
+  - jdan asked me to keep aria-label required (button[aria-label].minimize),
+    so I updated the code and the docs
+
+  Possible images: one of the guidebookgallery screenshots, or a page of the
+  1995 book. The checkbox and mixed-value images above could move here too.
+*/}
+
+</Card>
+
+</Chapter>
+
+<Chapter title="How I documented" icon={NotebookIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+Subsection about adding and modifying docs on 98.css, including how I wrote my PR descriptions.
+
+{/*
+  Ideas from my PRs. Pick what fits, and write it in your own words.
+
+  The docs:
+  - Every feature came with a docs example in the existing style: a short
+    sentence, a live demo, and "Show code" (#189, #190, #192, #196, #197)
+  - #192 explains why default buttons exist: they show what Enter will do
+  - #197 warns about accessibility and links to MDN
+
+  My PR descriptions:
+  - I didn't know who was on the project, so I wrote for a stranger
+  - Same layout every time: In this PR, Reasoning, Impact, and Dev Note
+  - Before and after screenshots, and footnotes for sources and credit
+
+  What it led to:
+  - #188: "Looks fantastic - thanks for the write-up," then commit access
+  - #190: "No need for my approval to merge these"
+
+  Working with others in the open:
+  - Kept #190 as a draft so it wouldn't conflict with #189
+  - Asked questions in Dev Notes (#189 about a docs example, #191 about
+    multiline checkboxes in Windows 98)
+  - When jdan asked about using a filter for disabled icons (#190), I
+    suggested making it an issue so someone else could pick it up
+
+  Maybe for What I learned: in #188 I noticed a similar problem with
+  .field-row, but left it out to keep the PR small.
+*/}
+
+</div>
+
+<Figure
+  src="/images/98css/disabled-maximize.webp"
+  width={1600}
+  height={209}
+  alt="A line of docs text, then a blue title bar labeled A Title Bar with Maximize disabled, with a greyed out Maximize button between Minimize and Close"
+>
+  The docs example I wrote for disabled Maximize buttons.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="What I learned" icon={LightbulbIcon}>
+
+<Card>
+
+A list of what I learned from this experience
+
+</Card>
+
+</Chapter>
+
+
+<SimilarProjects>
+
+<ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+  <ImageProjectCard project={portfolioProject} />
+  <ImageProjectCard project={cordiallProject} />
+</ul>
+
+</SimilarProjects>

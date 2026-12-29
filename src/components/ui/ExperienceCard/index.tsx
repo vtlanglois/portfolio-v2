@@ -74,7 +74,7 @@ function ExperienceDetails({ experience }: { experience: ExperienceItem }) {
           weight="duotone"
           aria-hidden
         />
-        {experience.location} •
+        {experience.location}, 
         <TimerIcon className="colored-icon" weight="duotone" aria-hidden />
         {experience.duration}
       </p>
