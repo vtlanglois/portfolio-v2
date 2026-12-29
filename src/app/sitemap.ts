@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: "https://www.vtlanglois.dev/projects/98css",
+      // lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: "https://www.vtlanglois.dev/themes",
       // lastModified: new Date(),
       changeFrequency: "yearly",

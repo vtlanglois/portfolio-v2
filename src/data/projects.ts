@@ -273,6 +273,7 @@ export const contrastColorDemo: ProjectItem = {
 export const ninetyEightCss: ProjectItem = {
   id: "98css",
   name: "98.css Contributions",
+  slug: "98css",
   summary:
     "An open-source design system that recreates the look of Windows 98. I started by fixing bugs, then added new styles like default buttons. Five of my PRs have been merged!",
   tags: [TAGS.html, TAGS.css, TAGS.designSystems, TAGS.documentation],
