@@ -714,6 +714,20 @@ ul.list-disc li:nth-child(2n + 1)::marker {
   color: var(--section-5);
 }
 
+code {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  padding-inline: 0.2em;
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-contrast: more) {
+  code {
+    outline: 1px solid currentColor;
+  }
+}
+
 @media (prefers-color-scheme: dark) or (prefers-contrast: more) {
   ul.list-disc li:nth-child(2n)::marker,
   ul.list-disc li:nth-child(2n + 1)::marker {

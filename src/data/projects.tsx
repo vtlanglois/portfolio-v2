@@ -260,9 +260,18 @@ export const colorInterpolationMethodsDemo: ProjectItem = {
 
 export const contrastColorDemo: ProjectItem = {
   id: "contrast-color",
-  name: "contrast-color() Demo",
-  summary:
-    "A demo of the newly available contrast-color() CSS function, added to Baseline in April 2026. I wanted to see how well it picks readable text colors.",
+  name: (
+    <>
+      <code>contrast-color()</code> Demo
+    </>
+  ),
+  summary: (
+    <>
+      A demo of the newly available <code>contrast-color()</code> CSS function,
+      added to Baseline in April 2026. I wanted to see how well it picks
+      readable text colors.
+    </>
+  ),
   tags: [TAGS.html, TAGS.css, TAGS.javascript],
   externalUrl:
     "https://codepen.io/editor/vtlanglois/pen/019e7f48-b284-70e0-91cc-7fdd0f27faac",

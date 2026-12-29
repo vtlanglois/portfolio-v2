@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import { TagItem } from "./tagTypes";
 
 export interface ProjectItem {
@@ -5,10 +6,16 @@ export interface ProjectItem {
   id: string;
   /** Unique path for the projects details page, if one exists */
   slug?: string;
-  /** Name of the project */
-  name: string;
-  /** Summary of the project */
-  summary: string;
+  /**
+   * Name of the project. Can be JSX.
+   * Keep it a string if the project has a details page, since the page uses it for its metadata.
+   */
+  name: ReactNode;
+  /**
+   * Summary of the project. Can be JSX.
+   * Keep it a string if the project has a details page, since the page uses it for its metadata.
+   */
+  summary: ReactNode;
   /** List of tags associated with the project */
   tags: TagItem[];
   /** External URL for the project, such as GitHub repos, itch.io sources, etc. Only one per card */
