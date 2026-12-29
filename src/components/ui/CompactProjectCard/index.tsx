@@ -1,6 +1,5 @@
 import "./styles.css";
 import {
-  ArrowSquareOutIcon,
   CalendarDotsIcon,
   CaretDownIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -45,7 +44,6 @@ export default function CompactProjectCard({
             className="compact-project__link"
           >
             {name}
-            <ArrowSquareOutIcon aria-hidden />
             <span className="sr-only">(opens in new tab)</span>
           </a>
         </h3>

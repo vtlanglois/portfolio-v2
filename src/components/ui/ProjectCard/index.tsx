@@ -32,14 +32,17 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
         )}
       </h3>
       <p className="text-pretty max-w-prose">{summary}</p>
-      <div className="flex flex-col lg:flex-row items-start justify-between text-end">
+      {/* Same layout as ImageProjectCard, so both kinds of cards line up */}
+      <div
+        className={`flex ${slug ? "flex-col xl:flex-row gap-3" : ""} items-start justify-between`}
+      >
         <div className="inline-flex items-center gap-3">
           <span id={tagsLabelId} className="sr-only">
             Tags for {name}
           </span>
           <TagList labelledBy={tagsLabelId} tags={tags} />
         </div>
-        <div className="inline-flex items-center gap-3">
+        <div className="w-full inline-flex flex-1 gap-3 items-stretch justify-end">
           {slug && (
             <Link
               href={`/projects/${slug}`}

@@ -1,5 +1,4 @@
 import {
-  ArrowSquareOutIcon,
   DiscIcon,
   GearIcon,
   HandPointingIcon,
@@ -41,10 +40,9 @@ export default function About() {
                   href="https://en.wikipedia.org/wiki/Bliss_(photograph)"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline inline-flex items-center-safe"
+                  className="underline"
                 >
                   Bliss
-                  <ArrowSquareOutIcon aria-hidden />
                   <span className="sr-only">(opens in new tab)</span>
                 </a>
                 , became one of the most viewed images in the world. It stuck
@@ -61,10 +59,9 @@ export default function About() {
                   href="https://www.nbcnews.com/now/video/eli-lilly-launches-new-website-to-help-patients-get-weight-loss-drugs-201386053731"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline inline-flex items-center-safe"
+                  className="underline"
                 >
                   NBC News
-                  <ArrowSquareOutIcon aria-hidden />
                   <span className="sr-only">(opens in new tab)</span>
                 </a>
                 . Working on a high-visibility project taught me how to write

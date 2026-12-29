@@ -1,6 +1,5 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
-import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
 import Hero from "./components/ui/Hero";
 import Chapter from "./components/ui/Chapter";
 import Card from "./components/ui/Card";
@@ -45,7 +44,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
           className="underline"
         >
           {children}
-          <ArrowSquareOutIcon className="inline" aria-hidden />
           <span className="sr-only"> (opens in new tab)</span>
         </a>
       ) : (
