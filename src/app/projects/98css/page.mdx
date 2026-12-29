@@ -187,46 +187,58 @@ They have been open since April 2024 without a review. This is part of how open 
 
 <Chapter title="How I researched" icon={MagnifyingGlassIcon}>
 
-<Card>
-
-Subsection about how I researched my additions and fixes.
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
 
 {/*
-  Ideas from my PRs. Pick what fits, and write it in your own words.
-
-  Where I looked:
-  - Screenshots of Windows 98 on guidebookgallery.org (#188 for group boxes,
-    #190 for the disabled Maximize button in media apps)
-  - The 1995 Windows guidelines: page 143 for mixed-value checkboxes (#196),
-    and chapter 13 for the highlight colors and the class name (#197). The
-    SVG file names in #196 came from it too
-  - A Hacker News thread about 98.css, for the `default` class name (#192).
-    I used the name people already expected
-
-  Stopping where the evidence stopped:
-  - #190: I couldn't find disabled versions of the other title bar buttons,
-    so I only added Maximize
-  - #191: I couldn't find a multiline checkbox in Windows 98, or get a VM
-    running, so I asked in the PR instead of guessing
-
-  Checking accessibility before adding a style (#197):
-  - MDN warns that custom ::selection styles can hurt accessibility, so I
-    made it an opt-in class instead of the default
-  - Checked the contrast on WebAIM: 18.07:1, which passes AA and AAA
-
-  Finding the cause, not just the symptom:
-  - #188: the legend only got the pixel font inside .window, and fell back
-    to Arial from body everywhere else
-  - #191: turned rules off in dev tools until I found that top: 3px pushed
-    the checkmark out of place. Credit @psyklon-project, who spotted it first
-
-  Learning from review (#189):
-  - jdan asked me to keep aria-label required (button[aria-label].minimize),
-    so I updated the code and the docs
-
-  Possible images: one of the guidebookgallery screenshots, or a page of the
-  1995 book. The checkbox and mixed-value images above could move here too.
+  Ideas not used yet:
+  - The SVG file names in #196 also came from the 1995 guidelines
+  - Credit @psyklon-project, who first found the multiline checkbox fix
+    (#191), if the bug fix comes up anywhere on the page
 */}
+
+<div className="flex flex-col gap-3">
+
+98.css closely follows Windows 98's UI. I didn't want to invent anything that didn't exist in the OS. To help with this, I pulled from the following sources: 
+
+- **Screenshots**: I referenced screenshots of Windows 98 on [guidebookgallery.org](https://guidebookgallery.org/screenshots/win98/). I got the `<legend>` fix and the disabled Maximize button from here.
+- **Official guidelines**: I found an online copy of [the 1995 Windows Interface Guidelines](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf). The [mixed-value state for checkboxes](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=128) and the [highlight colors and name](https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/Microsoft_WindowsGuidelines.pdf#page=306) were sampled from here. Windows 98 carried plenty of interface elements from Windows 95, so it worked out as a reference.
+- **Discussions about 98.css**: I looked for conversations about the library, to see if users had put suggestions there. This is where I found a [Hacker News thread about 98.css](https://news.ycombinator.com/item?id=33310554) mention the `default` button. Seeing user interest led me to include this button variation.
+
+Concrete evidence of a feature in Windows 98 drove how far the feature went. For example, I couldn't find evidence of disabled title bar buttons other than Maximize, so only Maximize got `disabled` support. Also, I couldn't find a multiline checkbox in the OS, so I couldn't confirm how they fix should look.
+
+I could have spun up a virtual machine to check, but I didn't have the time or technical understanding to do so. Instead, I asked in the PR if anyone knew.
+
+</div>
+
+<Figure
+  src="/images/98css/cd-player.webp"
+  width={912}
+  height={612}
+  alt="The Windows 98 CD Player, showing track 5 at 01:18. In its title bar, the Minimize and Close buttons are active, but the Maximize button is greyed out"
+>
+  CD Player in Windows 98, with its Maximize button disabled. Screenshot from [GUIdebook](https://guidebookgallery.org/screenshots/win98/).
+</Figure>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+Also, I didn't want to impact user accessibility or change the UI drastically for consumers. This drove how I implemented the highlight feature. 98.css didn't ship with this styling, so apps already using 98.css relied on browser defaults or custom highlighting. So I made the highlight opt-in via a class. Developers would choose if they wanted their screens to use the highlight or not.
+
+Additionally per [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection#accessibility_concerns), `::selection` styling shouldn't be overridden for purely aesthetic reasons. Users can customize highlight styling to work for them. But if it is overridden, it should still meet the contrast ratio between the text and the highlight's background colors. So along with making it opt-in, I made sure the ratio would pass. Thankfully, the text and highlight surpassed WCAG AA and AAA requirements with a [ratio of 18.07:1](https://webaim.org/resources/contrastchecker/?fcolor=FFFFFF&bcolor=00005E).
+
+</div>
+
+<Figure
+  src="/images/98css/guidelines-highlighting.webp"
+  width={1445}
+  height={870}
+  alt="A page titled Selection Appearance, with a section on highlighting. Below it, a French horn picture with selection handles around it, and a caption highlighted in white text on dark blue"
+>
+  The highlighting section of _The Windows Interface Guidelines_, which I used for the colors and the class name. From Microsoft's preliminary release, February 1995, page 325.
+</Figure>
 
 </Card>
 
@@ -238,38 +250,20 @@ Subsection about how I researched my additions and fixes.
 
 <div className="flex flex-col gap-3">
 
-Subsection about adding and modifying docs on 98.css, including how I wrote my PR descriptions.
+Adding features to 98.css also meant documenting them for users. The docs were pretty simple but effective, so I followed the existing style. Each feature got a short sentence, a live demo, and a code snippet. When needed, I added more information. This included an explanation for why default buttons exist and a warning about custom highlighting and accessibility.
 
-{/*
-  Ideas from my PRs. Pick what fits, and write it in your own words.
+Alongside user-facing documentation, I also had to explain my PRs to the maintainers. I didn't know any of them, so I wrote in more detail on purpose. My PRs included the following sections when needed:
+- **In this PR**, a short summary of the PR.
+- **Reasoning** for the feature.
+- **Impact** of the feature.
+- **Dev Notes**, for my own thoughts or questions.
 
-  The docs:
-  - Every feature came with a docs example in the existing style: a short
-    sentence, a live demo, and "Show code" (#189, #190, #192, #196, #197)
-  - #192 explains why default buttons exist: they show what Enter will do
-  - #197 warns about accessibility and links to MDN
-
-  My PR descriptions:
-  - I didn't know who was on the project, so I wrote for a stranger
-  - Same layout every time: In this PR, Reasoning, Impact, and Dev Note
-  - Before and after screenshots, and footnotes for sources and credit
-
-  What it led to:
-  - #188: "Looks fantastic - thanks for the write-up," then commit access
-  - #190: "No need for my approval to merge these"
-
-  Working with others in the open:
-  - Kept #190 as a draft so it wouldn't conflict with #189
-  - Asked questions in Dev Notes (#189 about a docs example, #191 about
-    multiline checkboxes in Windows 98)
-  - When jdan asked about using a filter for disabled icons (#190), I
-    suggested making it an issue so someone else could pick it up
-
-  Maybe for What I learned: in #188 I noticed a similar problem with
-  .field-row, but left it out to keep the PR small.
-*/}
+For most PRs, I included screenshots of the feature. For bug fixes, before and after images quickly showed the fix. I included footnotes for sources and made sure to credit people who'd found a fix before me.
 
 </div>
+
+{/* Same order as the text: the docs, then the PR description */}
+<div className="flex flex-col gap-4">
 
 <Figure
   src="/images/98css/disabled-maximize.webp"
@@ -280,15 +274,31 @@ Subsection about adding and modifying docs on 98.css, including how I wrote my P
   The docs example I wrote for disabled Maximize buttons.
 </Figure>
 
+<Figure
+  src="/images/98css/pr-description.webp"
+  width={1600}
+  height={781}
+  alt="A GitHub pull request description in dark mode, with headings for In this PR, Impact, and Dev Note. It says the change lets title bar buttons use labels in other languages, such as Schließen for Close"
+>
+  The description for [my PR adding `class` alternatives](https://github.com/jdan/98.css/pull/189), which fixed issue #91.
+</Figure>
+
+</div>
+
 </Card>
 
 </Chapter>
 
 <Chapter title="What I learned" icon={LightbulbIcon}>
 
-<Card>
+<Card className="flex flex-col gap-4">
 
-A list of what I learned from this experience
+- **The benefits of open source.** It was cool to see how something worked internally and fix issues myself. It was cooler to contribute my own ideas!
+- **How to research for new features.** I sought out references and proof of features, which then inspired additional features. I also learned that checking user feedback from GitHub issues and outside discussions, like Hacker News, help prioritize what needs to be addressed and what users want out of a product.
+- **How to document features for users and maintainers.** You can build a neat feature, but if no one knows how to use it or that it _exists_ then they won't use it. Providing simple but effective docs with examples helps with this. Including information to maintainers helps with their decision making and can serve as proof of quality. I even got a thank you for my write-ups!
+- **Keep PRs small.** Each PR had one fix or one feature, so reviews stayed focused and one PR never held up another. In my first PR, I noticed a similar problem with `.field-row`, but left it out to keep the PR focused.
+
+I've carried these lessons into my job. When I build features, I include interactive demos and examples for users to reference. I check new UIs for accessibility issues, and work with designers to fix them. I also keep my PRs small and focused, so other developers rarely have to review a thousand-line PR.
 
 </Card>
 
