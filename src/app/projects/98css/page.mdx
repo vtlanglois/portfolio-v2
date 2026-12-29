@@ -1,16 +1,17 @@
 import {
-  DesktopTowerIcon,
+  CursorClickIcon,
   NumberCircleOneIcon,
-  GitMergeIcon,
   GitPullRequestIcon,
   LightbulbIcon,
-  MagnifyingGlassIcon,
-  NotebookIcon,
+  FileMagnifyingGlassIcon,
+  NoteIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import {
   portfolioProject,
-  cordiallProject,
+  flockOfCatsProject,
   ninetyEightCss,
+  contrastColorDemo,
+  windows98UIDemosProject
 } from "@/data/projects";
 
 export const metadata = {
@@ -28,7 +29,7 @@ export const metadata = {
   <TagList labelledBy="98-css-tags" tags={ninetyEightCss.tags} />
 </Hero>
 
-<Chapter title="The project" icon={DesktopTowerIcon}>
+<Chapter title="The project" icon={CursorClickIcon}>
 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
@@ -97,7 +98,7 @@ To my surprise, the maintainer approved it the very same day! He told me my PR "
 
 </Chapter>
 
-<Chapter title="My merged contributions" icon={GitMergeIcon}>
+<Chapter title="My other PRs" icon={GitPullRequestIcon}>
 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
@@ -127,22 +128,9 @@ For the new features, I saw gaps in the design system that I could fill. Having 
   A collage of my merged contributions to 98.css. Includes title bar buttons (#189), disabled Maximize (#190), and the default button (#192).
 </Figure>
 
-<Figure
-  src="/images/98css/checkbox-before-after.webp"
-  width={1558}
-  height={744}
-  alt="Labeled Before, a checkbox with a two-line label, where the checkmark sits above the box instead of inside it. Labeled The fix, checkboxes next to browser dev tools with the top: 3px rule turned off"
->
-  A multiline checkbox from [issue #142](https://github.com/jdan/98.css/issues/142), and the rule I removed to fix it. Screenshot of the bug by @metropolis-nostalgia.
-</Figure>
-
 </div>
 
 </Card>
-
-</Chapter>
-
-<Chapter title="My open PRs" icon={GitPullRequestIcon}>
 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
@@ -185,7 +173,7 @@ They have been open since April 2024 without a review. This is part of how open 
 
 </Chapter>
 
-<Chapter title="How I researched" icon={MagnifyingGlassIcon}>
+<Chapter title="How I researched" icon={FileMagnifyingGlassIcon}>
 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
@@ -244,7 +232,7 @@ Additionally per [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Referenc
 
 </Chapter>
 
-<Chapter title="How I documented" icon={NotebookIcon}>
+<Chapter title="How I documented" icon={NoteIcon}>
 
 <Card className="grid lg:grid-cols-2 gap-4 items-start">
 
@@ -309,7 +297,12 @@ I've carried these lessons into my job. When I build features, I include interac
 
 <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
   <ImageProjectCard project={portfolioProject} />
-  <ImageProjectCard project={cordiallProject} />
+  <ImageProjectCard project={flockOfCatsProject} />
+</ul>
+
+<ul className="grid gap-1 list-none p-0">
+  <CompactProjectCard project={contrastColorDemo} />
+  <CompactProjectCard project={windows98UIDemosProject} />
 </ul>
 
 </SimilarProjects>
