@@ -1,0 +1,140 @@
+import {
+  GameControllerIcon,
+  ShapesIcon,
+  ClipboardTextIcon,
+  LightbulbIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import {
+  cordiallProject,
+  flockOfCatsProject,
+  ninetyEightCss,
+} from "@/data/projects";
+
+export const metadata = {
+  title: cordiallProject.name,
+  description: cordiallProject.summary,
+};
+
+<Hero
+  title={cordiallProject.name}
+  description="A prototype for finding games by their accessibility settings, made for a design class in 2022."
+>
+  <span id="cordiall-tags" className="sr-only">
+    Tags for {cordiallProject.name}
+  </span>
+  <TagList labelledBy="cordiall-tags" tags={cordiallProject.tags} />
+</Hero>
+
+<Chapter title="The project" icon={GameControllerIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+Cordiall.gg was a prototype for a site that helps disabled players find games with the settings they need. I made it with three classmates in spring 2022, for I246, a design class at Indiana University.
+
+In our interviews, almost everyone said the right settings make a big difference in how they play. But there wasn't one place to find out which games had which settings.
+
+I led our Figma design, and ran our interviews and usability tests. You can try [the prototype on Figma](https://www.figma.com/proto/uVlfoTeBxFI4tFz5kgeZWA/ID%26C-Prototype?node-id=18%3A17&scaling=scale-down&page-id=0%3A1&starting-point-node-id=18%3A17).
+
+</div>
+
+<Figure
+  src={cordiallProject.image.src}
+  width={1600}
+  height={900}
+  alt={cordiallProject.image.alt}
+>
+  The search page, filtered by accessibility tags. The game covers belong to their publishers.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Three concepts" icon={ShapesIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+We started with three concepts, each with a different way to find games:
+
+1. **Accessibility first:** voice search, and a stack of cards like Tinder. It showed one game at a time, so you weren't flooded with results.
+2. **Tags:** every setting got a tag, like subtitles or colorblind filters. You could look up a game to see its settings, or pick settings to find games.
+3. **Tags, plus a home page:** popular games and settings on the home page, and blue and orange colors instead of red and green, so colorblind players could tell them apart.
+
+For the prototype, we kept the swipe cards from the first concept, the tag search from the second, and the home page and colors from the third.
+
+Classmates also thought our concepts looked like a game store, so we toned down the links to buy games. We wanted it to feel more like a wiki.
+
+The tags concept was mine. I based it on how [itch.io](https://itch.io/games) tags its games, like Horror or 1-bit. itch.io even lets you filter for games with subtitles, so tagging accessibility settings felt like a natural next step.
+
+</div>
+
+<Figure
+  src="/images/cordiall/browse-view.webp"
+  width={1600}
+  height={1053}
+  alt="A wireframe of a game card with a media gallery on the left, and a title, three accessibility tags, a description, and a View Game Details button on the right. Below it are an orange X button and a blue check button"
+>
+  The Browse View, from the first concept. You liked a game with the check, or skipped it with the X.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Testing it" icon={ClipboardTextIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+We ran two usability tests, and two of my teammates did heuristic evaluations. The tests didn't go perfectly. One button in the prototype was set to "On Drag" instead of "On Tap", so testers couldn't reach the search page. I had to fix it during the test.
+
+Here's what we found:
+
+- **The home page buttons were confusing.** People didn't know where each one went. "Search Tags" didn't mean much if you didn't know what a tag was.
+- **"Settings" meant the wrong thing.** The tab searched games by their settings, but people expected the site's own settings, like dark mode.
+- **People went straight to the search bar,** which didn't work in the prototype.
+
+Since most of these problems were on the home page, the site made a confusing first impression. We decided to redesign the home page, and rename the buttons. For example, "Browse View" would become "Discovery Queue", the name Steam uses for a similar feature.
+
+</div>
+
+<Figure
+  src="/images/cordiall/home-page.webp"
+  width={1180}
+  height={700}
+  alt="A wireframe home page with the Cordiall.gg logo, a search bar, a microphone button for voice search, and three buttons: Browse View, Filter Search, and Search Tags"
+>
+  The home page we tested. Its three buttons caused the most confusion.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="What I learned" icon={LightbulbIcon}>
+
+<Card className="flex flex-col gap-4">
+
+- **Design for your users, not yourself**: It's more important that users understand how something works than its creators. If you build an app that works for you but no one else, you made an app for one person.
+- **Home pages are important**: A home page is the first impression, so problems there cost the most.
+- **Use familiar terms**: Using terms people know, like Steam's Discovery Queue, helps with understanding what something does.
+
+This project also introduced me to Figma. This software ended up being pretty important as a full-stack engineer, so being able to effortlessly navigate and use the tool helped me build better applications for Lilly. It also helped me focus on making sure UIs were usable by real users first, not just people within the company.
+
+</Card>
+
+</Chapter>
+
+<SimilarProjects>
+
+<ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+  <ImageProjectCard project={flockOfCatsProject} />
+  <ImageProjectCard project={ninetyEightCss} />
+</ul>
+
+</SimilarProjects>

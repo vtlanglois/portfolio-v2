@@ -167,6 +167,7 @@ export const pybotProject: ProjectItem = {
 
 export const cordiallProject: ProjectItem = {
   id: "cordiall-gg",
+  slug: "cordiall",
   name: "Cordiall.gg",
   summary:
     "A prototype for a site that helps disabled gamers find games with the settings they need. I led our team of four on the Figma design and ran interviews and usability tests.",
