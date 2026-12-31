@@ -306,6 +306,19 @@ Once I added an [AGENTS.md](https://github.com/vtlanglois/portfolio-v2/blob/main
 > - Misc: any theme that is not based on the above.
 >
 > For now, do not add new production themes without explicit direction.
+> 
+> ...
+>
+> ### User preferences
+> 
+> The website should respect the user's preferences for how > they want to experience the website. This includes:
+>
+> - Allowing users to reduce or turn off motion or animations.
+> - Allowing users to reduce transparency.
+> - Allowing users to increase contrast.
+> - Allowing users to view the site within a wide range of viewports.
+>
+> Additionally, all themes have a dark mode equivalent. Sometimes a different approach is needed in light mode compared to dark mode. All the above should work in both light and dark modes.
 
 I also asked the agents to come up with themes based on the available theme set. This led to the Galaxy theme. They also came up with plenty of themes that didn't make much sense or look as good. For example, they proposed a Sepia theme. Once it was generated, it was clear the colors looked really bad. They also suggested themes like Watermelon and Island. From their descriptions, it was clear they'd be messy or a copy of an existing theme, so I didn't have them generated. It wasn't worth the time, tokens, and mental effort to review them.
 
@@ -386,9 +399,13 @@ I still prefer working with designers, though. Working with real people keeps my
 
 <Card className="flex flex-col gap-3">
 
-This was a chance to learn, not to hand my development off to a bot. I read what the agents made, changed what didn't work, and built the accessibility parts myself so I'd understand them.
+One feature often led to the next problem to solve. For example, when I added tags I knew I needed them to be colored. Thankfully, each theme already had colors available that look good next to each other. This helped decide how the tags would look. I also had to figure out how to handle section colors once you went beyond six sections. This led to a style loop where theme colors repeat.
 
-{/* TODO (Vince) */}
+It also led to some "happy accidents". Since the theming is controlled by a `data-*` attribute, it's possible to set components to specific themes. This helped when building components meant to demo the themes on site. I could also hide easter eggs in the themes. The Blocks theme turns most rounded elements into squares, and Arctic's dark mode hides an aurora in the sky.
+
+This was a chance to learn, not to hand my development off to an agent. I read what the agents made, changed what didn't work, decided when to guide agents versus fix manually, and built the accessibility parts myself so I'd understand them.
+
+Building the increased contrast support myself taught me how contrast works. That helped me propose it for our applications at work.
 
 </Card>
 
