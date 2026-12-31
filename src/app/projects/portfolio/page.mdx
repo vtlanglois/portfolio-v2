@@ -40,6 +40,7 @@ This is the fourth version of my portfolio. It's inspired by Frutiger Aero, 2000
 Each page is a set of rolling hills, and each section is a hill further down. Changing the colors turns the hills into something else, such as waves, sand dunes, or lava.
 
 This page focuses on the theming system, mainly:
+
 - How the themes are built.
 - How they follow your device's settings for light and dark mode, motion, transparency, and contrast.
 - How I used agentic tools along the way.
@@ -63,27 +64,30 @@ You can view [the code for my portfolio on GitHub](https://github.com/vtlanglois
 
 <Chapter title="Inspiration" icon={MountainsIcon}>
 
-<Card className="grid lg:grid-cols-[1fr_20rem] gap-4 items-start">
+<Card className="grid lg:grid-cols-[1fr_24rem] gap-4 items-start">
 
 <div className="flex flex-col gap-3">
 
 The idea for my portfolio's theming came from two sources:
+
 1. Nostalgia for old OSes and websites from my childhood. I remember how much those UIs felt like the _future_. I loved the contrast between technology and nature. The fun colors were neat too!
 2. My last three portfolios had a blue or white background. They were also very simple. Nothing wrong with that, but by the third one I wanted a change, and a **challenge**.
 
 Also, my previous portfolio was built in summer 2025. By spring 2026, agentic coding tools like Claude Code had gotten a lot better. I wanted to experiment outside of work with these tools. Plus, I had significantly grown as a software engineer since then, and I wanted my portfolio to show it.
+
 </div>
 
-<div className="w-full max-w-80 mx-auto lg:mx-0">
+<div className="w-full max-w-96 mx-auto lg:mx-0">
 
 <Figure
   src="/images/portfolio/bliss.webp"
   width={365}
   height={274}
-  sizes="320px"
+  sizes="384px"
   alt="A bright green rolling hill under a blue sky with white clouds"
 >
-  [Bliss](https://en.wikipedia.org/wiki/Bliss_(image)), the default Windows XP wallpaper. Photo by Charles O'Rear, owned by Microsoft.
+  [Bliss](https://en.wikipedia.org/wiki/Bliss_(image)), the default Windows XP
+  wallpaper. Photo by Charles O'Rear, owned by Microsoft.
 </Figure>
 
 </div>
@@ -131,6 +135,7 @@ That led me to a background of rolling hills, inspired by nature and Frutiger Ae
 - **A unique look without hurting accessibility:** black text on a blue background is hard to read. Since the text sits on cards, the background can be whatever it wants and the text still passes contrast checks. The rounded cards fit the Frutiger Aero look, too!
 
 For building the theming feature and design, I used agentic tools for the following:
+
 1. Generating `<svg>` elements for the hills.
 2. Creating color palettes based on sample photos and descriptions.
 3. Checking that each palette had everything it needed, like dark mode and increased contrast colors.
@@ -148,7 +153,10 @@ I set the technical direction, and either built things myself or guided the tool
   sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, 320px"
   alt="A narrow sandstone canyon with mossy walls and a shallow stream, under a canopy of tall trees"
 >
-  [Turkey Run State Park](https://en.wikipedia.org/wiki/Turkey_Run_State_Park) in Indiana, from my mood board for the site. I love its mossy greens and browns, and how misty and ancient it feels compared to the rest of the state. It inspired the Misty theme, too! Photo by myself.
+  [Turkey Run State Park](https://en.wikipedia.org/wiki/Turkey_Run_State_Park)
+  in Indiana, from my mood board for the site. I love its mossy greens and
+  browns, and how misty and ancient it feels compared to the rest of the state.
+  It inspired the Misty theme, too! Photo by myself.
 </Figure>
 
 <Figure
@@ -158,7 +166,10 @@ I set the technical direction, and either built things myself or guided the tool
   sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, 320px"
   alt="A large, rounded green hill across a wide bay under a clear blue sky, with a small sailboat on the water"
 >
-  [Angel Island](https://en.wikipedia.org/wiki/Angel_Island_(California)), seen from San Francisco, also from my mood board. That big, round hill is pretty much Bliss, and the sky fades from deep blue to light blue, just like the site's sky! Photo by myself, cropped to match.
+  [Angel Island](https://en.wikipedia.org/wiki/Angel_Island_(California)), seen
+  from San Francisco, also from my mood board. That big, round hill is pretty
+  much Bliss, and the sky fades from deep blue to light blue, just like the
+  site's sky! Photo by myself, cropped to match.
 </Figure>
 
 </div>
@@ -176,6 +187,7 @@ I set the technical direction, and either built things myself or guided the tool
 I decided to go with a data-driven theming system. This was based on my previous experience with my Unity project, [Flock of Cats](/projects/flock-of-cats), and my experience with a similar system at Lilly.
 
 The full system depended on five parts:
+
 1. **CSS:**
    - All themeable styles are stored in CSS variables, such as `--background` and `--ui-action-next-color`, at the root level. This serves as a generic "bucket" for themes to go into.
    - Any selector or element can refer to these variables and get the theme values applied. I chose this to abstract the theming from the code itself.
@@ -183,8 +195,10 @@ The full system depended on five parts:
 2. **HTML:** A `data-theme` attribute on the `<html>` element sets the active theme. I picked this so that one single attribute controls the styling, rather than many systems.
 </div>
 
-
-<ThemeGrid themes={THEMES} />
+<figure className="flex flex-col gap-2">
+  <ThemeGrid themes={THEMES} />
+  <figcaption className="text-sm text-pretty">Current themes on the site. [Learn more about the themes here!](/themes)</figcaption>
+</figure>
 
 </Card>
 
@@ -205,6 +219,7 @@ Then, to pick and remember a theme:
 5. **URL:** On a theme change, a `?theme=` query param is appended to the URL. This lets me and others share the portfolio with a _specific_ theme selected.
 
 This approach allowed for the following:
+
 1. Any selector, element, or component can use the CSS variables without directly knowing about the system. An `<svg>` can use `var(--hill-far)` and get the current theme's color.
 2. Sharing a link to a theme made it easy to get feedback.
 3. Adding a theme only takes one CSS block and a string.
@@ -218,12 +233,15 @@ This approach allowed for the following:
 <div className="flex flex-col gap-3">
 
 ### Error handling
+
 To handle errors, the site falls back to the Bliss theme.
+
 - If a theme doesn't set a CSS variable, the theme uses `:root`'s colors. These colors are also Bliss's colors.
 - If `data-theme`'s value is an unknown theme or outright missing, Bliss's colors get used.
 - If the URL has an unknown theme, the site uses your saved theme, or Bliss if there isn't one.
 
 ### Edge cases
+
 A browser can block storage, including when in private modes. To prevent this from crashing the site, the `localStorage` check is wrapped in a `try`/`catch`. Then the site falls back to the URL's theme, or Bliss.
 
 Not all the themes produce colors that work across the app. For example, some text colors can be hard to read on some gradients or hill colors. For these, I used `contrast-color()` to have elements pick white or black text.
@@ -233,6 +251,7 @@ Icon colors could also look bad based on the background hill behind it. For this
 ### Maintenance
 
 This approach was refactored and extended over time. This included:
+
 1. Converting `<ThemeSelector>` and other UI elements to use CSS variables for further theming. Used when adding Console and Kinetic themes, which are based on video game consoles, their controllers, and their UI.
 2. Switching dark mode support from `@media (prefers-color-scheme)` to `color-scheme` + `light-dark()`. This reduced the total lines of code for the dark mode in half. I simply didn't know this existed 😅
 
@@ -248,21 +267,126 @@ This approach was refactored and extended over time. This included:
 
 <div className="flex flex-col gap-3">
 
+### What the agents made
+
+I used LLMs and coding agents to draw the hill SVGs and draft the color palettes. These included [Claude Code](https://claude.com/claude-code) with Opus 5.5, Claude Desktop with Sonnet 4.6, and [VS Code's agents](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) (OpenAI Luna and MAI Code 2 Flash). I did this because I wanted many themes, but making one by hand took weeks on my last portfolio ([see the git history](https://github.com/vtlanglois/portfolio-website/commits/main/?since=2025-06-04&until=2025-06-21)).
+
+For the hills, the first pass wasn't ideal. All the hills were the same shape and direction, which looked unnatural and plastic-y. Using the agents, I refined them so they varied in shape and direction.
+
+I decided when to keep using the agents to fix their mistakes, and when to step in and fix things myself.
+
 </div>
 
 <div className="flex flex-col gap-3">
-<OldHillsFigure>
-  The original hills
-</OldHillsFigure>
-<ThemeGrid themes={["rainbow", "pink", "cmyk", "neon", "bubblegum"]} />
+
+<HillsFigure hills="old" label="Before" alt="Three layered green hills under a blue sky, all rising and dipping in the same places" />
+
+<HillsFigure hills="current" label="After" alt="Three layered green hills under a blue sky, each with its own shape. The far hill peaks on the right, and the near hill rises on the left">
+  The site's first hills, and the ones on the home page now. Both use the Bliss colors.
+</HillsFigure>
+
 </div>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### How I directed them
+
+For each theme, I gave the agents a description and/or an image to reference. For Blocks, I gave them images of LEGOs and described it as plastic and bright. For Dunes, I gave them a reference image of the Indiana Dunes.
+
+Once I added an [AGENTS.md](https://github.com/vtlanglois/portfolio-v2/blob/main/AGENTS.md) file, I wrote the theme rules down there, so the agents had the same ones to follow:
+
+> There are three categories of themes:
+>
+> - Nature: based on natural parts of the world, from green hills to blue oceans, all the way to space itself!
+> - Internet: based on online aesthetics, particularly those from 2000s to mid-2010s.
+> - Misc: any theme that is not based on the above.
+>
+> For now, do not add new production themes without explicit direction.
+
+I also asked the agents to come up with themes based on the available theme set. This led to the Galaxy theme. They also came up with plenty of themes that didn't make much sense or look as good. For example, they proposed a Sepia theme. Once it was generated, it was clear the colors looked really bad. They also suggested themes like Watermelon and Island. From their descriptions, it was clear they'd be messy or a copy of an existing theme, so I didn't have them generated. It wasn't worth the time, tokens, and mental effort to review them.
+
+</div>
+
+<div className="grid grid-cols-2 gap-3">
+
+<Figure
+  src="/images/portfolio/lego-reference.webp"
+  width={1600}
+  height={1067}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
+  alt="A pile of red, yellow, green, blue, and orange LEGO bricks"
+>
+  A pile of LEGO bricks, like the references I used for Blocks. I don't have the originals anymore. Photo by [Alan Chia](https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped.
+</Figure>
+
+<Figure
+  src="/images/portfolio/dunes-reference.webp"
+  width={1600}
+  height={1067}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
+  alt="A tall, bare sand dune under a bright blue sky, with a dead tree on top and green trees at the edges"
+>
+  Mount Baldy at Indiana Dunes National Park, like the reference I used for Dunes. Photo by [rboed](https://commons.wikimedia.org/wiki/File:Mount_Baldy,_Indiana_Dunes_National_Park.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped.
+</Figure>
+
+<div className="col-span-2">
+
+<HillsFigure
+  theme="sepia"
+  alt="Three layered hills in faded browns and tans under a pale, yellowed sky"
+>
+  A recreation of the Sepia theme. The browns didn't look very good.
+</HillsFigure>
+
+</div>
+
+</div>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### Checking the work
+
+All themes got feedback from people. I didn't want to assume the agents' themes were "good" by default, or that my themes were as good as I thought. I wanted real people to decide if a theme was good and worth including. This led to Sunset moving up to the second theme, Y2K getting renamed to Kinetic since the old name wasn't clear, and toned-down dark mode colors. Multiple themes got cut too for being too similar to other themes or not looking as good as hoped.
+
+I did the cards and layout without LLM help, since I've gotten pretty good at that over the years. I also built increased contrast, motion, and transparency support by hand, so I'd learn how to implement them and could guide agents on them in the future.
+
+I still prefer working with designers, though. Working with real people keeps my assumptions from turning into bad designs, and a trained designer will always be better at this than me. Since this is a personal site, I didn't have one to work with, so using agents made sense.
+
+</div>
+
+<div className="flex flex-col gap-4">
+
+<HillsFigure
+  theme="pink"
+  alt="Three layered hills in faded browns and tans under a pale, yellowed sky"
+>
+  An example of the pink theme on the hills. It looked a lot like Bubblegum, Neopolitan, and Vaporwave without adding anything.
+</HillsFigure>
+
+<figure className="flex flex-col gap-2">
+  <ThemeGrid themes={["rainbow", "pink", "cmyk", "neon", "bubblegum"]} />
+  <figcaption className="text-sm text-pretty">Themes that got cut: Rainbow, Pink, CMYK, Neon, and Bubblegum.</figcaption>
+</figure>
+
+</div>
+
 </Card>
 
 </Chapter>
 
 <Chapter title="What I learned" icon={LightbulbIcon}>
 
-<Card>
+<Card className="flex flex-col gap-3">
+
+This was a chance to learn, not to hand my development off to a bot. I read what the agents made, changed what didn't work, and built the accessibility parts myself so I'd understand them.
 
 {/* TODO (Vince) */}
 

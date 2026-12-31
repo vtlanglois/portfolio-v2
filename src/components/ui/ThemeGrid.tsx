@@ -5,7 +5,7 @@ export default function ThemeGrid({themes}: {
 }) {
   return <div className="grid grid-cols-3 lg:grid-cols-5 gap-1">
     {themes.map((theme) => {
-      return <ThemeCircle theme={theme} />
+      return <ThemeCircle key={theme} theme={theme} />
     })}
   </div>
 }

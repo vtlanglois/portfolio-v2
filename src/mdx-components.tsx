@@ -9,7 +9,7 @@ import CompactProjectCard from "./components/ui/CompactProjectCard";
 import Figure from "./components/ui/Figure";
 import SimilarProjects from "./components/ui/SimilarProjects";
 import TagList from "./components/ui/TagList";
-import OldHillsFigure from "./components/ui/OldHillsFigure";
+import HillsFigure from "./components/ui/HillsFigure";
 import ThemeGrid from "./components/ui/ThemeGrid";
 
 /** Styles for Markdown elements in `.mdx` files */
@@ -25,7 +25,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Figure,
     SimilarProjects,
     TagList,
-    OldHillsFigure,
+    HillsFigure,
     ThemeGrid,
     h2: ({ children }) => <h2 className="text-2xl font-bold">{children}</h2>,
     h3: ({ children }) => (

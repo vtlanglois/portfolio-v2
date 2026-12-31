@@ -88,3 +88,24 @@
   --section-5: light-dark(#2890c8, #041018);
   --section-6: light-dark(#186898, #020c10);
 }
+
+/*
+  Sepia: my recreation, not the real one. An agent suggested and generated
+  a Sepia theme, but it was never committed, so these colors are a guess at
+  what it could have looked like.
+*/
+[data-theme="sepia"]:not(:root) {
+  --sky-top: light-dark(#c9a97a, #1c150d);
+  --sky-bottom: light-dark(#ead7b4, #2c2216);
+  --hill-far: light-dark(#b8945f, #3d2f1e);
+  --hill-mid: light-dark(#93703f, #4e3a22);
+  --hill-near: light-dark(#6b4c2a, #604527);
+  --footer: light-dark(#3e2a16, #0e0a06);
+  --card-bg: light-dark(rgba(250, 240, 222, 0.8), rgba(28, 21, 13, 0.5));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#5c4024, #4e3820);
+  --section-3: light-dark(#4d351e, #3e2c19);
+  --section-4: light-dark(#3e2a17, #2f2113);
+  --section-5: light-dark(#2f2011, #21170d);
+  --section-6: light-dark(#21160b, #140e08);
+}

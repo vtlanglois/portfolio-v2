@@ -722,6 +722,13 @@ code {
   box-decoration-break: clone;
 }
 
+blockquote {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  padding-left: 1rem;
+  border-color: color-mix(in srgb, currentColor 11%, transparent);
+  border-left: solid;
+}
+
 @media (prefers-contrast: more) {
   code {
     outline: 1px solid currentColor;
