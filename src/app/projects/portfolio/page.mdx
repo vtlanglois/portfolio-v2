@@ -12,6 +12,7 @@ import {
   flockOfCatsProject,
 } from "@/data/projects";
 import "./cut-themes.css";
+import { THEMES } from "@/constants";
 
 export const metadata = {
   title: portfolioProject.name,
@@ -134,7 +135,7 @@ For building the theming feature and design, I used agentic tools for the follow
 2. Creating color palettes based on sample photos and descriptions.
 3. Checking that each palette had everything it needed, like dark mode and increased contrast colors.
 
-I set the technical direction, and either built things myself or guided the tools. See [below](#Approach) and [the agentic development section](#agentic-development) for more info.
+I set the technical direction, and either built things myself or guided the tools. See [below](#approach) and [the agentic development section](#agentic-development) for more info.
 
 </div>
 
@@ -181,6 +182,9 @@ The full system depended on five parts:
    - Styling respects user preferences. When the user prefers increased contrast, all cards and layered UI elements get a high contrast border. Transparency effects are removed when users prefer reduced transparency.
 2. **HTML:** A `data-theme` attribute on the `<html>` element sets the active theme. I picked this so that one single attribute controls the styling, rather than many systems.
 </div>
+
+
+<ThemeGrid themes={THEMES} />
 
 </Card>
 
@@ -240,10 +244,18 @@ This approach was refactored and extended over time. This included:
 
 <Chapter title="Agentic development" icon={RobotIcon}>
 
-<Card>
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
 
-{/* TODO (Vince) */}
+<div className="flex flex-col gap-3">
 
+</div>
+
+<div className="flex flex-col gap-3">
+<OldHillsFigure>
+  The original hills
+</OldHillsFigure>
+<ThemeGrid themes={["rainbow", "pink", "cmyk", "neon", "bubblegum"]} />
+</div>
 </Card>
 
 </Chapter>
