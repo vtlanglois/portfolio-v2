@@ -16,6 +16,7 @@ Issues follow [`CONTRIBUTING.md`](../../../CONTRIBUTING.md). Read its "How I tra
    ```
    If one exists, suggest updating it instead.
 3. **Find related tickets**, such as a parent like #87 for details pages, or tickets that need to be done first.
+4. **Check if related tickets are already done in the code**, even if they're still open. Look at the repo and git history. If the work is in place or close enough to use, don't list it as a blocker. Tell Vince it may be ready to close instead.
 
 ## Writing it
 
