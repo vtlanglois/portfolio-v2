@@ -3,7 +3,6 @@ import Section, { SectionDivider } from "../ui/Section";
 import Stack from "../ui/Stack";
 import Card from "../ui/Card";
 import {
-  BlueprintIcon,
   MountainsIcon,
   GlobeIcon,
   LightbulbIcon,
@@ -13,92 +12,7 @@ import ThemeCard from "../ui/ThemeCard";
 export default function ThemeDemo() {
   return (
     <>
-      <Section id="themes">
-        <Container>
-          <Stack>
-            <Card
-              variation="heading"
-              className="flex flex-row flex-wrap items-center justify-between"
-            >
-              <h2 className="text-2xl font-bold leading-none">
-                Design Approach
-              </h2>
-              <BlueprintIcon size={30} weight="duotone" />
-            </Card>
-            <Card className="flex flex-col gap-3">
-              <p className="text-pretty max-w-prose">
-                This site is the fourth version of my portfolio website. During
-                each stage of my web dev career, they served to teach me various
-                web tools and practices. However, the sites didn&apos;t really
-                stand out. They were websites with blue / white backgrounds that
-                had an About, Education, Experience, and Projects sections. Not
-                to say those are <i>bad</i>, but after doing it for the third
-                time I wanted a change and a <b>challenge</b>.
-              </p>
-              <p className="text-pretty max-w-prose">
-                I settled on a few challenges I wanted to beat. These included:
-              </p>
-              <ol className="list-decimal list-outside ps-6 text-pretty max-w-prose">
-                <li>
-                  <b>Themes</b>: Since my first site, I&apos;ve always wanted to
-                  add a feature where the user could change the site&apos;s
-                  theme to another, beyond just Light and Dark Mode. I had some
-                  experience working with themes from building a colorblind
-                  palette accessibility setting for a game project, so I wanted
-                  to try out a creative version on a website.
-                </li>
-                <li>
-                  <b>Unique look</b>: I didn&apos;t want another site with a
-                  single background color. I wanted something that reminded me
-                  of expressive sites from my childhood but built with modern
-                  tools and a better understanding of site accessibility.
-                </li>
-                <li>
-                  <b>Great feel:</b> all of my sites were pretty static without
-                  many complex parts. This was intentional, as I wanted the
-                  sites out to let people know who I was without burning myself
-                  out. Now that I got a few years in my career, I wanted to
-                  showcase that here rather than hope people see my work out in
-                  the wild. I wanted this portfolio to feel great to use and
-                  navigate.
-                </li>
-              </ol>
-              <p className="text-pretty max-w-prose">
-                These challenges landed me to decide on a natural / Frutiger
-                Aero themed background with a set of hill SVGs and a standard
-                white card + black text foreground. This allowed for the
-                following:
-              </p>
-              <ul className="list-disc list-outside ps-6 text-pretty max-w-prose">
-                <li>
-                  Plenty of theme ideas. Hills could be seen as plains, water,
-                  deserts, desserts, clouds, snows, and so much more with a
-                  simple color change! Plus, I do enjoy 2000s internet
-                  aesthetics, so it all helped inspire me through this project.
-                </li>
-                <li>
-                  Unique look without reducing accessibility. Black text on a
-                  blue background is hard to read. However, with all the black
-                  text shown on top of white cards, the background could be
-                  whatever it wanted and the text would still pass contrast
-                  standards. Plus, it complemented the Frutiger Aero theme with
-                  the squircle look!
-                </li>
-              </ul>
-              <p className="text-pretty max-w-prose">
-                I&apos;m quite happy with how this site turned out, so much so I
-                don&apos;t really see myself throwing this out for quite a
-                while. It still has many improvements to make, such as
-                optimization, but those will help me become an even better
-                engineer! I&apos;ll welcome a good challenge, especially ones
-                with a calming theme.
-              </p>
-            </Card>
-          </Stack>
-        </Container>
-      </Section>
       <Section id="nature-themes">
-        <SectionDivider />
         <Container>
           <Stack>
             <Card

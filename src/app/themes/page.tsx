@@ -1,5 +1,6 @@
 import PaletteDemo from "@/components/sections/ThemeDemo";
 import Hero from "@/components/ui/Hero";
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,7 +12,16 @@ export default function ProjectsPage() {
     <>
       <Hero
         title="Themes"
-        description="Some of my thoughts on this site's design direction and available themes!"
+        description={
+          <>
+            Every theme on the site, with a note on each one. To read about how
+            they were made, see the{" "}
+            <Link href="/projects/portfolio" className="underline">
+              Portfolio Website
+            </Link>{" "}
+            page.
+          </>
+        }
         ridge="sweeping"
       />
       <PaletteDemo />

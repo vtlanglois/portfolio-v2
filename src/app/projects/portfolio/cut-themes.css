@@ -1,0 +1,90 @@
+/*
+  Themes I cut from the site, kept only for the portfolio details page.
+  `:not(:root)` keeps them off the whole page, so they only apply to elements on this page that set data-theme.
+  Colors are from the commits that removed them, converted to light-dark().
+*/
+
+/* Rainbow: removed in eb8aa00 */
+[data-theme="rainbow"]:not(:root) {
+  --sky-top: light-dark(#60c8f0, #0d1b2a);
+  --sky-bottom: light-dark(#b8e8f8, #1a3048);
+  --hill-far: light-dark(#c0a0e0, #4a3a6a);
+  --hill-mid: light-dark(#e8a0b8, #6a3a50);
+  --hill-near: light-dark(#a0d8b0, #3a6048);
+  --footer: light-dark(#8a7a9a, #2a2038);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(18, 14, 26, 0.5));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#a0c8e8, #3a5068);
+  --section-3: light-dark(#e8c8a0, #6a5430);
+  --section-4: light-dark(#c8a0c0, #503060);
+  --section-5: light-dark(#a8d0a0, #385830);
+  --section-6: light-dark(#d0a8b0, #583040);
+}
+
+/* Pink: removed in b1cba16 */
+[data-theme="pink"]:not(:root) {
+  --sky-top: light-dark(#90d8f0, #14080e);
+  --sky-bottom: light-dark(#c8eef8, #221018);
+  --hill-far: light-dark(#f0c8e0, #3a1828);
+  --hill-mid: light-dark(#e878a8, #6a1a40);
+  --hill-near: light-dark(#d44888, #8a2258);
+  --footer: light-dark(#6a1a48, #3a0c28);
+  --card-bg: light-dark(rgba(255, 245, 250, 0.8), rgba(20, 8, 14, 0.5));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#b83878, #6e1a48);
+  --section-3: light-dark(#922860, #521238);
+  --section-4: light-dark(#6e1a48, #3a0c28);
+  --section-5: light-dark(#521238, #280820);
+  --section-6: light-dark(#3a0c28, #1a0518);
+}
+
+/* CMYK: removed in d1c431b */
+[data-theme="cmyk"]:not(:root) {
+  --sky-top: light-dark(#ffffff, #1a1a1a);
+  --sky-bottom: light-dark(#ffffff, #2a2a2a);
+  --hill-far: light-dark(#00b8d4, #007a8a);
+  --hill-mid: light-dark(#e800a0, #a00070);
+  --hill-near: light-dark(#f0e000, #a09800);
+  --footer: light-dark(#1a1a1a, #000000);
+  --card-bg: light-dark(rgba(255, 255, 255, 0.8), rgba(26, 26, 26, 0.5));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#e800a0, #a00070);
+  --section-3: light-dark(#00b8d4, #007a8a);
+  --section-4: light-dark(#a000c8, #6a0088);
+  --section-5: light-dark(#0a6e00, #064800);
+  --section-6: light-dark(#1a1a1a, #000000);
+}
+
+/* Neon: removed in 0a002c1 */
+[data-theme="neon"]:not(:root) {
+  --sky-top: light-dark(#0a0a0a, #050505);
+  --sky-bottom: light-dark(#140a1e, #0a0514);
+  --hill-far: light-dark(#0af0e0, #07a89c);
+  --hill-mid: light-dark(#e000f0, #9a00a8);
+  --hill-near: light-dark(#00f040, #00a82c);
+  --footer: light-dark(#050505, #020202);
+  --card-bg: light-dark(rgba(250, 250, 250, 0.8), rgba(5, 5, 5, 0.8));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#f0e000, #a89c00);
+  --section-3: light-dark(#f06000, #a84200);
+  --section-4: light-dark(#0060f0, #0042a8);
+  --section-5: light-dark(#e000f0, #9a00a8);
+  --section-6: light-dark(#0a0a0a, #050505);
+}
+
+/* Bubblegum: removed in 4ea7606, dark colors cleaned up in 787562a */
+[data-theme="bubblegum"]:not(:root) {
+  --sky-top: light-dark(#f060a0, #280810);
+  --sky-bottom: light-dark(#f8a0c8, #380e18);
+  --hill-far: light-dark(#80d0f8, #082038);
+  --hill-mid: light-dark(#f8a0d0, #481028);
+  --hill-near: light-dark(#f03878, #680818);
+  --footer: light-dark(#780828, #100408);
+  --card-bg: light-dark(rgba(255, 240, 248, 0.8), rgba(40, 8, 16, 0.5));
+  --section-1: var(--hill-near);
+  --section-2: light-dark(#c02860, #480810);
+  --section-3: light-dark(#f060a0, #580820);
+  --section-4: light-dark(#40b8f0, #081828);
+  --section-5: light-dark(#2890c8, #041018);
+  --section-6: light-dark(#186898, #020c10);
+}
