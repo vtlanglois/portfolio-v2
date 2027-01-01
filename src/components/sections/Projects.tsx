@@ -7,7 +7,7 @@ import ImageProjectCard from "../ui/ImageProjectCard";
 import CompactProjectCard from "../ui/CompactProjectCard";
 import {
   contrastColorDemo,
-  flockOfCatsProject,
+  portfolioProject,
   ninetyEightCss,
   obsidianMarkdownSpedUpProject,
   pybotProject,
@@ -36,8 +36,8 @@ export default function Projects() {
             </p>
           </Card>
           <ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+            <ImageProjectCard project={portfolioProject} />
             <ImageProjectCard project={ninetyEightCss} />
-            <ImageProjectCard project={flockOfCatsProject} />
           </ul>
           <ul className="grid gap-1 list-none p-0">
             <CompactProjectCard project={pybotProject} />

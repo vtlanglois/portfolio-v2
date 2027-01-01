@@ -71,9 +71,8 @@ export default function Nav() {
   const navLinks = (
     <>
       <NavLink href="/">Home</NavLink>
-      <NavLink href="/projects">Projects</NavLink>
-      <NavLink href="/themes" className="md:mr-2">
-        Themes
+      <NavLink href="/projects" className="md:mr-2">
+        Projects
       </NavLink>
     </>
   );

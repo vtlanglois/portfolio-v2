@@ -39,6 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: "https://www.vtlanglois.dev/projects/portfolio/theming",
+      // lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://www.vtlanglois.dev/projects/portfolio/agents",
+      // lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: "https://www.vtlanglois.dev/themes",
       // lastModified: new Date(),
       changeFrequency: "yearly",

@@ -2,17 +2,13 @@ import {
   InfoIcon,
   MountainsIcon,
   ListChecksIcon,
-  BlueprintIcon,
-  RobotIcon,
-  LightbulbIcon,
+  SignpostIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import {
   portfolioProject,
   ninetyEightCss,
   flockOfCatsProject,
 } from "@/data/projects";
-import "./cut-themes.css";
-import { THEMES } from "@/constants";
 
 export const metadata = {
   title: portfolioProject.name,
@@ -21,7 +17,7 @@ export const metadata = {
 
 <Hero
   title={portfolioProject.name}
-  description="How this site's themes work, and how they follow your device settings."
+  description="Why this site looks the way it does, and how I built it."
 >
   <span id="portfolio-tags" className="sr-only">
     Tags for {portfolioProject.name}
@@ -39,11 +35,10 @@ This is the fourth version of my portfolio. It's inspired by Frutiger Aero, 2000
 
 Each page is a set of rolling hills, and each section is a hill further down. Changing the colors turns the hills into something else, such as waves, sand dunes, or lava.
 
-This page focuses on the theming system, mainly:
+This page covers why I built it this way. For the details, there are two more pages:
 
-- How the themes are built.
-- How they follow your device's settings for light and dark mode, motion, transparency, and contrast.
-- How I used agentic tools along the way.
+- [The theming system](/projects/portfolio/theming): how the themes are built, and how they follow your device's settings.
+- [Agentic development](/projects/portfolio/agents): how I used AI agents along the way.
 
 You can view [the code for my portfolio on GitHub](https://github.com/vtlanglois/portfolio-v2). If you want to see [the whole portfolio, click here](/).
 
@@ -131,10 +126,10 @@ Drawing from my inspirations, I wanted to challenge myself in three ways:
 
 That led me to a background of rolling hills, inspired by nature and Frutiger Aero, with all the text on cards on top. This gave me:
 
-- **Plenty of theme ideas:** with a color change, the hills could be plains, water, deserts, desserts, clouds, snow, and so much more!
+- **Plenty of theme ideas:** with a color change, the hills could be plains, water, deserts, desserts, clouds, snow, and so much more! Most of my ideas came from places and things I grew up with, like Indiana's wildflowers and dunes, or my Wii and PS3. You can see them all on [the Themes page](/themes).
 - **A unique look without hurting accessibility:** black text on a blue background is hard to read. Since the text sits on cards, the background can be whatever it wants and the text still passes contrast checks. The rounded cards fit the Frutiger Aero look, too!
 
-I used agentic tools to draw the hills, draft the palettes, and check that each palette had everything it needed, like dark mode and increased contrast colors. I set the technical direction, and either built things myself or guided the tools. More on that in [the agentic development section](#agentic-development).
+I used agentic tools to draw the hills, draft the palettes, and check that each palette had everything it needed, like dark mode and increased contrast colors. I set the technical direction, and either built things myself or guided the tools. More on that on [the agentic development page](/projects/portfolio/agents).
 
 </div>
 
@@ -172,347 +167,34 @@ I used agentic tools to draw the hills, draft the palettes, and check that each 
 
 </Chapter>
 
-<Chapter title="Approach" icon={BlueprintIcon}>
+<Chapter title="More on this project" icon={SignpostIcon}>
 
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
+<div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+<Card className="flex flex-col gap-3">
 
-<div className="flex flex-col gap-3">
+### [The theming system](/projects/portfolio/theming)
 
-### How it works
-
-I decided to go with a theming system built on CSS variables. This was based on my previous experience with my Unity project, [Flock of Cats](/projects/flock-of-cats), and my experience with a similar system at Lilly.
-
-The full system depended on five parts:
-
-1. **CSS:**
-   - All themeable styles are stored in CSS variables, such as `--background` and `--ui-action-next-color`, at the root level. This serves as a generic "bucket" for themes to go into.
-   - Any selector or element can refer to these variables and get the theme values applied. I chose this to abstract the theming from the code itself.
-2. **HTML:** A `data-theme` attribute on the `<html>` element sets the active theme. I picked this so that one single attribute controls the styling, rather than many systems.
-
-</div>
-
-<figure className="flex flex-col gap-2">
-  <ThemeGrid themes={THEMES} />
-  <figcaption className="text-sm text-pretty">Current themes on the site. [Learn more about the themes here!](/themes)</figcaption>
-</figure>
+How the themes are built with CSS variables, how they follow your device's settings for dark mode, contrast, transparency, and motion, and how feedback from real people shaped them.
 
 </Card>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### Picking a theme
-
-Then, to pick and remember a theme:
-
-3. **Storage:**
-   - The portfolio saves the user's current theme selection to `localStorage`. This allows for the theme to persist across reloads and page returns.
-   - On load, a `<script>` in `<head>` checks for a `?theme=` in the URL, then for a saved theme in `localStorage`, and sets the first valid one as `data-theme` on `<html>`. A theme from the URL wins, and gets saved too.
-   - Running before the page draws prevents a default theme flash before the user's theme.
-4. **UI:**
-   - The `<ThemeSelector>` component shows the active theme and lets you switch.
-   - Elements like the section headings, cards, and Phosphor icons apply the current theme's styling.
-5. **URL:** On a theme change, a `?theme=` query param is appended to the URL. This lets me and others share the portfolio with a _specific_ theme selected.
-
-This approach allowed for the following:
-
-1. Any selector, element, or component can use the CSS variables without directly knowing about the system. An `<svg>` can use `var(--hill-far)` and get the current theme's color.
-2. Sharing a link to a theme made it easy to get feedback.
-3. Adding a theme only takes one CSS block and a string.
-
-</div>
-
-<div className="flex flex-col gap-4">
-
-<figure className="flex flex-col gap-3 items-center">
-  <ThemeSelectorMock theme="bliss" label="Bliss" />
-  <ThemeSelectorMock theme="kinetic" label="Kinetic" />
-  <ThemeSelectorMock theme="console" label="Console" />
-  <figcaption className="text-sm text-pretty">The theme selector in Bliss, Kinetic, and Console. Kinetic and Console restyle the buttons to match their consoles.</figcaption>
-</figure>
-
-<HillsFigure
-  theme="sunset"
-  alt="Three layered hills in pinks and purples under an orange and yellow sky"
->
-  The Sunset theme. Sharing links to themes like this one is how I got feedback, and people liked Sunset enough that it became the second theme.
-</HillsFigure>
-
-</div>
-
-</Card>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### User preferences
-
-Every theme also follows your device and browser settings, in both light and dark mode:
-
-- **Dark mode:** each theme's colors use `light-dark()`, so the whole theme swaps when your device switches.
-- **Increased contrast:** cards and layered UI elements get a solid border, so they stand out from the hills behind them.
-- **Reduced transparency:** the frosted heading cards and theme selector drop their blur and get a more solid background.
-- **Reduced motion:** the hills stop moving, and the theme selector opens without moving.
-
-I didn't add a settings panel for these. Your device already knows what you prefer, so the site uses that.
-
-</div>
-
-<div className="flex flex-col gap-3 min-w-0">
-
-<p className="text-sm font-bold">Dark mode</p>
-
-```css
-[data-theme="bliss"] {
-  --hill-near: light-dark(#3ea032, #1e5e22);
-}
-```
-
-<p className="text-sm font-bold">Other settings</p>
-
-```css
-@media (prefers-contrast: more) {
-  .glass-card {
-    border: 2px solid var(--contrast-border-color);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass-card.heading {
-    backdrop-filter: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section-hill {
-    animation: none;
-  }
-}
-```
-
-<p className="text-sm">Simplified from the site's CSS.</p>
-
-</div>
-
-</Card>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### Error handling
-
-To handle errors, the site falls back to the Bliss theme.
-
-- If a theme doesn't set a CSS variable, the theme uses `:root`'s colors. These colors are also Bliss's colors.
-- If `data-theme`'s value is an unknown theme or outright missing, Bliss's colors get used.
-- If the URL has an unknown theme, the site uses your saved theme, or Bliss if there isn't one.
-
-### Edge cases
-
-A browser can block storage, including when in private modes. To prevent this from crashing the site, the `localStorage` check is wrapped in a `try`/`catch`. Then the site falls back to the URL's theme, or Bliss.
-
-Not all the themes produce colors that work across the app. For example, some text colors can be hard to read on some gradients or hill colors. For these, I used `contrast-color()` to have elements pick white or black text.
-
-Icon colors could also look bad based on the background hill behind them. For this, some themes break with the styling theme and use a different color for icons.
-
-### Maintenance
-
-This approach was refactored and extended over time. This included:
-
-1. Converting `<ThemeSelector>` and other UI elements to use CSS variables for further theming. I did this when adding the Console and Kinetic themes, which are based on video game consoles, their controllers, and their UI.
-2. Switching dark mode support from `@media (prefers-color-scheme)` to `color-scheme` + `light-dark()`. This reduced the total lines of code for the dark mode in half. I simply didn't know this existed 😅
-
-</div>
-
-<div className="flex flex-col gap-3 min-w-0">
-
-<p className="text-sm font-bold">Before</p>
-
-```css
-/* Line 71 */
-[data-theme="autumn"] {
-  --sky-top: #eaa66c;
-  --hill-near: #8d3529;
-}
-
-/* Line 572, inside @media (prefers-color-scheme: dark) */
-[data-theme="autumn"] {
-  --sky-top: #1b100d;
-  --hill-near: #713020;
-}
-```
-
-<p className="text-sm font-bold">After</p>
-
-```css
-/* Line 80 */
-[data-theme="autumn"] {
-  --sky-top: light-dark(#eaa66c, #1b100d);
-  --hill-near: light-dark(#8d3529, #713020);
-}
-```
-
-<p className="text-sm">Two of Autumn's colors, before and after the switch to `light-dark()`. The light and dark colors used to be about 500 lines apart.</p>
-
-</div>
-
-</Card>
-
-</Chapter>
-
-<Chapter title="Agentic development" icon={RobotIcon}>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### What the agents made
-
-I wanted many themes, but making one by hand took weeks on my last portfolio ([see the git history](https://github.com/vtlanglois/portfolio-website/commits/main/?since=2025-06-04&until=2025-06-21)). So I used LLMs and coding agents to draw the hill SVGs and draft the color palettes.
-
-Claude Desktop with Sonnet 4.6 made the hills and the first themes. Later, [VS Code's agents](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) (OpenAI Luna and MAI Code 2 Flash) helped make the Console, Kinetic, Tropical, Autumn, and Diner themes.
-
-For the hills, the first pass wasn't ideal. All the hills were the same shape and direction, which looked unnatural and plastic-y. Using the agents, I refined them so they varied in shape and direction.
-
-I decided when to keep using the agents to fix their mistakes, and when to step in and fix things myself.
-
-</div>
-
-<div className="flex flex-col gap-3">
-
-<HillsFigure hills="old" label="Before" alt="Three layered green hills under a blue sky, all rising and dipping in the same places" />
-
-<HillsFigure hills="current" label="After" alt="Three layered green hills under a blue sky, each with its own shape. The far hill peaks on the right, and the near hill rises on the left">
-  The site's first hills, and the ones on the home page now. Both use the Bliss colors.
-</HillsFigure>
-
-</div>
-
-</Card>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### How I directed them
-
-For each theme, I gave the agents a description and/or an image to reference. For Blocks, I gave them images of LEGOs and described it as plastic and bright. For Dunes, I gave them a reference image of the Indiana Dunes.
-
-Once I added an [AGENTS.md](https://github.com/vtlanglois/portfolio-v2/blob/main/AGENTS.md) file, I wrote the theme rules down there, so the agents had the same ones to follow:
-
-> There are three categories of themes:
->
-> - Nature: based on natural parts of the world, from green hills to blue oceans, all the way to space itself!
-> - Internet: based on online aesthetics, particularly those from 2000s to mid-2010s.
-> - Misc: any theme that is not based on the above.
->
-> For now, do not add new production themes without explicit direction.
->
-> ...
->
-> ### User preferences
->
-> The website should respect the user's preferences for how they want to experience the website. This includes:
->
-> - Allowing users to reduce or turn off motion or animations.
-> - Allowing users to reduce transparency.
-> - Allowing users to increase contrast.
-> - Allowing users to view the site within a wide range of viewports.
->
-> Additionally, all themes have a dark mode equivalent. Sometimes a different approach is needed in light mode compared to dark mode. All the above should work in both light and dark modes.
-
-I also asked the agents to come up with themes based on the available theme set. This led to the Galaxy theme. They also came up with plenty of themes that didn't make much sense or look as good. For example, they proposed a Sepia theme. Once it was generated, it was clear the colors looked really bad. They also suggested themes like Watermelon and Island. From their descriptions, it was clear they'd be messy or a copy of an existing theme, so I didn't have them generated. It wasn't worth the time, tokens, and mental effort to review them.
-
-</div>
-
-<div className="grid grid-cols-2 gap-3">
-
-<Figure
-  src="/images/portfolio/lego-reference.webp"
-  width={1600}
-  height={1067}
-  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
-  alt="A pile of red, yellow, green, blue, and orange LEGO bricks"
->
-  A pile of LEGO bricks, like the references I used for Blocks. I don't have the originals anymore. Photo by [Alan Chia](https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped.
-</Figure>
-
-<Figure
-  src="/images/portfolio/dunes-reference.webp"
-  width={1600}
-  height={1067}
-  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
-  alt="A tall, bare sand dune under a bright blue sky, with a dead tree on top and green trees at the edges"
->
-  Mount Baldy at Indiana Dunes National Park, like the reference I used for Dunes. Photo by [rboed](https://commons.wikimedia.org/wiki/File:Mount_Baldy,_Indiana_Dunes_National_Park.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped.
-</Figure>
-
-<div className="col-span-2">
-
-<HillsFigure
-  theme="sepia"
-  alt="Three layered hills in faded browns and tans under a pale, yellowed sky"
->
-  A recreation of the Sepia theme. The browns didn't look very good.
-</HillsFigure>
-
-</div>
-
-</div>
-
-</Card>
-
-<Card className="grid lg:grid-cols-2 gap-4 items-start">
-
-<div className="flex flex-col gap-3">
-
-### Checking the work
-
-All themes got feedback from people. I didn't want to assume the agents' themes were "good" by default, or that my themes were as good as I thought. I wanted real people to decide if a theme was good and worth including. This led to Sunset moving up to the second theme, Y2K getting renamed to Kinetic since the old name wasn't clear, and toned-down dark mode colors. Multiple themes got cut too for being too similar to other themes or not looking as good as hoped.
-
-I did the cards and layout without LLM help, since I've gotten pretty good at that over the years. I also built increased contrast, motion, and transparency support by hand, so I'd learn how to implement them and could guide agents on them in the future.
-
-I still prefer working with designers, though. Working with real people keeps my assumptions from turning into bad designs, and a trained designer will always be better at this than me. Since this is a personal site, I didn't have one to work with, so using agents made sense.
-
-</div>
-
-<div className="flex flex-col gap-4">
-
-<HillsFigure
-  theme="pink"
-  alt="Three layered hills in light, medium, and deep pink under a light blue sky"
->
-  An example of the Pink theme on the hills. It looked a lot like Bubblegum, Neopolitan, and Vaporwave without adding anything.
-</HillsFigure>
-
-<figure className="flex flex-col gap-2">
-  <ThemeGrid themes={["rainbow", "pink", "cmyk", "neon", "bubblegum"]} />
-  <figcaption className="text-sm text-pretty">Themes that got cut: Rainbow, Pink, CMYK, Neon, and Bubblegum.</figcaption>
-</figure>
-
-</div>
-
-</Card>
-
-</Chapter>
-
-<Chapter title="What I learned" icon={LightbulbIcon}>
 
 <Card className="flex flex-col gap-3">
 
-One feature often led to the next problem to solve. For example, when I added tags I knew I needed them to be colored. Thankfully, each theme already had colors available that look good next to each other. This helped decide how the tags would look. I also had to figure out how to handle section colors once you went beyond six sections. This led to a style loop where theme colors repeat.
+### [Agentic development](/projects/portfolio/agents)
 
-It also led to some "happy accidents". Since the theming is controlled by a `data-*` attribute, it's possible to set components to specific themes. This helped when building components meant to demo the themes on site. I could also hide easter eggs in the themes. The Blocks theme turns most rounded elements into squares, and Arctic's dark mode hides an aurora in the sky.
-
-This was a chance to learn, not to hand my development off to an agent. I read what the agents made, changed what didn't work, decided when to guide agents versus fix manually, and built the accessibility parts myself so I'd understand them.
-
-Building the increased contrast support myself taught me how contrast works. That helped me propose it for our applications at work.
+How I used AI agents to draw the hills and draft the palettes, how I directed and checked their work, and where I stepped in myself.
 
 </Card>
 
+<Card className="flex flex-col gap-3">
+
+### [Themes](/themes)
+
+Every theme on the site, with a note on what inspired each one.
+
+</Card>
+
+</div>
 </Chapter>
 
 <SimilarProjects>

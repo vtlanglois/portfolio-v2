@@ -16,8 +16,8 @@ export default function ProjectsPage() {
           <>
             Every theme on the site, with a note on each one. To read about how
             they were made, see the{" "}
-            <Link href="/projects/portfolio" className="underline">
-              Portfolio Website
+            <Link href="/projects/portfolio/theming" className="underline">
+              Theming System
             </Link>{" "}
             page.
           </>

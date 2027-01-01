@@ -1,0 +1,169 @@
+import { InfoIcon, RobotIcon, LightbulbIcon } from "@phosphor-icons/react/dist/ssr";
+import { pybotProject, portfolioProject, flockOfCatsProject } from "@/data/projects";
+import { TAGS } from "@/data/skills";
+import "../cut-themes.css";
+
+export const metadata = {
+  title: "Agentic Development",
+  description:
+    "How Vincent Langlois used AI agents to build his portfolio's themes, and how he directed and checked their work.",
+};
+
+<Hero
+  title="Agentic Development"
+  description="How I used AI agents on this site, and where I stepped in myself."
+>
+  <span id="agents-tags" className="sr-only">
+    Tags for agentic development
+  </span>
+  <TagList labelledBy="agents-tags" tags={[TAGS.genai]} />
+</Hero>
+
+<Chapter title="The project" icon={InfoIcon}>
+
+<Card className="flex flex-col gap-3">
+
+This page covers how I used AI agents while building [my portfolio](/projects/portfolio). The main example is [the theming system](/projects/portfolio/theming), where agents drew the hills and drafted the color palettes.
+
+I treat agents as a tool. They're useful, but only worth it when the time they save outweighs the cost of checking their work.
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Building the themes" icon={RobotIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### What the agents made
+
+I wanted many themes, but making one by hand took weeks on my last portfolio ([see the git history](https://github.com/vtlanglois/portfolio-website/commits/main/?since=2025-06-04&until=2025-06-21)). So I used LLMs and coding agents to draw the hill SVGs and draft the color palettes.
+
+Claude Desktop with Sonnet 4.6 drafted the hills and the palettes for the first themes. Later, [VS Code's agents](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) (OpenAI Luna and MAI Code 2 Flash) helped draft the Console, Kinetic, Tropical, Autumn, and Diner themes.
+
+For the hills, the first pass wasn't ideal. All the hills were the same shape and direction, which looked unnatural and plastic-y. Using the agents, I refined them so they varied in shape and direction.
+
+I decided when to keep using the agents to fix their mistakes, and when to step in and fix things myself.
+
+</div>
+
+<div className="flex flex-col gap-3">
+
+<HillsFigure hills="old" label="Before" alt="Three layered green hills under a blue sky, all rising and dipping in the same places" />
+
+<HillsFigure hills="current" label="After" alt="Three layered green hills under a blue sky, each with its own shape. The far hill peaks on the right, and the near hill rises on the left">
+  The site's first hills, and the ones on the home page now. Both use the Bliss colors.
+</HillsFigure>
+
+</div>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### How I directed them
+
+I came up with most of the themes myself, usually from something I grew up with. Spring is based on Indiana wildflowers, and Console on my Wii and PS3. For each theme, I gave the agents a description and/or an image to reference. For Blocks, I gave them images of LEGOs and described it as plastic and bright. For Dunes, I gave them a reference image of the Indiana Dunes.
+
+Once I added an [AGENTS.md](https://github.com/vtlanglois/portfolio-v2/blob/main/AGENTS.md) file, I wrote the theme rules down there, so the agents had the same ones to follow:
+
+> There are three categories of themes:
+>
+> - Nature: based on natural parts of the world, from green hills to blue oceans, all the way to space itself!
+> - Internet: based on online aesthetics, particularly those from 2000s to mid-2010s.
+> - Misc: any theme that is not based on the above.
+>
+> For now, do not add new production themes without explicit direction.
+>
+> ...
+>
+> ### User preferences
+>
+> The website should respect the user's preferences for how they want to experience the website. This includes:
+>
+> - Allowing users to reduce or turn off motion or animations.
+> - Allowing users to reduce transparency.
+> - Allowing users to increase contrast.
+> - Allowing users to view the site within a wide range of viewports.
+>
+> Additionally, all themes have a dark mode equivalent. Sometimes a different approach is needed in light mode compared to dark mode. All the above should work in both light and dark modes.
+
+I also asked the agents to come up with themes based on the available theme set. This led to the Galaxy theme. They also came up with plenty of themes that didn't make much sense or look as good. For example, they proposed a Sepia theme. Once it was generated, it was clear the colors looked really bad. They also suggested themes like Watermelon and Island. From their descriptions, it was clear they'd be messy or a copy of an existing theme, so I didn't have them generated. It wasn't worth the time, tokens, and mental effort to review them.
+
+</div>
+
+<div className="grid grid-cols-2 gap-3">
+
+<Figure
+  src="/images/portfolio/lego-reference.webp"
+  width={1600}
+  height={1067}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
+  alt="A pile of red, yellow, green, blue, and orange LEGO bricks"
+>
+  A pile of LEGO bricks, like the references I used for Blocks. I don't have the originals anymore. Photo by [Alan Chia](https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped.
+</Figure>
+
+<Figure
+  src="/images/portfolio/dunes-reference.webp"
+  width={1600}
+  height={1067}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, calc(50vw - 40px)"
+  alt="A tall, bare sand dune under a bright blue sky, with a dead tree on top and green trees at the edges"
+>
+  Mount Baldy at Indiana Dunes National Park, like the reference I used for Dunes. Photo by [rboed](https://commons.wikimedia.org/wiki/File:Mount_Baldy,_Indiana_Dunes_National_Park.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped.
+</Figure>
+
+<div className="col-span-2">
+
+<HillsFigure
+  theme="sepia"
+  alt="Three layered hills in faded browns and tans under a pale, yellowed sky"
+>
+  A recreation of the Sepia theme. The browns didn't look very good.
+</HillsFigure>
+
+</div>
+
+</div>
+
+</Card>
+
+<Card className="flex flex-col gap-3">
+
+### Checking the work
+
+Every theme also went in front of real people before it shipped, so the agents weren't the ones deciding what was good. I cover that on [the theming page](/projects/portfolio/theming#feedback).
+
+I did the cards and layout without LLM help, since I've gotten pretty good at that over the years. I also built increased contrast, motion, and transparency support by hand, so I'd learn how to implement them and could guide agents on them in the future.
+
+I still prefer working with designers, though. Working with real people keeps my assumptions from turning into bad designs, and a trained designer will always be better at this than me. Since this is a personal site, I didn't have one to work with, so using agents made sense.
+
+</Card>
+
+</Chapter>
+
+<Chapter title="What I learned" icon={LightbulbIcon}>
+
+<Card className="flex flex-col gap-3">
+
+This was a chance to learn, not to hand my development off to an agent. I read what the agents made, changed what didn't work, decided when to guide agents versus fix manually, and built the accessibility parts myself so I'd understand them.
+
+Agents saved me a lot of time here, but only because I checked what they made. Faster doesn't mean better on its own, so I weigh what a tool costs, like time, tokens, and the effort to review its work, against what it saves.
+
+</Card>
+
+</Chapter>
+
+<SimilarProjects>
+
+<ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+  <ImageProjectCard project={portfolioProject} />
+  <ImageProjectCard project={flockOfCatsProject} />
+</ul>
+
+</SimilarProjects>
