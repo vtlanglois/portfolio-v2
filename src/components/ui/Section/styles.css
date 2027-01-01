@@ -83,7 +83,6 @@ main section:nth-child(4n + 8) .section-divider {
 }
 
 .section-divider svg path {
-  filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.1));
   transition: fill var(--bgc-transition-speed) var(--bgc-transition-easing);
 }
 
