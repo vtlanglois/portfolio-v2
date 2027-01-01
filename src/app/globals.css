@@ -2,8 +2,14 @@
 
 /* 
  Global Variables
+
+ `.theme-scope` re-runs these on an element with its own `data-theme`, such as
+ a theme demo inside the page. Otherwise, values like
+ `--ui-selector-background` are worked out once at the root, using the page's
+ theme instead of the demo's.
 */
-:root {
+:root,
+.theme-scope {
   color-scheme: light dark;
   --bgc-transition-speed: 0.45s;
   --bgc-transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -592,7 +598,8 @@
    ============================================ */
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root,
+  .theme-scope {
     --ui-control-shadow: none;
   }
 
@@ -720,6 +727,28 @@ code {
   border-radius: 5px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+blockquote {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  padding-left: 1rem;
+  border-color: color-mix(in srgb, currentColor 5%, transparent);
+  border-left: solid;
+}
+
+pre {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  padding: 0.5rem 1rem;
+  border-color: color-mix(in srgb, currentColor 5%, transparent);
+  border-left: solid;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background-color: transparent;
+  padding-inline: 0;
 }
 
 @media (prefers-contrast: more) {

@@ -4,8 +4,9 @@ import { TAGS } from "@/data/skills";
 export const portfolioProject: ProjectItem = {
   id: "portfolio-website",
   name: "Portfolio Website",
+  slug: "portfolio",
   summary:
-    "The site you're on right now! It's the fourth version of my portfolio, inspired by the Windows XP wallpaper I grew up with. Try out the themes!",
+    "The site you're on right now! Inspired by the Windows XP wallpaper I grew up with, it has a theming system that follows your device's settings. It's also where I practice working with AI agents outside of my job.",
   tags: [TAGS.nextjs, TAGS.tailwind, TAGS.accessibility],
   externalUrl: "https://github.com/vtlanglois/portfolio-v2",
   linkAltText: "Link to Portfolio Website on GitHub",

@@ -1,0 +1,207 @@
+import {
+  InfoIcon,
+  MountainsIcon,
+  ListChecksIcon,
+  SignpostIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import {
+  portfolioProject,
+  ninetyEightCss,
+  flockOfCatsProject,
+} from "@/data/projects";
+
+export const metadata = {
+  title: portfolioProject.name,
+  description: portfolioProject.summary,
+};
+
+<Hero
+  title={portfolioProject.name}
+  description="Why this site looks the way it does, and how I built it."
+>
+  <span id="portfolio-tags" className="sr-only">
+    Tags for {portfolioProject.name}
+  </span>
+  <TagList labelledBy="portfolio-tags" tags={portfolioProject.tags} />
+</Hero>
+
+<Chapter title="The project" icon={InfoIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+This is the fourth version of my portfolio. It's inspired by Frutiger Aero, 2000s tech, and [Bliss](https://en.wikipedia.org/wiki/Bliss_(image)), the default Windows XP wallpaper.
+
+Each page is a set of rolling hills, and each section is a hill further down. Changing the colors turns the hills into something else, such as waves, sand dunes, or lava.
+
+This page covers why I built it this way. For the details, there are two more pages:
+
+- [The theming system](/projects/portfolio/theming): how the themes are built, and how they follow your device's settings.
+- [Agentic development](/projects/portfolio/agents): how I used AI agents along the way.
+
+You can view [the code for my portfolio on GitHub](https://github.com/vtlanglois/portfolio-v2). If you want to see [the whole portfolio, click here](/).
+
+</div>
+
+<Figure
+  src={portfolioProject.image.src}
+  width={1600}
+  height={900}
+  alt={portfolioProject.image.alt}
+>
+  The home page, on the default Bliss theme.
+</Figure>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Inspiration" icon={MountainsIcon}>
+
+<Card className="grid lg:grid-cols-[1fr_24rem] gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+The idea for my portfolio's theming came from two sources:
+
+1. Nostalgia for old OSes and websites from my childhood. I remember how much those UIs felt like the _future_. I loved the contrast between technology and nature. The fun colors were neat too!
+2. My last three portfolios had a blue or white background. They were also very simple. Nothing wrong with that, but by the third one I wanted a change, and a **challenge**.
+
+Also, my previous portfolio was built in summer 2025. By spring 2026, agentic coding tools like Claude Code had gotten a lot better. I wanted to experiment outside of work with these tools. Plus, I had significantly grown as a software engineer since then, and I wanted my portfolio to show it.
+
+</div>
+
+<div className="w-full max-w-96 mx-auto lg:mx-0">
+
+<Figure
+  src="/images/portfolio/bliss.webp"
+  width={365}
+  height={274}
+  sizes="384px"
+  alt="A bright green rolling hill under a blue sky with white clouds"
+>
+  [Bliss](https://en.wikipedia.org/wiki/Bliss_(image)), the default Windows XP
+  wallpaper. Photo by Charles O'Rear, owned by Microsoft.
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="Requirements" icon={ListChecksIcon}>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### What I wanted
+
+Drawing from my inspirations, I wanted to challenge myself in three ways:
+
+1. **Theme support:** since my first site, I've wanted themes beyond light and dark mode. I'd already built a colorblind palette setting for [Flock of Cats](/projects/flock-of-cats), so I wanted to try a more creative version on a website.
+2. **A unique look:** no more single background color. The site needed some texture.
+3. **A modern build:** I wanted to borrow from the old internet, but build the site with modern tools and what I've learned about accessibility and user preferences.
+
+</div>
+
+<Figure
+  src="/images/portfolio/v3.webp"
+  width={1600}
+  height={998}
+  alt="Home page of an older portfolio, with white text and icons on a solid blue background above an Experience section"
+>
+  My previous portfolio, from 2025. One background color, and not much else.
+</Figure>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### Where I landed
+
+That led me to a background of rolling hills, inspired by nature and Frutiger Aero, with all the text on cards on top. This gave me:
+
+- **Plenty of theme ideas:** with a color change, the hills could be plains, water, deserts, desserts, clouds, snow, and so much more! Most of my ideas came from places and things I grew up with, like Indiana's wildflowers and dunes, or my Wii and PS3. You can see them all on [the Themes page](/themes).
+- **A unique look without hurting accessibility:** black text on a blue background is hard to read. Since the text sits on cards, the background can be whatever it wants and the text still passes contrast checks. The rounded cards fit the Frutiger Aero look, too!
+
+I used agentic tools to draw the hills, draft the palettes, and check that each palette had everything it needed, like dark mode and increased contrast colors. I set the technical direction, and either built things myself or guided the tools. More on that on [the agentic development page](/projects/portfolio/agents).
+
+</div>
+
+<div className="grid grid-cols-1 lg:grid-cols-2 gap-3 w-full max-w-80 lg:max-w-none mx-auto">
+
+<Figure
+  src="/images/portfolio/turkey-run.webp"
+  width={768}
+  height={1024}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, 320px"
+  alt="A narrow sandstone canyon with mossy walls and a shallow stream, under a canopy of tall trees"
+>
+  [Turkey Run State Park](https://en.wikipedia.org/wiki/Turkey_Run_State_Park)
+  in Indiana, from my mood board for the site. I love its mossy greens and
+  browns, and how misty and ancient it feels compared to the rest of the state.
+  It inspired the Misty theme, too! Photo by myself.
+</Figure>
+
+<Figure
+  src="/images/portfolio/angel-island.webp"
+  width={972}
+  height={1296}
+  sizes="(min-width: 1536px) 360px, (min-width: 1024px) 240px, 320px"
+  alt="A large, rounded green hill across a wide bay under a clear blue sky, with a small sailboat on the water"
+>
+  [Angel Island](https://en.wikipedia.org/wiki/Angel_Island_(California)), seen
+  from San Francisco, also from my mood board. That big, round hill is pretty
+  much Bliss, and the sky fades from deep blue to light blue, just like the
+  site's sky! Photo by myself, cropped to match.
+</Figure>
+
+</div>
+
+</Card>
+
+</Chapter>
+
+<Chapter title="More on this project" icon={SignpostIcon}>
+
+<div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+<Card className="flex flex-col gap-3">
+
+### [The theming system](/projects/portfolio/theming)
+
+How the themes are built with CSS variables, how they follow your device's settings for dark mode, contrast, transparency, and motion, and how feedback from real people shaped them.
+
+</Card>
+
+<Card className="flex flex-col gap-3">
+
+### [Agentic development](/projects/portfolio/agents)
+
+How I used AI agents to draw the hills and draft the palettes, how I directed and checked their work, and where I stepped in myself.
+
+</Card>
+
+<Card className="flex flex-col gap-3">
+
+### [Themes](/themes)
+
+Every theme on the site, with a note on what inspired each one.
+
+</Card>
+
+</div>
+</Chapter>
+
+<SimilarProjects>
+
+<ul className="grid grid-rows-1 lg:grid-cols-2 gap-3 list-none p-0">
+  <ImageProjectCard project={ninetyEightCss} />
+  <ImageProjectCard project={flockOfCatsProject} />
+</ul>
+
+</SimilarProjects>
