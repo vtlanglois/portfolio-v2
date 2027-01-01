@@ -134,13 +134,7 @@ That led me to a background of rolling hills, inspired by nature and Frutiger Ae
 - **Plenty of theme ideas:** with a color change, the hills could be plains, water, deserts, desserts, clouds, snow, and so much more!
 - **A unique look without hurting accessibility:** black text on a blue background is hard to read. Since the text sits on cards, the background can be whatever it wants and the text still passes contrast checks. The rounded cards fit the Frutiger Aero look, too!
 
-For building the theming feature and design, I used agentic tools for the following:
-
-1. Generating `<svg>` elements for the hills.
-2. Creating color palettes based on sample photos and descriptions.
-3. Checking that each palette had everything it needed, like dark mode and increased contrast colors.
-
-I set the technical direction, and either built things myself or guided the tools. See [below](#approach) and [the agentic development section](#agentic-development) for more info.
+I used agentic tools to draw the hills, draft the palettes, and check that each palette had everything it needed, like dark mode and increased contrast colors. I set the technical direction, and either built things myself or guided the tools. More on that in [the agentic development section](#agentic-development).
 
 </div>
 
@@ -184,15 +178,17 @@ I set the technical direction, and either built things myself or guided the tool
 
 <div className="flex flex-col gap-3">
 
-I decided to go with a data-driven theming system. This was based on my previous experience with my Unity project, [Flock of Cats](/projects/flock-of-cats), and my experience with a similar system at Lilly.
+### How it works
+
+I decided to go with a theming system built on CSS variables. This was based on my previous experience with my Unity project, [Flock of Cats](/projects/flock-of-cats), and my experience with a similar system at Lilly.
 
 The full system depended on five parts:
 
 1. **CSS:**
    - All themeable styles are stored in CSS variables, such as `--background` and `--ui-action-next-color`, at the root level. This serves as a generic "bucket" for themes to go into.
    - Any selector or element can refer to these variables and get the theme values applied. I chose this to abstract the theming from the code itself.
-   - Styling respects user preferences. When the user prefers increased contrast, all cards and layered UI elements get a high contrast border. Transparency effects are removed when users prefer reduced transparency.
 2. **HTML:** A `data-theme` attribute on the `<html>` element sets the active theme. I picked this so that one single attribute controls the styling, rather than many systems.
+
 </div>
 
 <figure className="flex flex-col gap-2">
@@ -206,6 +202,8 @@ The full system depended on five parts:
 
 <div className="flex flex-col gap-3">
 
+### Picking a theme
+
 Then, to pick and remember a theme:
 
 3. **Storage:**
@@ -213,9 +211,8 @@ Then, to pick and remember a theme:
    - On load, a `<script>` in `<head>` checks for a `?theme=` in the URL, then for a saved theme in `localStorage`, and sets the first valid one as `data-theme` on `<html>`. A theme from the URL wins, and gets saved too.
    - Running before the page draws prevents a default theme flash before the user's theme.
 4. **UI:**
-   - `<ThemeSelector>` component shows the active theme and lets you switch.
+   - The `<ThemeSelector>` component shows the active theme and lets you switch.
    - Elements like the section headings, cards, and Phosphor icons apply the current theme's styling.
-   - Element with motion, such as `<ThemeSelector>` and the hills, all have reduced motion support. When it's on, the hills stop moving and the selector opens without animating.
 5. **URL:** On a theme change, a `?theme=` query param is appended to the URL. This lets me and others share the portfolio with a _specific_ theme selected.
 
 This approach allowed for the following:
@@ -223,6 +220,79 @@ This approach allowed for the following:
 1. Any selector, element, or component can use the CSS variables without directly knowing about the system. An `<svg>` can use `var(--hill-far)` and get the current theme's color.
 2. Sharing a link to a theme made it easy to get feedback.
 3. Adding a theme only takes one CSS block and a string.
+
+</div>
+
+<div className="flex flex-col gap-4">
+
+<figure className="flex flex-col gap-3 items-center">
+  <ThemeSelectorMock theme="bliss" label="Bliss" />
+  <ThemeSelectorMock theme="kinetic" label="Kinetic" />
+  <ThemeSelectorMock theme="console" label="Console" />
+  <figcaption className="text-sm text-pretty">The theme selector in Bliss, Kinetic, and Console. Kinetic and Console restyle the buttons to match their consoles.</figcaption>
+</figure>
+
+<HillsFigure
+  theme="sunset"
+  alt="Three layered hills in pinks and purples under an orange and yellow sky"
+>
+  The Sunset theme. Sharing links to themes like this one is how I got feedback, and people liked Sunset enough that it became the second theme.
+</HillsFigure>
+
+</div>
+
+</Card>
+
+<Card className="grid lg:grid-cols-2 gap-4 items-start">
+
+<div className="flex flex-col gap-3">
+
+### User preferences
+
+Every theme also follows your device and browser settings, in both light and dark mode:
+
+- **Dark mode:** each theme's colors use `light-dark()`, so the whole theme swaps when your device switches.
+- **Increased contrast:** cards and layered UI elements get a solid border, so they stand out from the hills behind them.
+- **Reduced transparency:** the frosted heading cards and theme selector drop their blur and get a more solid background.
+- **Reduced motion:** the hills stop moving, and the theme selector opens without moving.
+
+I didn't add a settings panel for these. Your device already knows what you prefer, so the site uses that.
+
+</div>
+
+<div className="flex flex-col gap-3 min-w-0">
+
+<p className="text-sm font-bold">Dark mode</p>
+
+```css
+[data-theme="bliss"] {
+  --hill-near: light-dark(#3ea032, #1e5e22);
+}
+```
+
+<p className="text-sm font-bold">Other settings</p>
+
+```css
+@media (prefers-contrast: more) {
+  .glass-card {
+    border: 2px solid var(--contrast-border-color);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-card.heading {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-hill {
+    animation: none;
+  }
+}
+```
+
+<p className="text-sm">Simplified from the site's CSS.</p>
 
 </div>
 
@@ -246,14 +316,46 @@ A browser can block storage, including when in private modes. To prevent this fr
 
 Not all the themes produce colors that work across the app. For example, some text colors can be hard to read on some gradients or hill colors. For these, I used `contrast-color()` to have elements pick white or black text.
 
-Icon colors could also look bad based on the background hill behind it. For this, some themes break with the styling theme and use a different color for icons.
+Icon colors could also look bad based on the background hill behind them. For this, some themes break with the styling theme and use a different color for icons.
 
 ### Maintenance
 
 This approach was refactored and extended over time. This included:
 
-1. Converting `<ThemeSelector>` and other UI elements to use CSS variables for further theming. Used when adding Console and Kinetic themes, which are based on video game consoles, their controllers, and their UI.
+1. Converting `<ThemeSelector>` and other UI elements to use CSS variables for further theming. I did this when adding the Console and Kinetic themes, which are based on video game consoles, their controllers, and their UI.
 2. Switching dark mode support from `@media (prefers-color-scheme)` to `color-scheme` + `light-dark()`. This reduced the total lines of code for the dark mode in half. I simply didn't know this existed 😅
+
+</div>
+
+<div className="flex flex-col gap-3 min-w-0">
+
+<p className="text-sm font-bold">Before</p>
+
+```css
+/* Line 71 */
+[data-theme="autumn"] {
+  --sky-top: #eaa66c;
+  --hill-near: #8d3529;
+}
+
+/* Line 572, inside @media (prefers-color-scheme: dark) */
+[data-theme="autumn"] {
+  --sky-top: #1b100d;
+  --hill-near: #713020;
+}
+```
+
+<p className="text-sm font-bold">After</p>
+
+```css
+/* Line 80 */
+[data-theme="autumn"] {
+  --sky-top: light-dark(#eaa66c, #1b100d);
+  --hill-near: light-dark(#8d3529, #713020);
+}
+```
+
+<p className="text-sm">Two of Autumn's colors, before and after the switch to `light-dark()`. The light and dark colors used to be about 500 lines apart.</p>
 
 </div>
 
@@ -269,7 +371,9 @@ This approach was refactored and extended over time. This included:
 
 ### What the agents made
 
-I used LLMs and coding agents to draw the hill SVGs and draft the color palettes. These included [Claude Code](https://claude.com/claude-code) with Opus 5.5, Claude Desktop with Sonnet 4.6, and [VS Code's agents](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) (OpenAI Luna and MAI Code 2 Flash). I did this because I wanted many themes, but making one by hand took weeks on my last portfolio ([see the git history](https://github.com/vtlanglois/portfolio-website/commits/main/?since=2025-06-04&until=2025-06-21)).
+I wanted many themes, but making one by hand took weeks on my last portfolio ([see the git history](https://github.com/vtlanglois/portfolio-website/commits/main/?since=2025-06-04&until=2025-06-21)). So I used LLMs and coding agents to draw the hill SVGs and draft the color palettes.
+
+Claude Desktop with Sonnet 4.6 made the hills and the first themes. Later, [VS Code's agents](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) (OpenAI Luna and MAI Code 2 Flash) helped make the Console, Kinetic, Tropical, Autumn, and Diner themes.
 
 For the hills, the first pass wasn't ideal. All the hills were the same shape and direction, which looked unnatural and plastic-y. Using the agents, I refined them so they varied in shape and direction.
 
@@ -306,12 +410,12 @@ Once I added an [AGENTS.md](https://github.com/vtlanglois/portfolio-v2/blob/main
 > - Misc: any theme that is not based on the above.
 >
 > For now, do not add new production themes without explicit direction.
-> 
+>
 > ...
 >
 > ### User preferences
-> 
-> The website should respect the user's preferences for how > they want to experience the website. This includes:
+>
+> The website should respect the user's preferences for how they want to experience the website. This includes:
 >
 > - Allowing users to reduce or turn off motion or animations.
 > - Allowing users to reduce transparency.
@@ -379,9 +483,9 @@ I still prefer working with designers, though. Working with real people keeps my
 
 <HillsFigure
   theme="pink"
-  alt="Three layered hills in faded browns and tans under a pale, yellowed sky"
+  alt="Three layered hills in light, medium, and deep pink under a light blue sky"
 >
-  An example of the pink theme on the hills. It looked a lot like Bubblegum, Neopolitan, and Vaporwave without adding anything.
+  An example of the Pink theme on the hills. It looked a lot like Bubblegum, Neopolitan, and Vaporwave without adding anything.
 </HillsFigure>
 
 <figure className="flex flex-col gap-2">

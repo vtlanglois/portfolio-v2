@@ -10,6 +10,7 @@ import Figure from "./components/ui/Figure";
 import SimilarProjects from "./components/ui/SimilarProjects";
 import TagList from "./components/ui/TagList";
 import HillsFigure from "./components/ui/HillsFigure";
+import ThemeSelectorMock from "./components/ui/ThemeSelectorMock";
 import ThemeGrid from "./components/ui/ThemeGrid";
 
 /** Styles for Markdown elements in `.mdx` files */
@@ -26,6 +27,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     SimilarProjects,
     TagList,
     HillsFigure,
+    ThemeSelectorMock,
     ThemeGrid,
     h2: ({ children }) => <h2 className="text-2xl font-bold">{children}</h2>,
     h3: ({ children }) => (
@@ -39,6 +41,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ul: (props) => (
       <ul {...props} className="max-w-prose list-disc list-outside ps-6" />
     ),
+    // `tabIndex` lets keyboard users scroll code blocks with long lines
+    pre: (props) => <pre {...props} tabIndex={0} />,
     a: ({ href = "", children }) =>
       /^https?:/.test(href) ? (
         <a
